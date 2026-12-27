@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yasin-ayaz-ilimsaray.space.fast/sitemap.xml
+Sitemap: https://lehrer.ilimsaray.com/sitemap.xml
