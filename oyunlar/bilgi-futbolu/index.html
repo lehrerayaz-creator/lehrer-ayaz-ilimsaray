@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="DKAB360 Bilgi Futbolu — Bilgi molalı 3B futbol maçı. Yasin Ayaz, İlimsaray Oyunlar.">
+<link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/bilgi-futbolu/">
+<meta property="og:title" content="DKAB360 Bilgi Futbolu — İlimsaray Oyunlar">
+<meta property="og:description" content="Bilgi molalı 3B futbol maçı.">
+<meta property="og:url" content="https://lehrer.ilimsaray.com/oyunlar/bilgi-futbolu/">
+<meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/bilgi-futbolu.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<script defer src="../ortak.js?v=20261227"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>DKAB360 Bilgi Futbolu – İslam’ı Tanıyalım Kupası</title>
+<meta name="theme-color" content="#0f1724">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/oyun.css?v=20261227">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Futbol sahası"></canvas>
+
+  <!-- Skor tabelası -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-bar">
+      <div class="hud-team" id="hudA"><span class="sw"></span><span class="nm"></span><span class="sc">0</span></div>
+      <div class="hud-mid"><div class="clock" id="hudClock">00:00</div><div class="half" id="hudHalf">1. Devre</div></div>
+      <div class="hud-team right" id="hudB"><span class="sc">0</span><span class="nm"></span><span class="sw"></span></div>
+    </div>
+    <div class="hud-sub" id="hudSub"></div>
+  </div>
+  <div class="hud-btns hidden" id="hudBtns">
+    <button type="button" id="btnPause" class="icon-btn" title="Duraklat (P)" aria-label="Duraklat">❚❚</button>
+  </div>
+  <div id="turnBadge" class="turn-badge hidden"></div>
+  <div id="penHud" class="pen-hud hidden"></div>
+  <div id="banner" class="banner" aria-live="polite"></div>
+  <div id="touch" class="touch"></div>
+
+  <!-- Ana menü -->
+  <section id="scrMenu" class="screen">
+    <div class="panel menu-panel">
+      <div class="logo">
+        <div class="logo-ball" aria-hidden="true"></div>
+        <div>
+          <h1>DKAB360 Bilgi Futbolu</h1>
+          <h2>İslam’ı Tanıyalım Kupası</h2>
+          <p class="author">Hazırlayan: Yasin Ayaz</p>
+        </div>
+      </div>
+      <div class="menu-grid">
+        <button type="button" class="big-btn" data-mode="cpu"><b>Bilgisayara Karşı</b><small>Takımını yönet, rakibi bilgisayar oynasın</small></button>
+        <button type="button" class="big-btn" data-mode="class"><b>Sınıf Maçı</b><small>İki takım aynı bilgisayarda</small></button>
+        <button type="button" class="big-btn" data-mode="pens"><b>Bilgi Penaltıları</b><small>Soruyu bil, penaltıyı at</small></button>
+      </div>
+      <div class="menu-row">
+        <button type="button" data-go="scrSettings">Öğretmen Ayarları</button>
+        <button type="button" data-go="scrBank">Soru Bankası</button>
+        <button type="button" data-go="scrHistory">Son Maçlar</button>
+        <button type="button" data-go="scrHelp">Nasıl Oynanır?</button>
+        <button type="button" data-go="scrPano">Panolardaki Ayet ve Hadisler</button>
+        <button type="button" class="js-full">Tam Ekran</button>
+      </div>
+      <p class="note" id="menuNote"></p>
+    </div>
+  </section>
+
+  <section id="scrPrematch" class="screen hidden"><div class="panel narrow" id="preBody"></div></section>
+  <section id="scrSettings" class="screen hidden"><div class="panel wide scroll" id="setBody"></div></section>
+  <section id="scrBank" class="screen hidden"><div class="panel wide scroll" id="bankBody"></div></section>
+  <section id="scrHistory" class="screen hidden"><div class="panel wide scroll" id="hisBody"></div></section>
+  <section id="scrHelp" class="screen hidden"><div class="panel wide scroll" id="helpBody"></div></section>
+  <section id="scrPano" class="screen hidden"><div class="panel wide scroll" id="panoBody"></div></section>
+  <section id="scrHalf" class="screen dim hidden"><div class="panel narrow" id="halfBody"></div></section>
+  <section id="scrResult" class="screen dim hidden"><div class="panel wide scroll" id="resBody"></div></section>
+
+  <!-- Bilgi molası -->
+  <section id="scrQuiz" class="screen dim quiz-screen hidden">
+    <div class="quiz-panel" role="dialog" aria-modal="true" aria-labelledby="qText">
+      <div class="quiz-top">
+        <span class="quiz-title" id="qTitle">BİLGİ MOLASI</span>
+        <span class="quiz-team" id="qTeam"></span>
+        <span class="quiz-topic" id="qTopic"></span>
+        <span class="quiz-timer" id="qTimer"></span>
+      </div>
+      <div class="quiz-timebar" id="qBarWrap"><div id="qBar"></div></div>
+      <h2 class="quiz-q" id="qText"></h2>
+      <div class="quiz-opts" id="qOpts">
+        <button type="button" class="qopt" data-i="0"><span class="ql">A</span><span class="qt"></span></button>
+        <button type="button" class="qopt" data-i="1"><span class="ql">B</span><span class="qt"></span></button>
+        <button type="button" class="qopt" data-i="2"><span class="ql">C</span><span class="qt"></span></button>
+        <button type="button" class="qopt" data-i="3"><span class="ql">D</span><span class="qt"></span></button>
+      </div>
+      <div class="quiz-fb hidden" id="qFb">
+        <div class="fb-text"><div class="fb-title" id="qFbTitle"></div><div class="fb-exp" id="qFbExp"></div></div>
+        <button type="button" id="qBack" class="primary">Sahaya Dön</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Duraklatma (en üstte) -->
+  <section id="scrPause" class="screen dim top hidden"><div class="panel narrow" id="pauseBody"></div></section>
+
+  <div id="rotateHint" class="rotate-hint">Daha iyi oyun için cihazı yatay çevirin.</div>
+  <noscript><div class="noscript">Bu oyun için tarayıcıda JavaScript açık olmalıdır.</div></noscript>
+</div>
+
+<script src="js/sorular/soru-bankasi.js?v=20261227"></script>
+<script src="js/sorular/soru-yoneticisi.js?v=20261227"></script>
+<script src="js/veri/pano-ayet-hadis.js?v=20261227"></script>
+<script src="js/motor/panolar.js?v=20261227"></script>
+<script src="js/motor/futbol-motoru.js?v=20261227"></script>
+<script src="js/motor/cizim.js?v=20261227"></script>
+<script src="vendor/three-paket.min.js?v=20261227"></script>
+<script src="js/motor/model-verisi.js?v=20261227"></script>
+<script src="js/motor/3d/oyuncu3d.js?v=20261227"></script>
+<script src="js/motor/seyirci-verisi.js?v=20261227"></script>
+<script src="js/motor/3d/seyirci3d.js?v=20261227"></script>
+<script src="js/motor/3d/sahne3d.js?v=20261227"></script>
+<script src="js/motor/3d/cizim3d.js?v=20261227"></script>
+<script src="js/motor/3d/kaleci-glb.js?v=20261227"></script>
+<script src="js/motor/3d/kaleci.js?v=20261227"></script>
+<script src="js/motor/penalti.js?v=20261227"></script>
+<script src="js/motor/ses-kayitlari.js?v=20261227"></script>
+<script src="js/motor/ses.js?v=20261227"></script>
+<script src="js/arayuz/depo.js?v=20261227"></script>
+<script src="js/arayuz/girdi.js?v=20261227"></script>
+<script src="js/arayuz/ekranlar.js?v=20261227"></script>
+<script src="js/oyun.js?v=20261227"></script>
+</body>
+</html>

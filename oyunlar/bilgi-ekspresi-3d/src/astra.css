@@ -1,0 +1,96 @@
+#astra,#ray,#lobi,#surus,#perde,#kab{position:absolute;inset:0;width:100%;height:100%}
+#astra{z-index:20;background:#19425c;color:white;font:800 30px var(--govde);--navy:#09253e;--sun:#ffca46}
+#astra *{box-sizing:border-box}
+#lobi{background:linear-gradient(90deg,#061e36f7,#092540da 28%,transparent 58%),linear-gradient(0deg,#071d37a6,transparent 22%)}
+#astra button,.hat,.masa,#gorev,.garaj,.marka,#kutla{box-shadow:0 6px 15px #051f3326;background:#09253ef2;border:2px solid #ffffff42;border-radius:24px;padding:15px 30px;font:700 32px var(--baslik);color:white}
+#astra button{min-height:82px;touch-action:none;transition:filter .15s,transform .15s}
+#astra button:hover{filter:brightness(1.21)}
+#astra button:active,#astra button.held{transform:translateY(4px);filter:brightness(1.4)}
+#astra button:disabled{opacity:.65}
+#astra .sari,#astra #makas.sec{background:var(--sun);color:var(--navy);border-color:#ffe297}
+.marka,.ust,.bilet,.masa,.hat,#gorev,.garaj,#kutla{position:absolute}
+#astra .marka{left:86px;top:54px;letter-spacing:6px;background:none;border:none;box-shadow:none;padding:0;font-size:42px}
+.marka i{color:var(--sun)}.marka small{font:900 20px var(--govde);letter-spacing:4px}
+.ust{right:54px;top:44px;display:flex;gap:15px}
+.bilet{left:90px;top:218px;width:650px}
+.etiket,.garaj small{color:#82e5dc;letter-spacing:3px;font:900 22px var(--govde)}
+#astra h1{font:800 154px/.8 var(--baslik);letter-spacing:-6px;margin:42px 0 24px;text-shadow:0 9px #0820395c}
+#rota{color:#ffdb81;margin:0 0 12px;font-size:32px}
+#hatSec{display:flex;align-items:center;gap:24px;font-size:30px;margin-bottom:18px}
+#ilkHat{flex:1;color:white;background:#0e3654;border:2px solid #86c9ca;border-radius:18px;font:700 30px var(--baslik);padding:7px 18px;min-height:70px}
+#astra #mesafe{font-size:25px}
+#astra #puan{max-width:635px}
+#astra #basla{width:100%;font-size:46px;padding:17px 38px;text-align:left}
+#basla span{float:right}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+#astra .ikili button{padding:12px}
+#astra #klasik{background:none;box-shadow:none;border:0;padding:0;color:#d7e7ed}
+#astra .garaj{right:54px;bottom:52px;display:flex;align-items:center;gap:18px;padding:14px 18px;text-align:center}
+.garaj strong{display:block;min-width:300px}.garaj small{font-size:19px}
+#astra .garaj button{font-size:54px;padding:0;width:86px}
+#birikim{position:absolute;right:0;bottom:143px;background:#082939e8;color:#ffe08a;padding:8px 24px;border-radius:30px;white-space:nowrap;font-size:26px}
+#astra .hat{left:46px;top:44px;width:990px;font-size:29px}
+#puan{display:inline-block;max-width:745px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;vertical-align:middle}
+#stage:has(#astra:not([hidden])) #toast{top:282px}
+#mesafe{float:right;color:#ffdc83}
+#yol{display:block;width:100%;height:14px;accent-color:#47dec2}
+#astra #gorev,#astra #kutla{left:50%;transform:translateX(-50%);white-space:nowrap;top:169px;color:#ffe79d}
+#astra .masa{bottom:35px;left:45px;right:45px;display:flex;gap:15px;align-items:center;justify-content:space-between;padding:18px 30px}
+#astra .masa button{min-width:170px;height:106px}
+#astra #acil{background:#b73342}#astra #fren{background:#be522b;width:207px}
+#astra #gaz,#astra #oto.sec{background:#097867;width:214px}
+#hiz{font-size:44px;line-height:1}#enerji{color:#7be8ca;font-size:26px}
+#kab{border-inline:46px solid #112b3a;border-top:26px solid #264254;box-shadow:inset 0 -162px #183345;border-radius:90px;pointer-events:none}
+#kab{background:url('../assets/textures/kabin.svg') center/100% 100% no-repeat}
+#perde{background:#061935a8;display:grid;place-items:center}
+#kart{width:1220px;max-height:965px;overflow:auto;background:#fff9ec;color:#0c2b43;padding:52px 64px;border-radius:44px;box-shadow:0 22px 60px #03213a52;text-align:center;overflow-wrap:anywhere}
+#kart h2{font:800 54px/1.15 var(--baslik);margin:26px 0}
+#kart p{font-size:34px;margin:28px 0}
+#kart .etiket{color:#09776a;font-size:26px}
+#kart button{margin:9px}
+#kart .ikili button{margin:0;min-height:126px;font-size:36px;line-height:1.18;overflow-wrap:anywhere}
+#kart .ikili{grid-template-columns:repeat(2,minmax(0,1fr))}
+#astra #kutla{top:46%;background:#ffcf55;color:#422818;font-size:49px;animation:parla 1.8s both;pointer-events:none}
+@keyframes parla{0%{opacity:0}35%{box-shadow:0 0 130px 44px #ffeb80}90%{opacity:1}100%{opacity:0}}
+#astra .bilet{top:138px}
+#astra h1{font-size:128px;margin:30px 0}
+#astra #pro{width:100%;background:#16505a;margin-bottom:10px}
+#astra button,#astra .hat,#astra .masa,#astra #gorev,#astra .garaj{border-radius:14px}
+#surus{pointer-events:none}
+#surus button{pointer-events:auto}
+#astra #surus button,#astra #lobi .ust button{font-size:26px;padding:10px 23px;min-height:72px}
+#astra #surus .ust{gap:8px;top:27px;right:30px}
+#astra .hat{width:940px;left:30px;top:27px;font-size:25px;padding:12px 20px}
+#astra #gorev,#tarife{top:125px;font-size:26px;padding:10px 24px}
+#tarife{position:absolute;top:190px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0b2230e8;border-radius:10px;color:#cef2eb}
+#astra .masa{bottom:20px;left:140px;right:140px;padding:12px 20px;background:#081f2ce8}
+#astra .masa button{height:84px;min-width:150px}
+#astra .masa>div{padding-left:72px;position:relative;font-size:21px;min-width:235px}
+#astra .masa>div:before{content:'';position:absolute;left:-4px;top:6px;width:65px;height:65px;background:conic-gradient(from 230deg,#5de3cf var(--speed),#78909a var(--speed) 260deg,transparent 260deg);mask:radial-gradient(transparent 52%,black 54%);border-radius:50%}
+#enerji{font-size:20px}
+.volume select{font:inherit;padding:13px;background:#e5eef0;color:#10344a;border-radius:12px}
+@keyframes gir{from{transform:translateY(45px);opacity:.3}}
+#kart.gir{animation:gir .3s}
+#astra #kart.small{width:835px;border-radius:24px;padding:28px 44px}
+#kart.small h2{font-size:40px;margin:14px 0}
+#kart.small p{font-size:29px}
+.volume{display:flex;align-items:center;justify-content:space-between;font-size:27px}
+.volume input{width:72%;height:64px;accent-color:#087663;touch-action:none}
+@media(prefers-reduced-motion:reduce){#astra *{animation:none!important;transition:none!important}}
+
+#astra #airStart{position:absolute;right:660px;bottom:65px;font-size:42px;padding:26px 55px;border-radius:28px;box-shadow:0 9px 0 #c98520,0 15px 34px #00182d70}
+#flight{position:absolute;inset:0;touch-action:none;user-select:none}
+#airBar,#airFoot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 24px;background:#07253cec}
+#airBar{height:73px;font-size:27px}
+#airScore{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+#airClock{color:#ffe894}
+#astra #airBar button{font-size:28px;min-height:62px;padding:8px 28px;background:#174968}
+#airQuestion{background:#fffbee;color:#09283f;text-align:center;font:800 33px/1.1 var(--baslik);padding:7px 47px;min-height:59px;display:grid;place-items:center;overflow-wrap:anywhere}
+#astra #airChoices button{position:absolute;transform:translateX(-50%);background:#073152f7;border:3px solid #e5fbff;display:flex;align-items:center;text-align:left;border-radius:15px;width:404px;font-size:28px;line-height:1.07;padding:6px 11px;gap:11px;overflow-wrap:anywhere;min-height:72px}
+#airChoices b{background:#ffcb4e;border-radius:16px;padding:7px 11px;color:#07253c}
+#astra #airChoices button:disabled{opacity:1;background:#813537}
+#astra #airChoices button.hint,#astra #release.ready,#astra #airChoices button.correct{background:#006450;color:white;border-color:#78ffc0}
+#airFoot{position:absolute;bottom:0;width:100%;min-height:83px;font-size:27px;justify-content:center}
+#airTip{text-align:center;max-width:1380px}
+#astra #release{min-width:360px;font-size:38px}
+#airUnit{max-width:760px}

@@ -1,0 +1,78 @@
+#astra #yarıs{width:100%;margin-bottom:12px;background:linear-gradient(106deg,#ab2739 49%,#1c5ab0 50%);font-size:29px;text-transform:uppercase;letter-spacing:1px}
+#astra .bilet{top:132px}
+#astra .bilet h1{font-size:112px;margin:21px 0}
+#astra #pro{min-height:68px;padding:9px}
+#duel{position:absolute;inset:0;display:flex;font:700 28px var(--govde);isolation:isolate;user-select:none;touch-action:none}
+#duel .lane{flex:1 1 0;min-width:0;position:relative;--team:#b72139;--light:#ff8895}
+#duel .blue{--team:#124dba;--light:#84caff}
+#duel.split .lane{flex:0 0 50%;width:50%}
+#duel.split:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);background:#142c41;pointer-events:none}
+#duel header,#duel footer{display:flex;gap:14px;align-items:center;background:#071d30eb;padding:17px 22px}
+#duel header{border-top:9px solid var(--team);padding-inline:31px 105px;height:90px;justify-content:space-between}
+#duel.split .blue header{padding-inline:105px 31px}
+#duel header strong{color:var(--light);font-size:32px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#duel header b,#duel time{white-space:nowrap;font-variant-numeric:tabular-nums}
+#duel time{color:#ffdf91}
+#duel progress{width:100%;height:15px;display:block;appearance:none;accent-color:var(--light)}
+#duel progress::-webkit-progress-bar{background:#172a3c}
+#duel progress::-webkit-progress-value{background:var(--light)}
+#duel .status,#duel .hint{background:#071d30db;max-width:94%;margin:12px auto;width:max-content;padding:10px 22px;border-radius:14px;font-size:26px;text-align:center}
+#duel .hint{color:#ffdf91;font-size:31px}
+#duel .hint:empty{display:none}
+#duel footer{position:absolute;bottom:0;left:0;right:0}
+#duel footer button{flex:1;min-height:120px;font-size:33px;padding:12px 8px;touch-action:none}
+#duel [data-key=brake]{background:#9e3924}
+#duel [data-key=gas]{background:#087462}
+#duel button.down{outline:5px solid #ffce69;filter:brightness(1.36)}
+#astra #duelPause{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);font-size:25px;padding:10px 20px;min-height:70px}
+#duel:not(.split) #duelPause{left:37%}
+#duelCount{pointer-events:none;position:absolute;top:36%;width:100%;z-index:2;text-align:center;font:900 210px var(--baslik);text-shadow:0 8px 25px #092137}
+#duel .quiz,#duelOverlay article{position:absolute;top:57%;left:50%;transform:translate(-50%,-50%);background:#f5f9fa;color:#0c2a40;border-radius:26px;width:min(92%,1000px);padding:35px;max-height:75%;overflow:auto;text-align:center;border-top:12px solid var(--team,#ffca63);box-shadow:0 15px 60px #071e3666;overflow-wrap:anywhere;touch-action:pan-y}
+#duel .quiz small{color:var(--team);font-size:26px}
+#duel .quiz h2{font-size:36px;line-height:1.21;margin:20px 0}
+#duel .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#duel .options button{min-height:120px;padding:15px;white-space:normal;overflow-wrap:anywhere;font-size:31px}
+#duelOverlay{position:absolute;inset:0;background:#041827bf;z-index:5;overflow:hidden}
+#duelOverlay article{top:50%;width:min(89%,1340px);max-height:93%}
+#duelOverlay h2{margin:10px;font-size:49px}
+#duelOverlay button{margin:10px}
+#duelOverlay i{position:absolute;top:-30px;width:13px;height:22px;pointer-events:none}
+#duel .summaries{display:flex;gap:20px;justify-content:center;margin-top:24px}
+#duel .summaries section{flex:1;padding:34px 14px;border-radius:23px;background:#ffe9e9;line-height:1.45}
+#duel .summaries section+section{background:#dfedff}
+#duel .summaries h3{font-size:35px;margin:15px 0}
+#duel [hidden],#duel[hidden]{display:none!important}
+
+#duel header{height:100px;padding-inline:24px 88px;font-size:37px;gap:15px}
+#duel.split .blue header{padding-inline:88px 24px}
+#duel header strong{font-size:33px}
+#duel header em{font:inherit;font-size:33px;color:#91eedc}
+#duel progress{height:19px}
+#duel .status{font-size:28px}
+#duelOverlay .summaries section{padding:24px;font-size:27px}
+#duelOverlay .summaries .ruby{background:#fff0f0;border-top:9px solid #cb263c}
+#duelOverlay .summaries .azure{background:#e6f1ff;border-top:9px solid #246ac4}
+#duelOverlay .summaries b{font-size:36px}
+#duelOverlay .summaries h3{font-size:54px;margin:0}
+#duelOverlay .answers{margin:18px 0 10px;padding:12px 0;border-block:2px solid #14334925;font-size:32px}
+#duelOverlay h2 svg{vertical-align:middle;margin-right:18px;filter:drop-shadow(0 3px 2px #724b1488)}
+#duelOverlay p{font-size:26px}
+#duel:not(.split) #duelPause{left:50%}
+#duel:not(.split) header{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:10px 30px;text-align:center}
+#trainKeys{border:1px solid #7295aa;background:#0b243b;color:white;border-radius:22px;font:600 min(2.1vh,24px) system-ui;width:min(92vw,740px);padding:2vh 3vw;text-align:center}
+#trainKeys::backdrop{background:#052039bb}
+#trainKeys div{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:.8vh;margin-bottom:2vh}
+#trainKeys button{padding:1.1vh;border:1px solid #47758d;border-radius:10px;background:#183d58;color:white;font:inherit;cursor:pointer}
+#trainKeys button:hover{background:#256b80}
+#duel footer button{padding:6px 2px;font-size:28px;min-width:0}
+#duel footer small{display:block;font:700 21px var(--govde);margin-top:6px;color:#ffe5a5;overflow:hidden}
+#duel [data-key=panic]{background:#7d2333;border-color:#fcaa77}
+#astra .bilet{top:101px}
+#astra .bilet h1{font-size:94px;margin:12px 0}
+#astra .risks{margin:0 0 12px}
+#astra .risks button{color:#fff5df;background:linear-gradient(130deg,#994527,#673018);font-size:30px;min-height:74px}
+#astra #actionRace{background:linear-gradient(130deg,#92283b,#482952 50%,#144d83)}
+#duel .integrity{position:absolute;bottom:159px;left:50%;transform:translateX(-50%);color:#b9ffde;background:#061f30e8;border:1px solid #80d1bc;border-radius:12px;padding:10px 15px;width:max-content;max-width:96%;font:700 21px var(--govde);text-align:center}
+#duel .critical{color:#ffbb96;border-color:#e8633e}
+#duel .impact{box-shadow:inset 0 0 75px #cc4a15}
+#duel footer button{overflow-wrap:anywhere}

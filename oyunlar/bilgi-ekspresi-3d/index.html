@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Bilgi Ekspresi 3D — Tren ve zeplinle 3B bilgi yolculuğu. Yasin Ayaz, İlimsaray Oyunlar.">
+<link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/bilgi-ekspresi-3d/">
+<meta property="og:title" content="Bilgi Ekspresi 3D — İlimsaray Oyunlar">
+<meta property="og:description" content="Tren ve zeplinle 3B bilgi yolculuğu.">
+<meta property="og:url" content="https://lehrer.ilimsaray.com/oyunlar/bilgi-ekspresi-3d/">
+<meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/bilgi-ekspresi-3d.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<script defer src="../ortak.js?v=20261227"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astra • Bilgi Ekspresi</title>
+<link rel="stylesheet" href="src/astra.css?v=20261227">
+<link rel="stylesheet" href="src/duel.css?v=20261227">
+<link rel="stylesheet" href="css/oyun.css?v=20261227">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <canvas id="oyun" width="1920" height="1080"></canvas>
+
+    <!-- ANA MENÜ -->
+    <section class="ekran" id="ekranMenu">
+      <div class="menu-ust">
+        <div class="logo">
+          <div class="logo-ad">Din Ekspresi</div>
+          <div class="logo-alt">Tren ve Zeplin Oyunu <span>4. Sınıf DKAB · 1. Ünite: Günlük Hayat ve Din</span></div>
+        </div>
+        <div class="menu-araclar">
+          <button class="dugme birincil kucuk" id="geri3">3D ana menü</button>
+          <button class="dugme ikincil kucuk" id="menuNasil">Nasıl oynanır?</button>
+          <button class="dugme ikincil kucuk" id="menuOgretmen">Öğretmen paneli</button>
+        </div>
+      </div>
+      <div class="menu-alt">
+        <div class="secim-satiri">
+          <span class="secim-etiket">Zorluk</span><div class="cipler" id="zorlukCip"></div>
+          <span class="secim-etiket">Konu</span><div class="cipler" id="konuCip"></div>
+        </div>
+        <div class="modlar">
+          <button class="mod" data-mod="macera"><b>Tek Oyunculu Macera</b><span>İstasyon istasyon ilerle, puan topla.</span></button>
+          <button class="mod" data-mod="zaman"><b>Zamana Karşı</b><span>Süre bitmeden en çok istasyona ulaş.</span></button>
+          <button class="mod" data-mod="duello"><b>Klasik Sıralı Düello</b><span>Kırmızı ve Mavi trenler sırayla yarışır.</span></button>
+          <button class="mod" data-mod="turnuva"><b>Takım Turnuvası</b><span>Üç takım, renkli trenler, şampiyonluk kupası.</span></button>
+          <button class="mod" data-mod="ogrenme"><b>Süresiz Öğrenme</b><span>Süre yok. Yanılınca doğru yük parlar.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NASIL OYNANIR -->
+    <section class="ekran perde" id="ekranNasil" hidden>
+      <div class="kart genis">
+        <h2>Nasıl oynanır?</h2>
+        <ol class="nasil">
+          <li><b>Hedef vagondaki soruyu oku.</b> Soru, ekranın üstünde de yazar.</li>
+          <li><b>Doğru cevabı taşıyan zeplini bul.</b> Her zeplinin altında bir yük sandığı sallanır.</li>
+          <li><b>Zamanlamayı tuttur.</b> Hedef vagon zeplinin altına gelmeden hemen önce zeplinine ya da sandığına dokun. Sandık düşerken trenin ilerlediğini unutma.</li>
+          <li><b>Doğru yük vagona düşerse +100 puan</b> ve tren sonraki istasyona gider. Art arda 3 doğru eşleşme +50 bonus getirir.</li>
+          <li><b>Yanlış yük vagondan seker: −25 puan.</b> Her soruda 3 yanlış hakkın var. Doğru yükü ıskalarsan ceza yok; zeplin yeni sandık indirir.</li>
+        </ol>
+        <button class="dugme birincil" id="nasilTamam">Anladım</button>
+      </div>
+    </section>
+
+    <!-- OYUN GÖSTERGELERİ -->
+    <div id="hud" hidden>
+      <div class="hud-sol" id="puanlar"></div>
+      <div class="soru-bant" id="soruBant">
+        <div class="bant-ust"><span class="istasyon" id="bantIstasyon">1. İstasyon</span><span class="konu" id="bantKonu"></span><span class="sira" id="bantSira"></span></div>
+        <div class="bant-soru" id="bantSoru"></div>
+      </div>
+      <div class="hud-sag">
+        <div class="hud-dugmeler">
+          <button class="ikon" id="dugmeMuzik" aria-label="Müzik"></button>
+          <button class="ikon" id="dugmeEfekt" aria-label="Ses efektleri"></button>
+          <button class="ikon" id="dugmeTam" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button class="ikon" id="dugmeOgretmen" aria-label="Öğretmen paneli" title="Öğretmen paneli"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+          <button class="ikon" id="dugmeMenu" aria-label="Ana menü" title="Ana menü"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+        </div>
+        <div class="hud-durum">
+          <div class="haklar" id="haklar" title="Bu sorudaki yanlış hakların"></div>
+          <div class="sayac" id="sayac" hidden>
+            <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="43"/><circle class="fg" id="sayacYay" cx="50" cy="50" r="43" stroke-dasharray="270.2" stroke-dashoffset="0"/></svg>
+            <b id="sayacSayi">45</b>
+          </div>
+        </div>
+      </div>
+      <div class="bildirim-serit" id="serit"><i id="seritIkon"></i><div><b id="seritBaslik"></b><span id="seritMetin"></span></div></div>
+    </div>
+
+    <!-- SONUÇ -->
+    <section class="ekran perde" id="ekranSonuc" hidden>
+      <div class="kart sonuc">
+        <div class="kupa" id="sonucKupa"></div>
+        <h2 id="sonucBaslik">Tebrikler!</h2>
+        <div class="sonuc-alt" id="sonucAlt"></div>
+        <div class="yildizlar" id="sonucYildiz"></div>
+        <table class="tablo" id="sonucTablo"></table>
+        <div class="satir orta">
+          <button class="dugme ikincil" id="sonucMenu">Ana menü</button>
+          <button class="dugme birincil" id="sonucTekrar">Tekrar oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONAY -->
+    <div class="onay" id="onay" hidden>
+      <div class="kart onay-kart"><p id="onayMetin">Oyundan çıkılsın mı?</p>
+        <div class="satir orta"><button class="dugme ikincil" id="onayHayir">Vazgeç</button><button class="dugme tehlike" id="onayEvet">Evet, çık</button></div>
+      </div>
+    </div>
+
+    <!-- ÖĞRETMEN PANELİ -->
+    <main id="astra">
+      <canvas id="ray"></canvas>
+      <section id="lobi"><button id="airStart" class="sari" disabled>Tren ve Zeplin 3D &nbsp; ›</button>
+        <div class="marka"><i>➤</i> ASTRA <small>DEMİRYOLLARI</small></div>
+        <div class="bilet">
+          <div class="etiket">4. SINIF &nbsp; / &nbsp; DİN KÜLTÜRÜ VE AHLAK BİLGİSİ</div>
+          <h1>Bilgi<br>Ekspresi</h1>
+          <div id="rota">01 &nbsp; ━━●━━ &nbsp; Günlük Hayat ve Din</div>
+          <label id="hatSec">İlk durak <select id="ilkHat" aria-label="Başlangıç güzergâhı"></select></label>
+          <button id="basla" class="sari">Oyuna Başla <span style="font-size:28px;line-height:74px">Macera Modu ›</span></button>
+          <div class="ikili"><button id="duelStart">Özel Düello</button><button id="serbest">Serbest Sürüş</button></div>
+          <button id="yarıs">İki Takımlı Yarış · Eş Zamanlı</button><div class="ikili risks"><button id="survival">Tehlikeli Raylar</button><button id="actionRace">Aksiyon Yarışı</button></div><button id="pro">Profesyonel Makinist &nbsp; ›</button><button id="klasik">Klasik Tren ve Zeplin &nbsp; ↗</button>
+        </div>
+        <div class="ust"><button id="keySetup">Klavye</button><button id="mixer">Ses</button><button id="og">Öğretmen Paneli</button><button id="ayar">Ayarlar</button><button id="tam">Tam ekran</button></div>
+        <div class="garaj"><div id="birikim"></div><button id="once">‹</button><div><small>TREN GARAJI</small><strong id="arac"></strong></div><button id="sonra">›</button></div>
+      </section>
+      <section id="surus" hidden>
+        <div id="kab" hidden></div>
+        <div class="hat"><b id="puan"></b><span id="mesafe"></span><progress id="yol" max="320"></progress></div>
+        <div class="ust"><button id="ekran">Tam ekran</button><button id="mix">Ses</button><button id="kamera">Kamera</button><button id="dur">Duraklat</button></div>
+        <div id="gorev"></div><div id="tarife" hidden></div>
+        <div class="masa"><div><strong id="hiz"></strong> km/sa<br><span id="enerji"></span></div>
+          <button id="oto">Otomatik</button><button id="makas">Makas</button><button id="korna">Korna</button>
+          <button id="acil">Acil fren</button><button id="fren">Fren</button><button id="gaz">Gaz</button>
+        </div>
+      </section>
+      <section id="duel" hidden></section>
+      <div id="perde" hidden><article id="kart"></article></div>
+      <div id="kutla" hidden></div>
+    </main>
+    <aside id="ogretmen" hidden>
+      <div class="og-ust">
+        <h2>Öğretmen paneli</h2>
+        <div class="og-sekmeler"><button class="og-sekme secili" data-sekme="ayarlar">Ayarlar</button><button class="og-sekme" data-sekme="sorular">Sorular</button></div>
+        <button class="ikon" id="ogKapat" aria-label="Paneli kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="og-govde" id="ogAyarlar"></div>
+      <div class="og-govde" id="ogSorular" hidden></div>
+    </aside>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div id="dondur">Oyunu oynamak için ekranı yatay çevirin.</div>
+
+<script src="js/sorular.js?v=20261227"></script>
+<script src="js/ses.js?v=20261227"></script>
+<script src="assets/audio/banka.js?v=20261227"></script>
+<script src="assets/audio/kayit.js?v=20261227"></script>
+<script src="js/ayarlar.js?v=20261227"></script>
+<script src="js/sahne.js?v=20261227"></script>
+<script src="js/oyun.js?v=20261227"></script>
+<script src="js/ogretmen.js?v=20261227"></script>
+<script src="vendor/three-paket.min.js?v=20261227"></script>
+<script src="assets/models.js?v=20261227"></script>
+<script src="src/dunya.js?v=20261227"></script>
+<script src="src/eslesme.js?v=20261227"></script>
+<script src="src/unite2.js?v=20261227"></script>
+<script src="src/danger.js?v=20261227"></script>
+<script src="src/hazards.js?v=20261227"></script>
+<script src="src/keys.js?v=20261227"></script>
+<script src="src/duel.js?v=20261227"></script>
+<script src="js/air.js?v=20261227"></script>
+<script src="src/astra.js?v=20261227"></script>
+</body>
+</html>

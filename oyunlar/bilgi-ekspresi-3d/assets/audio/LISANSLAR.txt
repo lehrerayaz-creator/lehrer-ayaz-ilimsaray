@@ -1,0 +1,80 @@
+ASTRA • Kaydedilmiş sesler
+Kayıtlar yerel kayit.js içinde MP3 olarak saklanır. Aşağıda kaynak, eser sahibi ve lisans belirtilmiştir. Sesler kaynak arşivlerindeki kesitlerden alınmıştır. Oyun sırasında mono dönüştürme, kesme, döngü geçişi, seviye, hız, yankı ve konum düzenlemeleri yapılır. Eser sahipleri bu projeyi destekliyor anlamı çıkarılamaz.
+
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+horn • Diesel Locomotive Horn - 2300 Class.wav — JotrainG • CC0 1.0
+https://freesound.org/people/JotrainG/sounds/662553/
+Queensland, GT22LC-2. 0–0,87 s kesit, mono, EQ, normalizasyon.
+Arşiv https://github.com/PavelPancocha/vlacek/blob/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/diesel-shunter.mp3
+
+brake • Train Air Brake 01 — totalcult • CC0 1.0
+https://freesound.org/people/totalcult/sounds/388568/
+Arşiv https://github.com/Heisenberg300604/bharat-rail-simulator/tree/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/brake-release.mp3
+
+crowd • Howrah train station — TRP • CC0 1.0
+https://freesound.org/people/TRP/sounds/576483/
+Arşiv https://github.com/Heisenberg300604/bharat-rail-simulator/tree/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/ambience/station-busy-1.mp3
+
+rain • Calcutta rain — TRP • CC0 1.0
+https://freesound.org/people/TRP/sounds/576487/
+Arşiv https://github.com/Heisenberg300604/bharat-rail-simulator/tree/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/ambience/rain-loop.mp3
+
+wheel • Onboard rail clacks — kyles • CC0 1.0
+https://freesound.org/people/kyles/sounds/637908/
+Arşiv https://github.com/Heisenberg300604/bharat-rail-simulator/tree/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/rail/roll-ext-mid.mp3
+
+joint • Freight train track clacks — kyles • CC0 1.0
+https://freesound.org/people/kyles/sounds/455775/
+Arşiv https://github.com/Heisenberg300604/bharat-rail-simulator/tree/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/rail/joint-ext-1.mp3
+
+squeal • High Speed Train brakes and stop — ValentinPetiteau • CC0 1.0
+https://freesound.org/people/ValentinPetiteau/sounds/656607/
+Arşiv https://github.com/Heisenberg300604/bharat-rail-simulator/tree/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/rail/brake-squeal-1.mp3
+
+thunder • Distant Thunder Clap — mikala_oidua • CC0 1.0
+https://freesound.org/people/mikala_oidua/sounds/347562/
+Arşiv https://github.com/Heisenberg300604/bharat-rail-simulator/tree/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/ambience/thunder-1.mp3
+
+diesel • WWS Bediadiesellocomotiveidling.ogg — Work With Sounds / Technical Museum of Slovenia; sound recordist Dušan Oblak • CC BY 4.0
+https://commons.wikimedia.org/wiki/File:WWS_Bediadiesellocomotiveidling.ogg
+Arşiv https://github.com/PavelPancocha/vlacek/tree/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/diesel-idle.mp3
+
+moving • WWS DiesellocomotiveBediamoving.ogg — Work With Sounds / Technical Museum of Slovenia; sound recordist Boštjan Troha • CC BY 4.0
+https://commons.wikimedia.org/wiki/File:WWS_DiesellocomotiveBediamoving.ogg
+Arşiv https://github.com/PavelPancocha/vlacek/tree/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/diesel-running.mp3
+
+chuff • single steam train chuff — birdOfTheNorth (edit); Keith Peter / keithpeter (recording) • CC0 1.0
+https://freesound.org/people/birdOfTheNorth/sounds/623817/
+Arşiv https://github.com/PavelPancocha/vlacek/tree/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/steam-chuff.mp3
+
+whistle • Hiss of Steam Train #3 — Joseph SARDIN • CC0 1.0
+https://bigsoundbank.com/hiss-of-steam-train-3-s3011.html
+Martel, Fransa. 0,05–2,35 s kesit, mono, EQ, normalizasyon.
+Arşiv https://github.com/PavelPancocha/vlacek/blob/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/steam-express.mp3
+
+bird • Robin #4 — Joseph SARDIN • CC0 1.0
+https://bigsoundbank.com/robin-4-s1670.html
+Arşiv https://github.com/PavelPancocha/vlacek/tree/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/songbird.mp3
+
+gull • Gulls on the Harbor — Joseph SARDIN • CC0 1.0
+https://bigsoundbank.com/gulls-on-the-harbor-s2573.html
+Arşiv https://github.com/PavelPancocha/vlacek/tree/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/gull.mp3
+
+sea • Sea Waves with Tern Calls — DenisChardonnet • CC0 1.0
+https://bigsoundbank.com/sea-waves-and-seagulls-s0267.html
+Arşiv https://github.com/PavelPancocha/vlacek/tree/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/sea.mp3
+
+wind • Wind in the Trees — Joseph SARDIN • CC0 1.0
+https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html
+Arşiv https://github.com/PavelPancocha/vlacek/tree/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/wind.mp3
+
+Arşiv kayıtları
+https://github.com/Heisenberg300604/bharat-rail-simulator/blob/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/docs/ASSET_CREDITS.md
+https://github.com/Heisenberg300604/bharat-rail-simulator/blob/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/ambience/CREDITS.md
+https://github.com/Heisenberg300604/bharat-rail-simulator/blob/96c2e8f5479f79f6fca6a28dfc3c334e794cb94b/web/public/assets/audio/rail/CREDITS.md
+https://github.com/PavelPancocha/vlacek/blob/2b5293fbfb6b412b4b61b4fa9deef180256f8154/assets/audio/credits.txt
+
+Aksiyon sürümündeki sürü sesleri ve çakıl efekti src/audio-manager.js içinde özgün olarak üretilen gürültü ve rezonans tabanlı efektlerdir. Bunlar saha kaydı değildir. Kaya, toynak ve çarpma sesleri çakıl, gök gürültüsü, ray, bağlantı ve sürtünme katmanlarını kullanır. Harici yeni ses alınmadı.

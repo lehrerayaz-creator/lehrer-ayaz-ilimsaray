@@ -1,0 +1,6 @@
+Astra • Makinist
+banka.js, src/ses-bankasi.cjs ile üretilmiş 20 adet 24 kHz 16 bit mono PCM örneği içerir.
+Darbe, gürültü, rezonans, filtre, hava sütunu ve sönümlü tel modelleri kullanıldı.
+Müzik dizilimi ve örnekler bu proje için oluşturuldu. Bu eski bankanın örnekleri yedek olarak korunur. kayit.js içindeki 16 saha kaydı için LISANSLAR.txt dosyasına bakın.
+Yedek bankadaki canlandırmalar yeni kayıtların çözülemediği durumlarda kullanılır. Müzik, arayüz, elektrikli sürüş tonu ve bazı mekanik katmanlar sentezdir.
+hat.js önceki sürümden kalmıştır ve çalıştırılmaz.
