@@ -1,0 +1,1092 @@
+{
+  "surum": 1,
+  "notlar": [
+    "Bu dosya Not Defteri ile düzenlenebilir. Kaydederken kodlama UTF-8 olmalı.",
+    "dogru: doğru seçeneğin sırası (0 = ilk, 1 = ikinci, 2 = üçüncü, 3 = dördüncü). Oyun şıkları karıştırır.",
+    "zorluk: 1 kolay, 2 zor. tur: bilgi veya gunluk. acik: false yapılan soru oyunda çıkmaz.",
+    "durum: onay_bekliyor olan soru oyunda hiç çıkmaz. Onaylamak için durum alanını hazir, acik alanını true yap.",
+    "Hatalı bir kayıt atlanır, diğer sorular çalışır. Atlanan kayıtlar Öğretmen Paneli'nde sayılır."
+  ],
+  "sorular": [
+    {
+      "id": "K1-01",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "İslam'da kaç tane inanç esası vardır?",
+      "secenekler": [
+        "Üç",
+        "Altı",
+        "Sekiz",
+        "On"
+      ],
+      "dogru": 1,
+      "aciklama": "İslam'ın inanç esasları altıdır: Allah'a, meleklere, kitaplara, peygamberlere, ahirete ve kadere iman."
+    },
+    {
+      "id": "K1-02",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Aşağıdakilerden hangisi İslam'ın inanç esaslarından biridir?",
+      "secenekler": [
+        "Zekât vermek",
+        "Hacca gitmek",
+        "Meleklere iman",
+        "Oruç tutmak"
+      ],
+      "dogru": 2,
+      "aciklama": "Meleklere iman bir inanç esasıdır. Zekât, hac ve oruç ise İslam'ın şartlarındandır."
+    },
+    {
+      "id": "K1-03",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Allah'ın emirlerini Hz. Muhammed'e (sav) getiren melek hangisidir?",
+      "secenekler": [
+        "Cebrail",
+        "Hz. Âdem",
+        "Hz. Nuh",
+        "Hz. İbrahim"
+      ],
+      "dogru": 0,
+      "aciklama": "Cebrail, Allah'ın emirlerini peygamberlere getiren melektir. Diğerleri peygamberdir."
+    },
+    {
+      "id": "K1-04",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Ayşe, Kur'an-ı Kerim ile birlikte Tevrat, Zebur ve İncil'in de Allah tarafından gönderildiğine inanır. Ayşe'nin bu inancı hangi inanç esasıyla ilgilidir?",
+      "secenekler": [
+        "Kadere iman",
+        "Meleklere iman",
+        "Ahirete iman",
+        "Kitaplara iman"
+      ],
+      "dogru": 3,
+      "aciklama": "Allah'ın gönderdiği kitaplara inanmak, kitaplara imandır."
+    },
+    {
+      "id": "K1-05",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Yusuf, Allah'ın insanlara doğru yolu göstermek için elçiler gönderdiğine inanır. Yusuf'un bu inancı hangi inanç esasıdır?",
+      "secenekler": [
+        "Peygamberlere iman",
+        "Kitaplara iman",
+        "Kadere iman",
+        "Ahirete iman"
+      ],
+      "dogru": 0,
+      "aciklama": "Allah'ın seçtiği elçilere, yani peygamberlere inanmak peygamberlere imandır."
+    },
+    {
+      "id": "K1-06",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Elif, bir gün herkesin yaptıklarının karşılığını göreceğine ve sonsuz bir hayatın başlayacağına inanır. Bu inanç hangi inanç esasıyla ilgilidir?",
+      "secenekler": [
+        "Meleklere iman",
+        "Ahirete iman",
+        "Kitaplara iman",
+        "Peygamberlere iman"
+      ],
+      "dogru": 1,
+      "aciklama": "Ölümden sonra yeniden dirilmeye ve sonsuz hayata inanmak ahirete imandır."
+    },
+    {
+      "id": "K1-07",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "gunluk",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Ali, Güneş'in her gün doğudan doğduğunu ve mevsimlerin sırayla geldiğini fark eder. Her şeyin bir ölçü ve düzenle yaratıldığına inanır. Bu inanç hangi inanç esasıyla ilgilidir?",
+      "secenekler": [
+        "Kitaplara iman",
+        "Peygamberlere iman",
+        "Kadere iman",
+        "Meleklere iman"
+      ],
+      "dogru": 2,
+      "aciklama": "Allah'ın her şeyi bir ölçü ve düzen içinde yarattığına inanmak kadere imandır."
+    },
+    {
+      "id": "K1-08",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Allah'ın var ve bir olduğuna inanmak hangi inanç esasıdır?",
+      "secenekler": [
+        "Ahirete iman",
+        "Kitaplara iman",
+        "Meleklere iman",
+        "Allah'a iman"
+      ],
+      "dogru": 3,
+      "aciklama": "Allah'ın var ve bir olduğuna inanmak, inanç esaslarının ilki olan Allah'a imandır."
+    },
+    {
+      "id": "K1-09",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Can'ın kardeşi \"Melekleri neden göremiyoruz?\" diye sordu. Can kardeşine hangi cevabı vermelidir?",
+      "secenekler": [
+        "Melekler gözle görülmeyen varlıklardır.",
+        "Melekler sadece gece dışarı çıkar.",
+        "Melekler çok uzak bir şehirde yaşar.",
+        "Melekler yalnızca kitaplarda resim olarak vardır."
+      ],
+      "dogru": 0,
+      "aciklama": "Melekler Allah'ın yarattığı, gözle görülmeyen ve O'nun emirlerine uyan varlıklardır."
+    },
+    {
+      "id": "K1-10",
+      "konu": "İnanç Esasları",
+      "kazanim": "4.2.1",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Allah'ın gönderdiği son peygamber kimdir?",
+      "secenekler": [
+        "Hz. Musa",
+        "Hz. Muhammed (sav)",
+        "Hz. Âdem",
+        "Hz. Nuh"
+      ],
+      "dogru": 1,
+      "aciklama": "Hz. Muhammed (sav) son peygamberdir. Peygamberlere iman, onların hepsine inanmayı içerir."
+    },
+    {
+      "id": "K2-01",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "İslam'ın şartları kaç tanedir?",
+      "secenekler": [
+        "Beş",
+        "Üç",
+        "Yedi",
+        "On"
+      ],
+      "dogru": 0,
+      "aciklama": "İslam'ın şartları beştir: Kelime-i şehadet getirmek, namaz kılmak, oruç tutmak, zekât vermek ve hacca gitmek."
+    },
+    {
+      "id": "K2-02",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Aşağıdakilerden hangisi İslam'ın şartlarından biridir?",
+      "secenekler": [
+        "Meleklere inanmak",
+        "Kadere inanmak",
+        "Oruç tutmak",
+        "Ahirete inanmak"
+      ],
+      "dogru": 2,
+      "aciklama": "Oruç tutmak İslam'ın şartlarındandır. Diğerleri inanç esaslarıdır."
+    },
+    {
+      "id": "K2-03",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "\"Eşhedü en lâ ilâhe illallah ve eşhedü enne Muhammeden abdühû ve rasûlüh\" sözünü söylemek İslam'ın hangi şartıdır?",
+      "secenekler": [
+        "Namaz kılmak",
+        "Kelime-i şehadet getirmek",
+        "Zekât vermek",
+        "Hacca gitmek"
+      ],
+      "dogru": 1,
+      "aciklama": "Bu söz kelime-i şehadettir. Kelime-i şehadet getirmek İslam'ın ilk şartıdır."
+    },
+    {
+      "id": "K2-04",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Zekât ibadetini kimler yerine getirir?",
+      "secenekler": [
+        "Yalnızca okula giden çocuklar",
+        "Sadece hacca gitmiş olanlar",
+        "Yalnızca cami görevlileri",
+        "Zengin olan Müslümanlar"
+      ],
+      "dogru": 3,
+      "aciklama": "Zekât, belli bir zenginliğe sahip olan Müslümanların malının bir kısmını ihtiyaç sahiplerine vermesidir."
+    },
+    {
+      "id": "K2-05",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Ramazan ayında Selin'in ailesi sahurdan sonra akşam ezanı okununcaya kadar hiçbir şey yiyip içmiyor. Bu ibadetin adı nedir?",
+      "secenekler": [
+        "Oruç",
+        "Hac",
+        "Zekât",
+        "Kurban"
+      ],
+      "dogru": 0,
+      "aciklama": "Ramazan ayında sahurdan akşama kadar yiyip içmemek oruç ibadetidir."
+    },
+    {
+      "id": "K2-06",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Zengin olan Hasan Bey, her yıl malının belli bir kısmını ihtiyaç sahiplerine veriyor. Hasan Bey hangi ibadeti yerine getiriyor?",
+      "secenekler": [
+        "Hac",
+        "Oruç",
+        "Zekât",
+        "Namaz"
+      ],
+      "dogru": 2,
+      "aciklama": "Malın belli bir kısmını her yıl ihtiyaç sahiplerine vermek zekâttır."
+    },
+    {
+      "id": "K2-07",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Fatma Hanım'ın sağlığı ve maddi durumu yerinde olduğu için Mekke'ye gidip Kâbe'yi ziyaret ederek ibadet etti. Fatma Hanım hangi ibadeti yerine getirdi?",
+      "secenekler": [
+        "Zekât",
+        "Hac",
+        "Oruç",
+        "Kelime-i şehadet"
+      ],
+      "dogru": 1,
+      "aciklama": "Gücü yeten Müslümanın Mekke'ye gidip Kâbe'yi ziyaret ederek yaptığı ibadet hacdır."
+    },
+    {
+      "id": "K2-08",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Hac ibadeti hangi şehirde yerine getirilir?",
+      "secenekler": [
+        "İstanbul",
+        "Bağdat",
+        "Semerkant",
+        "Mekke"
+      ],
+      "dogru": 3,
+      "aciklama": "Hac ibadeti, Kâbe'nin bulunduğu Mekke şehrinde yerine getirilir."
+    },
+    {
+      "id": "K2-09",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Kelime-i şehadet getiren kişi neyi söylemiş olur?",
+      "secenekler": [
+        "Allah'ın bir olduğunu ve Hz. Muhammed'in (sav) O'nun kulu ve elçisi olduğunu",
+        "Ramazan ayının başladığını ve oruç tutacağını",
+        "Kur'an-ı Kerim'i baştan sona okuduğunu",
+        "Hacca gitmek için yola çıktığını"
+      ],
+      "dogru": 0,
+      "aciklama": "Kelime-i şehadet, Allah'tan başka ilah olmadığına ve Hz. Muhammed'in (sav) O'nun kulu ve elçisi olduğuna şahitlik etmektir."
+    },
+    {
+      "id": "K2-10",
+      "konu": "İslam'ın Şartları",
+      "kazanim": "4.2.2",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Ömer, cuma günü babasıyla camiye gitti ve cemaatle birlikte ibadet etti. Ömer hangi ibadeti yerine getirdi?",
+      "secenekler": [
+        "Oruç",
+        "Zekât",
+        "Namaz",
+        "Hac"
+      ],
+      "dogru": 2,
+      "aciklama": "Camide cemaatle kılınan cuma namazı, namaz ibadetidir. Müslümanlar günde beş vakit namaz kılar."
+    },
+    {
+      "id": "K3-01",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Kur'an-ı Kerim'de ayetlerden oluşan bölümlerin adı nedir?",
+      "secenekler": [
+        "Cüz",
+        "Hadis",
+        "Dua",
+        "Sure"
+      ],
+      "dogru": 3,
+      "aciklama": "Ayetlerden oluşan bölümlere sure denir. Kur'an-ı Kerim'de 114 sure vardır."
+    },
+    {
+      "id": "K3-02",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Kur'an-ı Kerim'deki surelerin içinde yer alan her bir bölüme ne ad verilir?",
+      "secenekler": [
+        "Ayet",
+        "Cüz",
+        "Hatim",
+        "Sure"
+      ],
+      "dogru": 0,
+      "aciklama": "Surelerin içindeki her bir bölüme ayet denir."
+    },
+    {
+      "id": "K3-03",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Kur'an-ı Kerim kaç cüzden oluşur?",
+      "secenekler": [
+        "Yedi",
+        "On iki",
+        "Otuz",
+        "Yüz on dört"
+      ],
+      "dogru": 2,
+      "aciklama": "Kur'an-ı Kerim otuz cüzden oluşur. Bir cüz yaklaşık yirmi sayfadır."
+    },
+    {
+      "id": "K3-04",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Kur'an-ı Kerim'de kaç sure vardır?",
+      "secenekler": [
+        "Altı",
+        "Yüz on dört",
+        "Otuz",
+        "Kırk"
+      ],
+      "dogru": 1,
+      "aciklama": "Kur'an-ı Kerim'de 114 sure vardır. İlk sure Fâtiha, son sure Nâs Suresi'dir."
+    },
+    {
+      "id": "K3-05",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Kur'an-ı Kerim hangi peygambere indirilmiştir?",
+      "secenekler": [
+        "Hz. Musa",
+        "Hz. Davut",
+        "Hz. İsa",
+        "Hz. Muhammed (sav)"
+      ],
+      "dogru": 3,
+      "aciklama": "Kur'an-ı Kerim, Allah tarafından Cebrail aracılığıyla Hz. Muhammed'e (sav) indirilmiştir."
+    },
+    {
+      "id": "K3-06",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Mustafa, Kur'an-ı Kerim'i bölüm bölüm okuyor. Her gün yaklaşık yirmi sayfalık bir bölümü bitiriyor. Bu yaklaşık yirmi sayfalık bölümlere ne ad verilir?",
+      "secenekler": [
+        "Ayet",
+        "Cüz",
+        "Sure",
+        "Hadis"
+      ],
+      "dogru": 1,
+      "aciklama": "Kur'an-ı Kerim'in yaklaşık yirmi sayfalık bölümlerine cüz denir."
+    },
+    {
+      "id": "K3-07",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Büşra, Kur'an-ı Kerim'i en baştan okumaya başlamak istiyor. İlk olarak hangi sureyi okumalıdır?",
+      "secenekler": [
+        "Fâtiha Suresi",
+        "Nâs Suresi",
+        "İhlâs Suresi",
+        "Kevser Suresi"
+      ],
+      "dogru": 0,
+      "aciklama": "Kur'an-ı Kerim'in ilk suresi Fâtiha Suresi'dir."
+    },
+    {
+      "id": "K3-08",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Yusuf'un babası \"Kur'an-ı Kerim'i başından sonuna kadar okuyup bitirdim.\" dedi. Kur'an-ı Kerim'i baştan sona okuyup bitirmeye ne ad verilir?",
+      "secenekler": [
+        "Ezan",
+        "İftar",
+        "Hatim",
+        "Sahur"
+      ],
+      "dogru": 2,
+      "aciklama": "Kur'an-ı Kerim'i baştan sona okuyup bitirmeye hatim denir."
+    },
+    {
+      "id": "K3-09",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "gunluk",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Ahmet'in öğretmeni \"Bugün Fâtiha Suresi'nin ilk üç ayetini okuyacağız.\" dedi. Buna göre Fâtiha Suresi neyden oluşur?",
+      "secenekler": [
+        "Cüzlerden",
+        "Hadislerden",
+        "Kitaplardan",
+        "Ayetlerden"
+      ],
+      "dogru": 3,
+      "aciklama": "Sureler ayetlerden oluşur. Fâtiha Suresi yedi ayettir."
+    },
+    {
+      "id": "K3-10",
+      "konu": "Kur'an-ı Kerim",
+      "kazanim": "4.2.3",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Kur'an-ı Kerim hangi dilde indirilmiştir?",
+      "secenekler": [
+        "Arapça",
+        "Türkçe",
+        "Farsça",
+        "Yunanca"
+      ],
+      "dogru": 0,
+      "aciklama": "Kur'an-ı Kerim Arapça olarak indirilmiştir. Anlamını öğrenmek için meallerden yararlanırız."
+    },
+    {
+      "id": "K4-01",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "\"Âmentü\" kelimesinin anlamı nedir?",
+      "secenekler": [
+        "Okudum",
+        "İnandım",
+        "Duydum",
+        "Başladım"
+      ],
+      "dogru": 1,
+      "aciklama": "\"Âmentü\" kelimesi \"inandım\" anlamına gelir."
+    },
+    {
+      "id": "K4-02",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Âmentü duasında İslam'ın hangi temel konuları sayılır?",
+      "secenekler": [
+        "Namaz vakitleri",
+        "Sure isimleri",
+        "İnanç esasları",
+        "Bayram günleri"
+      ],
+      "dogru": 2,
+      "aciklama": "Âmentü duası, İslam'ın altı inanç esasını bir arada dile getirir."
+    },
+    {
+      "id": "K4-03",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Âmentü duasında sözü edilen \"ahiret günü\" hangi inanç esasıyla ilgilidir?",
+      "secenekler": [
+        "Ahirete iman",
+        "Kitaplara iman",
+        "Meleklere iman",
+        "Kadere iman"
+      ],
+      "dogru": 0,
+      "aciklama": "Âmentü duasındaki \"ahiret günü\" ifadesi ahirete imanı anlatır."
+    },
+    {
+      "id": "K4-04",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Âmentü duasındaki \"ve melâiketihî\" ifadesi neye inandığımızı anlatır?",
+      "secenekler": [
+        "Peygamberlere",
+        "Kitaplara",
+        "Ahiret gününe",
+        "Allah'ın meleklerine"
+      ],
+      "dogru": 3,
+      "aciklama": "\"Ve melâiketihî\" ifadesi \"ve meleklerine\" anlamına gelir; meleklere imanı anlatır."
+    },
+    {
+      "id": "K4-05",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Âmentü duasındaki \"ve kütübihî\" ifadesi neye inandığımızı anlatır?",
+      "secenekler": [
+        "Allah'ın kitaplarına",
+        "Meleklere",
+        "Kadere",
+        "Ahiret gününe"
+      ],
+      "dogru": 0,
+      "aciklama": "\"Ve kütübihî\" ifadesi \"ve kitaplarına\" anlamına gelir; kitaplara imanı anlatır."
+    },
+    {
+      "id": "K4-06",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Âmentü duasındaki \"ve rusülihî\" ifadesi neye inandığımızı anlatır?",
+      "secenekler": [
+        "Kitaplarına",
+        "Peygamberlerine",
+        "Meleklerine",
+        "Kadere"
+      ],
+      "dogru": 1,
+      "aciklama": "\"Ve rusülihî\" ifadesi \"ve peygamberlerine\" anlamına gelir; peygamberlere imanı anlatır."
+    },
+    {
+      "id": "K4-07",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Zehra, Âmentü duasını ezberledi ve anlamını öğrendi. Bu duayı okuyan bir Müslüman neyi dile getirmiş olur?",
+      "secenekler": [
+        "Günlük ders programını",
+        "Bayram tebriğini",
+        "İnandığı temel esasları",
+        "Yolculuk planını"
+      ],
+      "dogru": 2,
+      "aciklama": "Âmentü duasını okuyan kişi, İslam'ın inanç esaslarına inandığını dile getirir."
+    },
+    {
+      "id": "K4-08",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "gunluk",
+      "zorluk": 2,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Öğretmen, Âmentü duasının sonundaki \"Şahitlik ederim ki Allah'tan başka ilah yoktur...\" sözlerini açıkladı. Bu sözler İslam'ın hangi şartını hatırlatır?",
+      "secenekler": [
+        "Oruç tutmak",
+        "Zekât vermek",
+        "Hacca gitmek",
+        "Kelime-i şehadet getirmek"
+      ],
+      "dogru": 3,
+      "aciklama": "Âmentü duasının son bölümü kelime-i şehadettir. Kelime-i şehadet getirmek İslam'ın ilk şartıdır."
+    },
+    {
+      "id": "K4-09",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Kerem, Âmentü duasının \"Âmentü billâhi\" yani \"Allah'a inandım\" bölümünü okudu. Bu bölüm hangi inanç esasını anlatır?",
+      "secenekler": [
+        "Meleklere iman",
+        "Allah'a iman",
+        "Kadere iman",
+        "Kitaplara iman"
+      ],
+      "dogru": 1,
+      "aciklama": "\"Âmentü billâhi\" sözü \"Allah'a inandım\" demektir ve Allah'a imanı anlatır."
+    },
+    {
+      "id": "K4-10",
+      "konu": "Âmentü",
+      "kazanim": "4.2.4",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "hazir",
+      "acik": true,
+      "soru": "Elif, Âmentü duasında sayılan inanç esaslarını parmaklarıyla tek tek saydı. Elif kaç parmak kullanmıştır?",
+      "secenekler": [
+        "Dört",
+        "Sekiz",
+        "On",
+        "Altı"
+      ],
+      "dogru": 3,
+      "aciklama": "Âmentü duasında altı inanç esası sayılır: Allah, melekler, kitaplar, peygamberler, ahiret günü ve kader."
+    },
+    {
+      "id": "Y1-01",
+      "konu": "Yardımlaşma",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Komşunuzun elindeki alışveriş poşetleri çok ağır. Yardımlaşmaya önem veren biri ne yapar?",
+      "secenekler": [
+        "Poşetleri taşımaya yardım eder.",
+        "Görmemiş gibi yoluna devam eder.",
+        "Poşetlerin içinde ne olduğunu sorar.",
+        "Uzaktan izleyip güler."
+      ],
+      "dogru": 0,
+      "aciklama": "Zorlanan birinin yükünü paylaşmak yardımlaşmadır."
+    },
+    {
+      "id": "Y1-02",
+      "konu": "Yardımlaşma",
+      "kazanim": "",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Aşağıdakilerden hangisi yardımlaşmaya örnektir?",
+      "secenekler": [
+        "Oyuncağını kimseyle paylaşmamak",
+        "Hasta arkadaşına ders notlarını götürmek",
+        "Sırada başkasının önüne geçmek",
+        "Düşen arkadaşını görüp uzaklaşmak"
+      ],
+      "dogru": 1,
+      "aciklama": "Hasta arkadaşımızın derslerinden geri kalmaması için destek olmak yardımlaşmadır."
+    },
+    {
+      "id": "Y1-03",
+      "konu": "Yardımlaşma",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 2,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Sınıfta bir yardım kampanyası yapılıyor. Zeynep yardımını kimseye övünmeden veriyor. Zeynep'in bu davranışı neyi gösterir?",
+      "secenekler": [
+        "Yardım etmekten çekindiğini",
+        "Kampanyayı önemsemediğini",
+        "Yardımı gösteriş için yapmadığını",
+        "Arkadaşlarına güvenmediğini"
+      ],
+      "dogru": 2,
+      "aciklama": "Yardım ederken övünmemek, karşımızdaki kişiyi incitmemek için de önemlidir."
+    },
+    {
+      "id": "Y1-04",
+      "konu": "Yardımlaşma",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 2,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Deprem bölgesine gönderilecek yardım kolisine hangi eşyayı koymak doğru olur?",
+      "secenekler": [
+        "Yırtık ve kirli giysiler",
+        "Son kullanma tarihi geçmiş yiyecekler",
+        "Bozuk oyuncaklar",
+        "Temiz ve kullanılabilir giysiler"
+      ],
+      "dogru": 3,
+      "aciklama": "Yardım ederken karşımızdaki kişinin ihtiyacını ve onurunu düşünür, işe yarar eşyalar göndeririz."
+    },
+    {
+      "id": "Y1-05",
+      "konu": "Yardımlaşma",
+      "kazanim": "",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "İnsanların birbirine yardım etmesi toplumda neyi güçlendirir?",
+      "secenekler": [
+        "Dayanışmayı",
+        "Bencilliği",
+        "Kavgayı",
+        "İsrafı"
+      ],
+      "dogru": 0,
+      "aciklama": "Yardımlaşma, insanların birbirine destek olmasını yani dayanışmayı güçlendirir."
+    },
+    {
+      "id": "Y2-01",
+      "konu": "Emanet",
+      "kazanim": "",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "\"Emanet\" ne demektir?",
+      "secenekler": [
+        "Satın alınan yeni eşya",
+        "Korunması için birine bırakılan şey",
+        "Çöpe atılan eski eşya",
+        "Yarışmada kazanılan ödül"
+      ],
+      "dogru": 1,
+      "aciklama": "Emanet, koruması ve geri vermesi için birine bırakılan şeydir."
+    },
+    {
+      "id": "Y2-02",
+      "konu": "Emanet",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Ali, arkadaşından ödünç aldığı kitabı okudu. Emanete önem veren Ali ne yapmalıdır?",
+      "secenekler": [
+        "Kitabı kendi dolabında saklamalı",
+        "Kitabı başka birine satmalı",
+        "Kitabı temiz biçimde ve zamanında geri vermeli",
+        "Kitabın sayfalarını karalamalı"
+      ],
+      "dogru": 2,
+      "aciklama": "Ödünç alınan eşya emanettir; korunur ve zamanında geri verilir."
+    },
+    {
+      "id": "Y2-03",
+      "konu": "Emanet",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Bahçede içinde para olan bir cüzdan buldun. En doğru davranış hangisidir?",
+      "secenekler": [
+        "Parayı alıp cüzdanı bırakmak",
+        "Cüzdanı saklayıp kimseye söylememek",
+        "Parayı arkadaşlarla paylaşmak",
+        "Cüzdanı öğretmene teslim etmek"
+      ],
+      "dogru": 3,
+      "aciklama": "Bulunan eşya bizim değildir. Sahibine ulaşması için güvenilir bir büyüğe teslim edilir."
+    },
+    {
+      "id": "Y2-04",
+      "konu": "Emanet",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 2,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Elif, ödünç aldığı kalemi yanlışlıkla kırdı. Ne yapması doğru olur?",
+      "secenekler": [
+        "Durumu söyleyip özür dilemesi ve zararı karşılamayı önermesi",
+        "Kalemi gizlice çantaya koyması",
+        "Başka bir arkadaşını suçlaması",
+        "Kalemi hiç almadığını söylemesi"
+      ],
+      "dogru": 0,
+      "aciklama": "Emanete zarar geldiğinde doğruyu söylemek ve zararı karşılamak güvenilir olmanın gereğidir."
+    },
+    {
+      "id": "Y2-05",
+      "konu": "Emanet",
+      "kazanim": "",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Kendisine bırakılan eşyayı koruyan ve sözünde duran kişi için hangi sözcük kullanılır?",
+      "secenekler": [
+        "Aceleci",
+        "Güvenilir",
+        "Unutkan",
+        "Çekingen"
+      ],
+      "dogru": 1,
+      "aciklama": "Emaneti koruyan ve sözünü tutan kişiye güvenilir insan denir."
+    },
+    {
+      "id": "Y3-01",
+      "konu": "Sorumluluk",
+      "kazanim": "",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Aşağıdakilerden hangisi 4. sınıf öğrencisinin sorumluluklarından biridir?",
+      "secenekler": [
+        "Araba kullanmak",
+        "Evin faturalarını ödemek",
+        "Ödevlerini zamanında yapmak",
+        "Hastaları ameliyat etmek"
+      ],
+      "dogru": 2,
+      "aciklama": "Ödevlerini zamanında yapmak bir öğrencinin yaşına uygun sorumluluğudur."
+    },
+    {
+      "id": "Y3-02",
+      "konu": "Sorumluluk",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Sınıfın çiçeklerini sulama görevi bu hafta Mert'te. Mert görevini unuttuğunu fark etti. Ne yapmalıdır?",
+      "secenekler": [
+        "Çiçekleri başkasının sulamasını beklemeli",
+        "Görevi hiç almamış gibi davranmalı",
+        "Çiçekleri dolaba saklamalı",
+        "Hemen çiçekleri sulamalı ve unutmamak için önlem almalı"
+      ],
+      "dogru": 3,
+      "aciklama": "Sorumluluk sahibi kişi hatasını fark edince düzeltir ve tekrarlanmaması için önlem alır."
+    },
+    {
+      "id": "Y3-03",
+      "konu": "Sorumluluk",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Parkta oynadıktan sonra yerde çöplerinizin kaldığını gördünüz. Sorumlu bir davranış hangisidir?",
+      "secenekler": [
+        "Çöpleri toplayıp çöp kutusuna atmak",
+        "Çöpleri çalıların altına itmek",
+        "\"Temizlik görevlisi toplar\" deyip gitmek",
+        "Çöpleri başkasının yanına bırakmak"
+      ],
+      "dogru": 0,
+      "aciklama": "Ortak kullandığımız yerleri temiz bırakmak hepimizin sorumluluğudur."
+    },
+    {
+      "id": "Y3-04",
+      "konu": "Sorumluluk",
+      "kazanim": "",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Bir insanın yaptığı davranışın sonucunu kabul etmesine ne denir?",
+      "secenekler": [
+        "Şaka yapmak",
+        "Sorumluluk almak",
+        "Vakit geçirmek",
+        "Oyun kurmak"
+      ],
+      "dogru": 1,
+      "aciklama": "Davranışlarımızın sonucunu kabul etmek ve gereğini yapmak sorumluluk almaktır."
+    },
+    {
+      "id": "Y3-05",
+      "konu": "Sorumluluk",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 2,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Grup çalışmasında Ayşe kendi bölümünü bitirdi, bir arkadaşı ise zorlanıyor. Hem sorumlu hem yardımsever davranış hangisidir?",
+      "secenekler": [
+        "Arkadaşının bölümüyle alay etmek",
+        "Öğretmene yalnız kendi adını yazdırmak",
+        "Arkadaşına nasıl yapacağını göstererek destek olmak",
+        "Kendi bölümünü de silmek"
+      ],
+      "dogru": 2,
+      "aciklama": "Kendi görevini yapmak sorumluluk, zorlanan arkadaşa destek olmak yardımlaşmadır."
+    },
+    {
+      "id": "Y4-01",
+      "konu": "Can Kurtarma",
+      "kazanim": "",
+      "tur": "bilgi",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Türkiye'de acil bir durumda hangi numara aranır?",
+      "secenekler": [
+        "112",
+        "444",
+        "182",
+        "100"
+      ],
+      "dogru": 0,
+      "aciklama": "Türkiye'de ambulans, itfaiye ve polis gibi acil yardım çağrıları için 112 aranır."
+    },
+    {
+      "id": "Y4-02",
+      "konu": "Can Kurtarma",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Yolda yaralı birini gördün. İlk yapman gereken nedir?",
+      "secenekler": [
+        "Yaralıyı tek başına taşımaya çalışmak",
+        "Bir büyüğe haber vermek ve 112'nin aranmasını sağlamak",
+        "Yaralıya hemen yemek yedirmek",
+        "Fotoğraf çekip eve gitmek"
+      ],
+      "dogru": 1,
+      "aciklama": "Önce kendi güvenliğimizi korur, bir büyüğe haber verir ve 112'nin aranmasını sağlarız. Yaralıyı bilinçsizce taşımak zarar verebilir."
+    },
+    {
+      "id": "Y4-03",
+      "konu": "Can Kurtarma",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 1,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Siren çalan bir ambulans yaklaşırken sürücüler ne yapmalıdır?",
+      "secenekler": [
+        "Ambulansla yarışmalı",
+        "Yolun ortasında durup beklemeli",
+        "Ambulansın önüne geçmeli",
+        "Güvenli biçimde kenara çekilip yol vermeli"
+      ],
+      "dogru": 3,
+      "aciklama": "Ambulansa yol vermek, bir hastaya daha çabuk ulaşılmasını sağlar."
+    },
+    {
+      "id": "Y4-04",
+      "konu": "Can Kurtarma",
+      "kazanim": "",
+      "tur": "gunluk",
+      "zorluk": 2,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Bir arkadaşın şaka olsun diye 112'yi aramak istiyor. Ona ne söylemelisin?",
+      "secenekler": [
+        "\"Hattı boş yere meşgul edersek gerçekten yardım bekleyenler zarar görebilir.\"",
+        "\"Ben de arayayım, daha eğlenceli olur.\"",
+        "\"Sadece geceleri arayabiliriz.\"",
+        "\"Kimse fark etmezse sorun olmaz.\""
+      ],
+      "dogru": 0,
+      "aciklama": "Gereksiz çağrılar, acil yardıma ihtiyacı olanlara ulaşılmasını geciktirebilir."
+    },
+    {
+      "id": "Y4-05",
+      "konu": "Can Kurtarma",
+      "kazanim": "",
+      "tur": "bilgi",
+      "zorluk": 2,
+      "durum": "onay_bekliyor",
+      "acik": false,
+      "soru": "Kurtarma ekipleri bir afette çalışırken önce neyi düşünür?",
+      "secenekler": [
+        "Eşyaların fiyatını",
+        "Fotoğrafların güzelliğini",
+        "İnsanların can güvenliğini",
+        "Yarışı kimin kazanacağını"
+      ],
+      "dogru": 2,
+      "aciklama": "İnsan hayatı çok değerlidir. Kurtarma çalışmalarında önce can güvenliği düşünülür."
+    }
+  ]
+}

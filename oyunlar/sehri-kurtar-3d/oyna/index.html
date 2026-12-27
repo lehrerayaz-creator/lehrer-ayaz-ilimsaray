@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32x32.png">
+<script defer src="../../ortak.js?v=20261227"></script>
+<script src="../parca.js?v=20261227"></script>
+<title>Şehri Kurtar 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1c2433;touch-action:none;overscroll-behavior:none;user-select:none}
+#oyun{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+#yukle{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:700 44px sans-serif;text-align:center;padding:0 8vw}
+#cubuk{width:min(60vw,900px);height:22px;margin-top:36px;background:#ffffff30;border-radius:11px;overflow:hidden}
+#dolu{width:0;height:100%;background:#f58a1f}
+</style>
+</head>
+<body>
+<canvas id="oyun" tabindex="-1"></canvas>
+<div id="yukle"><div id="yazi">Şehri Kurtar 3D açılıyor…</div><div id="cubuk"><div id="dolu"></div></div></div>
+<script>
+var yazi=document.getElementById("yazi"),tuval=document.getElementById("oyun");
+function hata(m){document.getElementById("yukle").style.display="flex";document.getElementById("cubuk").style.display="none";yazi.textContent=m;}
+// Ses çözücüsü olmayan tarayıcıda (AAC'siz Firefox kurulumları) oyun sessiz açılır; Unity yükleyicisi bunu açılış hatası saymasın.
+window.addEventListener("unhandledrejection",function(e){
+  var r=e.reason;
+  if(r&&(r.name==="EncodingError"||/decodeAudioData/.test(r.message||""))){e.preventDefault();e.stopImmediatePropagation();window.sesYok=true;}
+});
+["contextmenu","gesturestart","dblclick"].forEach(function(o){document.addEventListener(o,function(e){e.preventDefault();});});
+document.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault();},{passive:false});
+// 4K tahtada 1080 satır çizilir, tarayıcı büyütür.
+function oran(){return Math.min(window.devicePixelRatio||1,1080/Math.max(1,Math.min(innerWidth,innerHeight)));}
+var ayar={
+  dataUrl:"Build/oyun.data",frameworkUrl:"Build/oyun.framework.js?v=20261227",codeUrl:"Build/oyun.wasm",
+  streamingAssetsUrl:"StreamingAssets",companyName:"Sehri Kurtar Studio",productName:"Sehri Kurtar 3D",productVersion:"1.4.0",
+  devicePixelRatio:oran(),autoSyncPersistentDataPath:true,
+  arguments:window.SK_ARGUMAN||[],
+  showBanner:function(m,t){console.log("["+t+"] "+m);if(t==="error"&&!window.oyunOrnegi)hata("Oyun açılamadı: "+(m&&m.message||m));}
+};
+if(!document.createElement("canvas").getContext("webgl2")) hata("Bu tarayıcıda WebGL 2 kapalı ya da ekran kartı desteklemiyor.");
+else{
+  var s=document.createElement("script");s.src="Build/oyun.loader.js?v=20261227";
+  s.onerror=function(){hata("Oyun dosyaları eksik. Sayfayı yenileyin.");};
+  s.onload=function(){
+    var dolu=document.getElementById("dolu");
+    parcaListesi("../").then(function(m){
+      var top=m.data.boyut+m.wasm.boyut,inen=0;
+      function ilerle(n){inen+=n;dolu.style.width=(80*inen/top)+"%";yazi.textContent="Şehri Kurtar 3D indiriliyor… "+Math.round(inen/1048576)+" / "+Math.round(top/1048576)+" MB";}
+      return parcaBirlestir("Build/",m.wasm,"application/wasm",true,ilerle).then(function(w){ayar.codeUrl=URL.createObjectURL(w);
+        return parcaBirlestir("Build/",m.data,"application/octet-stream",true,ilerle);}).then(function(d){ayar.dataUrl=URL.createObjectURL(d);});
+    }).then(function(){yazi.textContent="Şehri Kurtar 3D açılıyor…";
+      return createUnityInstance(tuval,ayar,function(p){dolu.style.width=(80+20*p)+"%";});})
+      .then(function(o){window.oyunOrnegi=o;document.getElementById("yukle").style.display="none";URL.revokeObjectURL(ayar.dataUrl);URL.revokeObjectURL(ayar.codeUrl);tuval.focus();})
+      .catch(function(m){hata("Oyun açılamadı: "+(m&&m.message||m));});
+  };
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

@@ -541,3 +541,45 @@ button { font: inherit; cursor: pointer; }
 .kale-tezgah-panel .kt-dugmeler { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
 .kale-hud[hidden] { display: none; }
 .kh-iki .kale-hud { top: 84px; min-width: min(360px, 90%); font-size: clamp(11px, 1.6vmin, 15px); }
+
+/* v12: küçük yatay ekran (Android telefon). Soru panelinde "Devam", 6. bölüm
+   tezgâhında "Hazırım/Kapat" her zaman görünür ve dokunulabilir; uzun içerik
+   parmakla kaydırılır. */
+.panel, .kale-tezgah-panel, .kc-panel, .bk-kart, .iy-soru-kart { touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.soru-panel .geri-bildirim.dogru { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -0.5em 0.9em rgba(255, 248, 234, 0.95); }
+.kale-tezgah-panel .kt-dugmeler { position: sticky; bottom: 0; z-index: 2; background: #fffaf0; padding: 8px 0 2px; box-shadow: 0 -8px 10px -8px rgba(0, 0, 0, 0.25); }
+@media (max-height: 520px) {
+  .panel { padding: 0.7em 1em; max-height: 96vh; }
+  .soru-panel .soru-ust { padding-bottom: 0.3em; }
+  .soru-panel .soru-metin { font-size: 1.22em; margin: 0.35em 0; }
+  .soru-panel .secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35em; }
+  .soru-panel .secenek { min-height: 2.2em; padding: 0.3em 0.6em; font-size: 1.05em; }
+  .soru-panel .soru-alt { display: none; }
+  .soru-panel.cevaplandi .secenek:not(.dogru) { display: none; }
+  .soru-panel.cevaplandi .secenekler { grid-template-columns: 1fr; }
+  .soru-panel .geri-bildirim { margin-top: 0.45em; padding: 0.45em 0.7em; font-size: 0.95em; }
+  .soru-panel .geri-bildirim.dogru { display: flex; flex-direction: column; max-height: 72vh; }
+  .soru-panel .geri-bildirim.dogru > div:not(.gb-baslik) { overflow-y: auto; min-height: 0; touch-action: pan-y; }
+  .soru-panel .geri-bildirim .buyuk-dugme { flex: none; margin-top: 0.35em; min-height: 2.4em; padding: 0.35em 1em; }
+  .kale-tezgah-panel { padding: 10px 12px 8px; max-height: 96%; font-size: 14px; }
+  .kale-tezgah-panel .kt-alt { display: none; }
+  .kale-esya { padding: 4px 8px; margin: 3px 0; }
+  .kale-esya .ke-ikon { font-size: 1.35em; }
+  .kale-tezgah-panel .kt-dugmeler .buyuk-dugme, .kale-tezgah-panel .kt-dugmeler .orta-dugme { min-height: 2.4em; padding: 0.35em 1em; }
+}
+/* v12: iki/dört kişilik yarım ekran soru kartı, küçük yatay ekran. Dört şık
+   ve "Kapıyı Aç" kaydırmadan görünür. */
+.iy-soru-kart .iy-gb.dogru { position: sticky; bottom: 0; z-index: 2; }
+@media (max-height: 520px) {
+  .iy-soru { top: 12%; bottom: 2%; }
+  .iy-soru-kart { padding: 0.45em 0.65em; font-size: 14px; }
+  .iy-soru-ust { padding-bottom: 0.2em; }
+  .iy-soru-ust .kapi-ikon { font-size: 1.3em; }
+  .iy-soru-tur { margin-top: 0.2em; }
+  .iy-soru-metin { font-size: 1.18em; margin: 0.3em 0; }
+  .iy-secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35em; }
+  .iy-secenek { min-height: 46px; font-size: 1em; padding: 0.3em 0.5em; gap: 0.45em; }
+  .iy-secenek .harf { width: 1.7em; height: 1.7em; }
+  .iy-gb { margin-top: 0.35em; padding: 0.4em 0.6em; }
+  .iy-devam { min-height: 48px; margin-top: 0.3em; }
+}
