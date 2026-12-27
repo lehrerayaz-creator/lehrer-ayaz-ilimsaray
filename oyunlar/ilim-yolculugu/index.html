@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İlim ve Tarih Yolculuğu — Yasin Ayaz İlimsaray Oyunlar</title>
+<meta name="description" content="Genç Türk lise öğrencileri için DKAB, Hadis Usulü, İslam Tarihi ve Değerler Eğitimi ekseninde 3 oyun modlu (Hikmet & Değerler, 60 Saniye Maraton, Kavram Eşleştirme) etkileşimli İlimsaray oyunu.">
+<meta name="keywords" content="İlim ve Tarih Yolculuğu, İlimsaray, Yasin Ayaz, DKAB oyunu, Hadis Usulü oyunu, Değerler Eğitimi oyunu, Kodlamalı Özet, kavram eşleştirme, lise DKAB">
+<meta name="author" content="Yasin Ayaz">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#341e10">
+<link rel="canonical" href="https://yasin-ayaz-ilimsaray.space.fast/oyunlar/ilim-yolculugu/">
+<link rel="icon" type="image/x-icon" href="../../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Yasin Ayaz — İlimsaray Oyunlar">
+<meta property="og:title" content="İlim ve Tarih Yolculuğu — 3 Modlu DKAB ve Değerler Oyunu">
+<meta property="og:description" content="Hikmet & Değerler, 60 Saniye İlim Maratonu ve Kavram Eşleştirme modlarıyla kodlamalı özet destekli lise eğitim oyunu.">
+<meta property="og:url" content="https://yasin-ayaz-ilimsaray.space.fast/oyunlar/ilim-yolculugu/">
+<meta property="og:image" content="https://yasin-ayaz-ilimsaray.space.fast/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="İlim ve Tarih Yolculuğu — İlimsaray Oyunlar">
+<meta name="twitter:description" content="DKAB, Hadis, İslam Tarihi ve Değerler Eğitimi için 3 modlu etkileşimli tarayıcı oyunu.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "İlim ve Tarih Yolculuğu",
+  "inLanguage": "tr",
+  "genre": ["Educational", "Trivia", "Puzzle"],
+  "gamePlatform": "Web Browser",
+  "operatingSystem": "Web",
+  "url": "https://yasin-ayaz-ilimsaray.space.fast/oyunlar/ilim-yolculugu/",
+  "author": { "@type": "Person", "name": "Yasin Ayaz" },
+  "description": "Genç Türk lise öğrencileri için 3 oyun modlu DKAB, Hadis, İslam Tarihi ve Değerler Eğitimi oyunu."
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,700;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1b1109;
+  --bg2:#341e10;
+  --card:#f7eedc;
+  --card-dark:#24140b;
+  --ink:#2a190d;
+  --ink-soft:#5e422b;
+  --gold:#d8ad66;
+  --gold-bright:#f2cf8c;
+  --accent:#8c4716;
+  --ok:#1f7a4c;
+  --ok-bg:#e2f5ea;
+  --bad:#a82a24;
+  --bad-bg:#fdeaea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100svh;font-family:"Open Sans",system-ui,sans-serif;color:#f7efe4;
+  background:
+    radial-gradient(90% 70% at 50% 0%,rgba(216,173,102,.18),transparent 60%),
+    radial-gradient(circle at 15% 85%,rgba(140,71,22,.28),transparent 50%),
+    linear-gradient(160deg,var(--bg2) 0%,var(--bg1) 70%);
+  display:flex;flex-direction:column;align-items:center;padding:18px 16px 32px;
+}
+
+/* Top navigation bar */
+.topbar{
+  width:min(940px,100%);display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-bottom:16px;flex-wrap:wrap;
+}
+.back-btn,.sound-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+  background:rgba(255,246,232,.09);border:1px solid rgba(216,173,102,.42);color:#f7e8d0;
+  text-decoration:none;font:700 12.5px/1 "Open Sans",sans-serif;cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.back-btn:hover,.sound-btn:hover{background:rgba(216,173,102,.24);transform:translateY(-1px)}
+.top-right{display:flex;align-items:center;gap:8px}
+.best-pill{
+  padding:8px 13px;border-radius:999px;background:rgba(216,173,102,.16);
+  border:1px solid rgba(216,173,102,.45);font:800 12px/1 "Open Sans",sans-serif;color:var(--gold-bright);
+}
+
+/* Main Shell */
+.shell{
+  width:min(940px,100%);background:rgba(28,15,8,.88);border:2px solid #8f6538;border-radius:18px;
+  box-shadow:0 24px 64px rgba(0,0,0,.55),inset 0 0 0 4px rgba(216,173,102,.11);
+  overflow:hidden;position:relative;
+}
+.screen{display:none;padding:28px 26px 30px}
+.screen.active{display:block;animation:fadeIn .32s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Start Screen */
+.hero{text-align:center;margin-bottom:24px}
+.eyebrow{
+  display:inline-block;font:800 11px/1 "Open Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold-bright);background:rgba(216,173,102,.15);border:1px solid rgba(216,173,102,.4);
+  padding:6px 14px;border-radius:999px;margin-bottom:12px;
+}
+.hero h1{font:900 clamp(28px,5vw,42px)/1.1 "Source Serif 4",Georgia,serif;color:#fff7eb;margin-bottom:8px}
+.hero p{font:400 15px/1.55 "Open Sans",sans-serif;color:#e0cab0;max-width:620px;margin:0 auto}
+
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.mode-card{
+  appearance:none;text-align:left;cursor:pointer;
+  background:linear-gradient(160deg,rgba(247,238,220,.98),rgba(235,218,187,.96));
+  color:var(--ink);border:2px solid #9f7242;border-radius:14px;padding:20px 18px;
+  display:flex;flex-direction:column;gap:8px;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.mode-card:hover,.mode-card:focus-visible{transform:translateY(-4px);border-color:var(--gold-bright);box-shadow:0 16px 32px rgba(0,0,0,.42);outline:none}
+.mode-ico{
+  width:48px;height:48px;border-radius:12px;background:#341e10;color:var(--gold-bright);
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+}
+.mode-card h3{font:900 19px/1.2 "Source Serif 4",Georgia,serif;color:#26150a}
+.mode-card p{font:400 13px/1.48 "Open Sans",sans-serif;color:#553b26;flex:1}
+.mode-cta{
+  margin-top:6px;display:inline-flex;align-items:center;gap:6px;
+  font:800 12.5px/1 "Open Sans",sans-serif;color:#7d3d10;text-transform:uppercase;letter-spacing:.05em;
+}
+
+/* HUD */
+.hud{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;
+}
+.hud-box{
+  background:rgba(255,247,235,.07);border:1px solid rgba(216,173,102,.32);border-radius:10px;
+  padding:10px 12px;text-align:center;
+}
+.hud-box small{display:block;font:700 10px/1 "Open Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d6b892;margin-bottom:4px}
+.hud-box b{display:block;font:900 22px/1 "Source Serif 4",Georgia,serif;color:#fff6e8}
+.hud-box.combo b{color:var(--gold-bright)}
+
+.progress-track{height:7px;background:rgba(255,247,235,.12);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#c98a3b,#f2cf8c);transition:width .35s ease}
+
+/* Question Card */
+.q-card{
+  background:linear-gradient(180deg,#faf2e1,#efe0c3);color:var(--ink);
+  border:2px solid #9f7242;border-radius:14px;padding:22px 22px 20px;
+  box-shadow:0 12px 28px rgba(0,0,0,.3);
+}
+.q-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.q-cat{
+  font:800 11px/1 "Open Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px;background:#6f3b14;color:#fff7ec;
+}
+.hint-btn{
+  appearance:none;border:1px solid rgba(111,59,20,.4);background:rgba(154,90,38,.12);color:#5e3110;
+  font:700 11.5px/1 "Open Sans",sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;
+}
+.hint-btn:hover:not(:disabled){background:rgba(154,90,38,.24)}
+.hint-btn:disabled{opacity:.55;cursor:default}
+
+.q-text{font:700 clamp(17px,2.6vw,21px)/1.42 "Source Serif 4",Georgia,serif;color:#26150a;margin-bottom:14px}
+.hint-box{
+  display:none;margin-bottom:14px;padding:10px 13px;border-radius:8px;
+  background:rgba(216,173,102,.25);border-left:4px solid #8c4716;
+  font:600 13px/1.45 "Open Sans",sans-serif;color:#4a290f;
+}
+.hint-box.show{display:block}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{
+  appearance:none;text-align:left;cursor:pointer;
+  display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:10px;
+  background:#fffaf0;border:2px solid rgba(138,96,52,.34);color:#2b190d;
+  font:700 14px/1.35 "Open Sans",sans-serif;transition:transform .16s,border-color .16s,background .16s;
+}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:#8c4716;background:#fff}
+.opt .key{
+  flex:0 0 28px;height:28px;border-radius:7px;background:rgba(138,96,52,.16);color:#6f3b14;
+  display:flex;align-items:center;justify-content:center;font:800 13px/1 "Source Serif 4",Georgia,serif;
+}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok);color:#144d2f}
+.opt.correct .key{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:#6e1915}
+.opt.wrong .key{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+
+.feedback{
+  display:none;margin-top:15px;padding:14px 16px;border-radius:10px;
+  background:rgba(36,20,11,.94);color:#f7efe4;border:1.5px solid var(--gold);
+}
+.feedback.show{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.feedback-text strong{display:block;font:800 13.5px/1.2 "Open Sans",sans-serif;color:var(--gold-bright);margin-bottom:4px}
+.feedback-text p{font:400 13px/1.45 "Open Sans",sans-serif;color:#ecdac2}
+.next-btn{
+  appearance:none;border:0;cursor:pointer;padding:11px 20px;border-radius:9px;
+  background:linear-gradient(180deg,#e4bc7a,#b8833e);color:#211106;
+  font:800 13px/1 "Open Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;
+}
+.next-btn:hover{filter:brightness(1.06)}
+
+/* Matching Mode */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.match-col{display:grid;gap:10px}
+.match-col h4{font:800 12px/1 "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:2px}
+.m-tile{
+  appearance:none;text-align:left;cursor:pointer;padding:13px 14px;border-radius:10px;
+  background:#faf2e1;border:2px solid #9f7242;color:#2b190d;
+  font:700 13.5px/1.38 "Open Sans",sans-serif;transition:transform .16s,border-color .16s,background .16s,opacity .25s;
+}
+.m-tile:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold-bright)}
+.m-tile.selected{background:#ffeec8;border-color:#d88b26;box-shadow:0 0 0 3px rgba(216,173,102,.35)}
+.m-tile.matched{background:var(--ok-bg);border-color:var(--ok);color:#144d2f;opacity:.62;cursor:default}
+.m-tile.shake{background:var(--bad-bg);border-color:var(--bad);animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* Result Screen */
+.result-wrap{text-align:center;max-width:600px;margin:0 auto}
+.rank-badge{
+  width:92px;height:92px;border-radius:50%;margin:0 auto 14px;
+  background:radial-gradient(circle at 35% 30%,#f5d592,#b88034 65%,#6c4112);
+  border:3px solid #fff2cf;display:flex;align-items:center;justify-content:center;font-size:42px;
+  box-shadow:0 12px 28px rgba(0,0,0,.4);
+}
+.result-wrap h2{font:900 32px/1.15 "Source Serif 4",Georgia,serif;color:#fff6e8;margin-bottom:6px}
+.result-rank{font:800 14px/1.2 "Open Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:18px}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  appearance:none;border:0;cursor:pointer;padding:13px 24px;border-radius:10px;
+  background:linear-gradient(180deg,#e4bc7a,#b8833e);color:#211106;
+  font:800 14px/1 "Open Sans",sans-serif;text-decoration:none;
+}
+.btn-secondary{
+  appearance:none;cursor:pointer;padding:13px 22px;border-radius:10px;
+  background:rgba(255,247,235,.09);border:1.5px solid rgba(216,173,102,.45);color:#f7efe4;
+  font:700 14px/1 "Open Sans",sans-serif;text-decoration:none;
+}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-secondary:hover{background:rgba(255,247,235,.16)}
+
+@media (max-width:680px){
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .options,.match-grid{grid-template-columns:1fr}
+  .screen{padding:20px 16px 24px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back-btn" href="../../casebook.html">← İlimsaray Kitabına Dön</a>
+  <div class="top-right">
+    <span class="best-pill" id="bestPill">🏆 En Yüksek: 0</span>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false">🔊 Ses: Açık</button>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- 1. BAŞLANGIÇ EKRANI -->
+  <section class="screen active" id="screenStart">
+    <div class="hero">
+      <span class="eyebrow">Yasin Ayaz · İlimsaray Oyun 03</span>
+      <h1>İlim ve Tarih Yolculuğu</h1>
+      <p>Genç Türk lise öğrencileri için hazırlanmış DKAB, Hadis, İslam Tarihi ve Değerler Eğitimi oyunu. Modunu seç, kodlamalı özetlerle bilgini pekiştir!</p>
+    </div>
+
+    <div class="modes">
+      <button class="mode-card" type="button" data-mode="hikmet">
+        <div class="mode-ico">🧭</div>
+        <h3>Hikmet &amp; Değerler (10 Soru)</h3>
+        <p>DKAB, İslam Tarihi, Hadis ve değerler senaryoları. Her soruda Ayaz Hoca'nın kodlamalı özet açıklaması!</p>
+        <span class="mode-cta">Oyuna Başla →</span>
+      </button>
+
+      <button class="mode-card" type="button" data-mode="maraton">
+        <div class="mode-ico">⏱️</div>
+        <h3>60 Saniye İlim Maratonu</h3>
+        <p>Zamana karşı yarış! Her doğru cevap +3 saniye ve artan seri (kombo) çarpanı kazandırır.</p>
+        <span class="mode-cta">Maratonu Başlat →</span>
+      </button>
+
+      <button class="mode-card" type="button" data-mode="eslestir">
+        <div class="mode-ico">⚡</div>
+        <h3>Kavram Eşleştirme</h3>
+        <p>Temel dinî kavramları ve hadis/tefsir terimlerini doğru açıklamalarıyla en hızlı şekilde eşleştir!</p>
+        <span class="mode-cta">Eşleştirmeye Başla →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. SORU-CEVAP EKRANI (HİKMET & MARATON) -->
+  <section class="screen" id="screenQuiz">
+    <div class="hud">
+      <div class="hud-box"><small>Puan</small><b id="hudScore">0</b></div>
+      <div class="hud-box combo"><small>Seri</small><b id="hudCombo">x1</b></div>
+      <div class="hud-box"><small id="hudThirdLabel">Soru</small><b id="hudThirdVal">1 / 10</b></div>
+      <div class="hud-box"><small>Doğru</small><b id="hudCorrect">0</b></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-cat" id="qCat">DKAB</span>
+        <button class="hint-btn" id="hintBtn" type="button">💡 Kodlamalı İpucu</button>
+      </div>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="hint-box" id="hintBox"></div>
+      <div class="options" id="optionsBox"></div>
+
+      <div class="feedback" id="feedbackBox">
+        <div class="feedback-text">
+          <strong id="fbTitle"></strong>
+          <p id="fbSummary"></p>
+        </div>
+        <button class="next-btn" id="nextQBtn" type="button">Sonraki Soru →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KAVRAM EŞLEŞTİRME EKRANI -->
+  <section class="screen" id="screenMatch">
+    <div class="hud">
+      <div class="hud-box"><small>Puan</small><b id="mScore">0</b></div>
+      <div class="hud-box combo"><small>Tur</small><b id="mRound">1 / 2</b></div>
+      <div class="hud-box"><small>Süre</small><b id="mTime">0 sn</b></div>
+      <div class="hud-box"><small>Eşleşen</small><b id="mDone">0 / 6</b></div>
+    </div>
+
+    <div class="match-grid">
+      <div class="match-col" id="colTerms"><h4>Kavramlar</h4></div>
+      <div class="match-col" id="colDefs"><h4>Açıklamalar</h4></div>
+    </div>
+  </section>
+
+  <!-- 4. SONUÇ EKRANI -->
+  <section class="screen" id="screenResult">
+    <div class="result-wrap">
+      <div class="rank-badge" id="resIcon">🏆</div>
+      <h2 id="resTitle">Tebrikler!</h2>
+      <div class="result-rank" id="resRank">İlimsaray Bilgesi</div>
+      <div class="res-stats">
+        <div class="hud-box"><small>Toplam Puan</small><b id="resScore">0</b></div>
+        <div class="hud-box"><small>Doğru</small><b id="resCorrect">0</b></div>
+        <div class="hud-box combo"><small>En İyi Seri</small><b id="resStreak">0</b></div>
+      </div>
+      <div class="res-actions">
+        <button class="btn-primary" id="replayBtn" type="button">🔄 Tekrar Oyna</button>
+        <button class="btn-secondary" id="menuBtn" type="button">🧭 Mod Seçimine Dön</button>
+        <a class="btn-secondary" href="../../casebook.html">📖 Kitaba Dön</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Ses Motoru (Web Audio API) ---------- */
+let soundOn = true, audioCtx = null;
+function beep(freq, dur, type = "sine", vol = 0.08){
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch(_){}
+}
+const sfxOk = () => { beep(523, .11, "triangle"); setTimeout(() => beep(659, .14, "triangle"), 90); };
+const sfxBad = () => { beep(220, .18, "sawtooth", 0.06); };
+const sfxWin = () => { [523, 659, 784, 1046].forEach((f,i) => setTimeout(() => beep(f, .16, "triangle"), i*90)); };
+
+/* ---------- Lise DKAB, Hadis, İslam Tarihi ve Değerler Soru Havuzu ---------- */
+const QUESTIONS = [
+  {
+    cat: "Hadis Usulü",
+    q: "Bir hadisi rivayet eden ravilerin zincirine (kimden kime aktarıldığına) ne ad verilir?",
+    opts: ["İsnad (Sened)", "Metin", "Tefsir", "İcma"],
+    ans: 0,
+    hint: "Kodlama: 'Sened' kelimesi dayanak ve belge anlamına gelir; hadisin dayandığı ravi zinciridir.",
+    summary: "Hadisin aktarıcı zincirine 'İsnad (Sened)', Hz. Peygamber'e ait söz veya fiilin kendisine ise 'Metin' denir."
+  },
+  {
+    cat: "Değerler Eğitimi",
+    q: "Lisede bir arkadaşının yanlışlıkla unuttuğu defteri koruyup ona eksiksiz teslim etmek hangi temel ahlaki değeri en doğrudan yansıtır?",
+    opts: ["Emanet", "Tevekkül", "İsar", "Zühd"],
+    ans: 0,
+    hint: "Kodlama: Güvenilip bırakılan bir şeyi koruyup sahibine ulaştırma sorumluluğu.",
+    summary: "Emanet; insanın kendisine tevdi edilen can, mal, bilgi ve sorumlulukları güvenle korumasıdır."
+  },
+  {
+    cat: "Kur'an-ı Kerim",
+    q: "Kur'an-ı Kerim'in hem lafzını hem de anlamını en geniş biçimde açıklayan ve yorumlayan ilim dalı hangisidir?",
+    opts: ["Kelam", "Tefsir", "Fıkıh", "Siyer"],
+    ans: 1,
+    hint: "Kodlama: F-S-R kökünden gelir; örtüyü açmak, açıklığa kavuşturmak anlamındadır.",
+    summary: "Tefsir, Kur'an ayetlerinin iniş sebeplerini, dilsel özelliklerini ve hükümlerini açıklayan ilimdir."
+  },
+  {
+    cat: "İslam Tarihi",
+    q: "Hz. Peygamber'in (s.a.v.) Mekke'den Medine'ye gerçekleştirdiği ve İslam tarihinde yeni bir dönem başlatan hicret hangi yılda gerçekleşmiştir?",
+    opts: ["610", "622", "630", "632"],
+    ans: 1,
+    hint: "Kodlama: İlk vahiy 610, Hicret 622, Mekke'nin Fethi 630, Veda Haccı 632.",
+    summary: "622 yılındaki Hicret, Hicri takvimin başlangıcı kabul edilir ve Medine İslam toplumunun temelini atar."
+  },
+  {
+    cat: "Temel Kavramlar",
+    q: "“Allah'ı görüyormuşçasına ibadet etmek; sen O'nu görmesen de O'nun seni gördüğünü bilmektir.” şeklinde tanımlanan kavram hangisidir?",
+    opts: ["İhsan", "İhlas", "Takva", "Sabır"],
+    ans: 0,
+    hint: "Kodlama: Cibril Hadisi'nde İslam ve İman'dan sonra sorulan üçüncü büyük kavram.",
+    summary: "İhsan; her işi ve ibadeti Allah'ın huzurunda olma bilinciyle en güzel şekilde yapmaktır."
+  },
+  {
+    cat: "Hadis Usulü",
+    q: "Yalan üzerine birleşmeleri aklen mümkün olmayan kalabalık bir topluluk tarafından her nesilde rivayet edilen hadis türü hangisidir?",
+    opts: ["Garib", "Mütevatir", "Mürsel", "Zayıf"],
+    ans: 1,
+    hint: "Kodlama: 'Tevatür' kelimesi kesintisiz ve çok güçlü bir topluluk aktarımı demektir.",
+    summary: "Mütevatir hadis, her tabakada yalan söylemeleri imkânsız sayıda ravi tarafından aktarıldığı için kesin bilgi ifade eder."
+  },
+  {
+    cat: "Değerler Eğitimi",
+    q: "Bir grup projesinde kendi hakkın olan övgüyü değil, gerçekten emek veren arkadaşının hakkını savunmak hangi değerin gereğidir?",
+    opts: ["Adalet", "İsraf", "Gıybet", "Tembellik"],
+    ans: 0,
+    hint: "Kodlama: Herkese hakkını vermek ve her şeyi yerli yerine koymak.",
+    summary: "Adalet; hak sahibine hakkını teslim etmek, tarafsız ve hakkaniyetli davranmaktır."
+  },
+  {
+    cat: "İbadetler",
+    q: "Dinen zengin sayılan Müslümanların yılda bir kez mallarının belirli bir oranını ihtiyaç sahiplerine vermesi hangi ibadettir?",
+    opts: ["Fitre", "Zekât", "Kurban", "İtikaf"],
+    ans: 1,
+    hint: "Kodlama: İslam'ın beş şartından biri olan malî ibadet, 'arınma ve bereketlenme' anlamı taşır.",
+    summary: "Zekât, toplumsal dayanışmayı güçlendiren ve nisap miktarı mala sahip Müslümanlara farz olan malî ibadettir."
+  },
+  {
+    cat: "Peygamberler Tarihi",
+    q: "Sabrı ile Kur'an-ı Kerim'de örnek gösterilen ve zorlu hastalığına rağmen şükrünü bırakmayan peygamber kimdir?",
+    opts: ["Hz. Eyyûb (a.s.)", "Hz. Yunus (a.s.)", "Hz. Süleyman (a.s.)", "Hz. İdris (a.s.)"],
+    ans: 0,
+    hint: "Kodlama: Türkçede bile 'Eyyûb sabrı' deyimiyle hafızalara kazınmıştır.",
+    summary: "Hz. Eyyûb (a.s.), ağır imtihanlara karşı gösterdiği sabır ve teslimiyetle müminlere örnek olmuştur."
+  },
+  {
+    cat: "İslam Kültür Mirası",
+    q: "Bağdat'ta Abbasi Halifesi Me'mun döneminde kurulan, tercüme ve bilimsel araştırmaların merkezi hâline gelen ünlü ilim kurumu hangisidir?",
+    opts: ["Nizamiye Medresesi", "Beytülhikme", "Endülüs Kütüphanesi", "Darülkurra"],
+    ans: 1,
+    hint: "Kodlama: Kelime anlamı 'Hikmet Evi'dir.",
+    summary: "Beytülhikme, İslam medeniyetinde astronomi, tıp, matematik ve felsefe çalışmalarının altın çağını başlatmıştır."
+  },
+  {
+    cat: "Temel Kavramlar",
+    q: "İnsanın elinden gelen tüm çabayı gösterdikten sonra sonucu Allah'a bırakıp O'na güvenmesine ne denir?",
+    opts: ["Tevekkül", "Tekebbür", "Tefekkür", "Tevazu"],
+    ans: 0,
+    hint: "Kodlama: Önce tedbir (çaba), sonra Allah'ı vekil kılma!",
+    summary: "Tevekkül, tembellik değil; gerekli tüm sebeplere sarıldıktan sonra Allah'a gönülden güvenmektir."
+  },
+  {
+    cat: "Kur'an-ı Kerim",
+    q: "Kur'an-ı Kerim'de 'oku' emriyle başlayan ve ilk inen ayetleri barındıran sure hangisidir?",
+    opts: ["Fatiha Suresi", "Alak Suresi", "İhlas Suresi", "Kevser Suresi"],
+    ans: 1,
+    hint: "Kodlama: Hira Mağarası'nda inen ilk beş ayet bu surededir.",
+    summary: "Alak Suresi'nin ilk beş ayeti, İslam'ın ilme, okumaya ve kalemle öğrenmeye verdiği önemi gösterir."
+  },
+  {
+    cat: "Değerler Eğitimi",
+    q: "Kendi ihtiyacı olduğu hâlde bir başkasının ihtiyacını kendi ihtiyacının önüne geçirmeye İslam ahlakında ne ad verilir?",
+    opts: ["İsar", "Haset", "Riya", "Cimrilik"],
+    ans: 0,
+    hint: "Kodlama: Ensar'ın Muhacirlere gösterdiği eşsiz fedakârlık ve diğerkâmlık örneği.",
+    summary: "İsar; kardeşlik ve yardımlaşmanın en yüksek derecesi olan özgeciliktir."
+  },
+  {
+    cat: "Siyer",
+    q: "Hz. Peygamber'in (s.a.v.) Medine'ye hicret ettikten sonra farklı inanç ve kabilelerle barış içinde yaşamak için hazırlattığı yazılı belge nedir?",
+    opts: ["Hudeybiye Antlaşması", "Medine Vesikası", "Akabe Biatı", "Hilfü'l-Fudûl"],
+    ans: 1,
+    hint: "Kodlama: Medine'de ortak toplumsal sözleşme ve anayasa niteliği taşıyan vesika.",
+    summary: "Medine Vesikası, din ve vicdan özgürlüğü ile ortak savunma ilkelerini güvence altına alan tarihî bir sözleşmedir."
+  },
+  {
+    cat: "Ahlak",
+    q: "Yapılan ibadet ve iyilikleri yalnızca Allah rızası için, gösterişten uzak bir samimiyetle yerine getirmeye ne denir?",
+    opts: ["İhlas", "Riya", "Kibir", "Gaflet"],
+    ans: 0,
+    hint: "Kodlama: Gösterişin (riyanın) tam zıttı, kalpteki saf samimiyet.",
+    summary: "İhlas; ibadet ve davranışlarda yalnızca Allah'ın rızasını gözetmektir."
+  }
+];
+
+const MATCH_PAIRS = [
+  { term: "İsnad", def: "Hadisi aktaran ravi zinciri" },
+  { term: "Tefsir", def: "Kur'an ayetlerini açıklayan ilim" },
+  { term: "İhsan", def: "Allah'ı görüyormuşçasına kulluk" },
+  { term: "Tevekkül", def: "Çaba sonrası Allah'a güvenmek" },
+  { term: "İsar", def: "Başkasını kendine tercih etmek" },
+  { term: "Beytülhikme", def: "Bağdat'taki tarihî ilim merkezi" },
+  { term: "İhlas", def: "Gösterişsiz, samimi niyet" },
+  { term: "Mütevatir", def: "Kesintisiz büyük topluluk rivayeti" },
+  { term: "Emanet", def: "Güvenle korunan sorumluluk" },
+  { term: "Sıdk", def: "Sözde ve davranışta doğruluk" },
+  { term: "Siyer", def: "Hz. Peygamber'in hayatını inceleyen ilim" },
+  { term: "Takva", def: "Allah'a karşı sorumluluk bilinci" }
+];
+
+/* ---------- Durum & Yardımcılar ---------- */
+const $ = s => document.querySelector(s);
+const BEST_KEY = "ilimsaray_oyun3_best";
+let bestScore = +(localStorage.getItem(BEST_KEY) || 0);
+function updateBest(val){
+  if (val > bestScore){ bestScore = val; localStorage.setItem(BEST_KEY, String(bestScore)); }
+  $('#bestPill').textContent = `🏆 En Yüksek: ${bestScore}`;
+}
+updateBest(bestScore);
+
+$('#soundBtn').addEventListener('click', () => {
+  soundOn = !soundOn;
+  $('#soundBtn').textContent = soundOn ? '🔊 Ses: Açık' : '🔇 Ses: Kapalı';
+  $('#soundBtn').setAttribute('aria-pressed', String(!soundOn));
+});
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('#' + id).classList.add('active');
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ---------- Quiz Modu (Hikmet & Maraton) ---------- */
+let mode = "hikmet", pool = [], qIdx = 0, score = 0, combo = 0, maxCombo = 0, correctCnt = 0;
+let timerId = null, timeLeft = 60, answered = false;
+
+function startQuiz(selectedMode){
+  clearInterval(timerId);
+  mode = selectedMode;
+  pool = shuffle(QUESTIONS);
+  if (mode === "hikmet") pool = pool.slice(0, 10);
+  qIdx = 0; score = 0; combo = 0; maxCombo = 0; correctCnt = 0; timeLeft = 60;
+  $('#hudThirdLabel').textContent = mode === "maraton" ? "Kalan Süre" : "Soru";
+  showScreen("screenQuiz");
+  renderQuestion();
+  if (mode === "maraton"){
+    $('#hudThirdVal').textContent = `${timeLeft} sn`;
+    timerId = setInterval(() => {
+      timeLeft--;
+      $('#hudThirdVal').textContent = `${Math.max(0, timeLeft)} sn`;
+      if (timeLeft <= 0){ clearInterval(timerId); finishGame(); }
+    }, 1000);
+  }
+}
+
+function renderQuestion(){
+  if (qIdx >= pool.length){
+    if (mode === "maraton"){ pool = pool.concat(shuffle(QUESTIONS)); }
+    else { finishGame(); return; }
+  }
+  answered = false;
+  const item = pool[qIdx];
+  $('#hudScore').textContent = score;
+  $('#hudCombo').textContent = `x${Math.min(4, 1 + Math.floor(combo / 2))}`;
+  $('#hudCorrect').textContent = correctCnt;
+  if (mode === "hikmet"){
+    $('#hudThirdVal').textContent = `${qIdx + 1} / ${pool.length}`;
+    $('#progressFill').style.width = `${(qIdx / pool.length) * 100}%`;
+  } else {
+    $('#progressFill').style.width = `${Math.min(100, (timeLeft / 60) * 100)}%`;
+  }
+  $('#qCat').textContent = item.cat;
+  $('#qText').textContent = item.q;
+  $('#hintBox').textContent = item.hint;
+  $('#hintBox').classList.remove('show');
+  $('#hintBtn').disabled = false;
+  $('#feedbackBox').classList.remove('show');
+
+  const letters = ["A", "B", "C", "D"];
+  const box = $('#optionsBox');
+  box.innerHTML = "";
+  item.opts.forEach((optText, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt';
+    b.innerHTML = `<span class="key">${letters[i]}</span><span>${optText}</span>`;
+    b.addEventListener('click', () => handleAnswer(i, b));
+    box.appendChild(b);
+  });
+}
+
+$('#hintBtn').addEventListener('click', () => {
+  $('#hintBox').classList.add('show');
+  $('#hintBtn').disabled = true;
+  beep(440, .08, "sine", 0.05);
+});
+
+function handleAnswer(choice, btn){
+  if (answered) return;
+  answered = true;
+  const item = pool[qIdx];
+  const all = [...$('#optionsBox').children];
+  all.forEach(b => b.disabled = true);
+
+  if (choice === item.ans){
+    btn.classList.add('correct');
+    combo++;
+    if (combo > maxCombo) maxCombo = combo;
+    correctCnt++;
+    const mult = Math.min(4, 1 + Math.floor((combo - 1) / 2));
+    const gain = 100 * mult;
+    score += gain;
+    if (mode === "maraton") timeLeft = Math.min(90, timeLeft + 3);
+    sfxOk();
+    $('#fbTitle').textContent = `✓ Doğru! +${gain} Puan` + (mode === "maraton" ? " (+3 sn)" : "");
+  } else {
+    btn.classList.add('wrong');
+    all[item.ans].classList.add('correct');
+    combo = 0;
+    sfxBad();
+    $('#fbTitle').textContent = `✕ Yanlış — Doğru Cevap: ${item.opts[item.ans]}`;
+  }
+  $('#hudScore').textContent = score;
+  $('#hudCombo').textContent = `x${Math.min(4, 1 + Math.floor(combo / 2))}`;
+  $('#hudCorrect').textContent = correctCnt;
+  $('#fbSummary').textContent = item.summary;
+  $('#nextQBtn').textContent = (mode === "hikmet" && qIdx === pool.length - 1) ? "Sonucu Gör →" : "Sonraki Soru →";
+  $('#feedbackBox').classList.add('show');
+}
+
+$('#nextQBtn').addEventListener('click', () => { qIdx++; renderQuestion(); });
+
+/* ---------- Kavram Eşleştirme Modu ---------- */
+let mRound = 1, mScore = 0, mElapsed = 0, mMatched = 0, mSelTerm = null, mSelDef = null, mTimer = null, mAllPairs = [];
+
+function startMatch(){
+  clearInterval(mTimer);
+  mode = "eslestir";
+  mAllPairs = shuffle(MATCH_PAIRS);
+  mRound = 1; mScore = 0; mElapsed = 0; combo = 0; maxCombo = 0; correctCnt = 0;
+  showScreen("screenMatch");
+  renderMatchRound();
+  mTimer = setInterval(() => {
+    mElapsed++;
+    $('#mTime').textContent = `${mElapsed} sn`;
+  }, 1000);
+}
+
+function renderMatchRound(){
+  mMatched = 0; mSelTerm = null; mSelDef = null;
+  const slice = mAllPairs.slice((mRound - 1) * 6, mRound * 6);
+  $('#mScore').textContent = mScore;
+  $('#mRound').textContent = `${mRound} / 2`;
+  $('#mTime').textContent = `${mElapsed} sn`;
+  $('#mDone').textContent = `0 / 6`;
+
+  const colT = $('#colTerms'), colD = $('#colDefs');
+  colT.innerHTML = '<h4>Kavramlar</h4>';
+  colD.innerHTML = '<h4>Açıklamalar</h4>';
+
+  shuffle(slice).forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'm-tile'; b.textContent = p.term; b.dataset.key = p.term;
+    b.addEventListener('click', () => selectMatch('term', b));
+    colT.appendChild(b);
+  });
+  shuffle(slice).forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'm-tile'; b.textContent = p.def; b.dataset.key = p.term;
+    b.addEventListener('click', () => selectMatch('def', b));
+    colD.appendChild(b);
+  });
+}
+
+function selectMatch(kind, btn){
+  if (btn.classList.contains('matched')) return;
+  if (kind === 'term'){
+    if (mSelTerm) mSelTerm.classList.remove('selected');
+    mSelTerm = btn; btn.classList.add('selected');
+  } else {
+    if (mSelDef) mSelDef.classList.remove('selected');
+    mSelDef = btn; btn.classList.add('selected');
+  }
+  if (mSelTerm && mSelDef){
+    const t = mSelTerm, d = mSelDef;
+    mSelTerm = null; mSelDef = null;
+    if (t.dataset.key === d.dataset.key){
+      t.classList.remove('selected'); d.classList.remove('selected');
+      t.classList.add('matched'); d.classList.add('matched');
+      t.disabled = true; d.disabled = true;
+      combo++; if (combo > maxCombo) maxCombo = combo;
+      correctCnt++; mMatched++; mScore += 120;
+      sfxOk();
+      $('#mScore').textContent = mScore;
+      $('#mDone').textContent = `${mMatched} / 6`;
+      if (mMatched === 6){
+        if (mRound < 2){ mRound++; setTimeout(renderMatchRound, 520); }
+        else { clearInterval(mTimer); score = mScore + Math.max(0, 300 - mElapsed * 3); setTimeout(finishGame, 420); }
+      }
+    } else {
+      combo = 0; mScore = Math.max(0, mScore - 20);
+      $('#mScore').textContent = mScore;
+      sfxBad();
+      t.classList.remove('selected'); d.classList.remove('selected');
+      t.classList.add('shake'); d.classList.add('shake');
+      setTimeout(() => { t.classList.remove('shake'); d.classList.remove('shake'); }, 380);
+    }
+  }
+}
+
+/* ---------- Sonuç Ekranı ---------- */
+function finishGame(){
+  clearInterval(timerId); clearInterval(mTimer);
+  updateBest(score);
+  sfxWin();
+  let rank = "İlim Yolcusu", icon = "📜";
+  if (score >= 1500){ rank = "İlimsaray Bilgesi"; icon = "👑"; }
+  else if (score >= 950){ rank = "Hikmet Ustası"; icon = "🏆"; }
+  else if (score >= 500){ rank = "Bilgi Kâşifi"; icon = "🧭"; }
+  $('#resIcon').textContent = icon;
+  $('#resTitle').textContent = score >= 500 ? "Harika Bir Yolculuk!" : "Güzel Başlangıç!";
+  $('#resRank').textContent = rank;
+  $('#resScore').textContent = score;
+  $('#resCorrect').textContent = correctCnt;
+  $('#resStreak').textContent = maxCombo;
+  showScreen("screenResult");
+}
+
+/* ---------- Buton Bağlantıları ---------- */
+document.querySelectorAll('[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const m = btn.dataset.mode;
+    if (m === 'eslestir') startMatch();
+    else startQuiz(m);
+  });
+});
+$('#replayBtn').addEventListener('click', () => {
+  if (mode === 'eslestir') startMatch();
+  else startQuiz(mode);
+});
+$('#menuBtn').addEventListener('click', () => {
+  clearInterval(timerId); clearInterval(mTimer);
+  showScreen("screenStart");
+});
+})();
+</script>
+</body>
+</html>

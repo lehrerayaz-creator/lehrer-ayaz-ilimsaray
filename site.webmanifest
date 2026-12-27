@@ -1,0 +1,22 @@
+{
+  "name": "Yasin Ayaz — İlimsaray Oyunlar",
+  "short_name": "İlimsaray",
+  "description": "T.C. MEB DKAB öğretmeni Yasin Ayaz tarafından genç Türk lise öğrencileri için hazırlanan İlimsaray dijital eğitim ve oyun platformu.",
+  "lang": "tr",
+  "start_url": "./casebook.html",
+  "display": "standalone",
+  "background_color": "#241308",
+  "theme_color": "#341e10",
+  "icons": [
+    {
+      "src": "./favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
