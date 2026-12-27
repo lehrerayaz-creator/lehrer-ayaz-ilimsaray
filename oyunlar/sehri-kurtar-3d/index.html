@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şehri Kurtar 3D — İlimsaray Oyunlar</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Source+Serif+4:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;
+  font-family:"Open Sans",system-ui,sans-serif;color:#f7efe4;
+  background:radial-gradient(circle at 50% 20%,#4a2a16 0%,#1f1108 72%);
+}
+.card{
+  width:min(680px,100%);background:rgba(36,19,10,.92);border:2px solid #9a6c3b;border-radius:16px;
+  padding:32px 30px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 4px rgba(201,164,106,.12);
+}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.back{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:rgba(247,239,228,.1);border:1px solid rgba(201,164,106,.4);color:#f3dfc0;
+  text-decoration:none;font:700 12.5px/1 "Open Sans",sans-serif;transition:background .2s;
+}
+.back:hover{background:rgba(201,164,106,.25)}
+.badge{
+  font:800 11px/1 "Open Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;background:rgba(201,164,106,.18);border:1px solid #c9a46a;color:#f0cfa0;
+}
+h1{font:900 34px/1.12 "Source Serif 4",Georgia,serif;color:#fff6e8;margin-bottom:10px}
+.lead{font:400 15px/1.6 "Open Sans",sans-serif;color:#e0cab0;margin-bottom:20px}
+.notice{
+  background:rgba(201,164,106,.12);border:1px solid rgba(201,164,106,.35);border-radius:10px;
+  padding:14px 16px;margin-bottom:22px;font-size:13.5px;line-height:1.55;color:#f5e4c8;
+}
+.notice strong{color:#ffd899}
+.steps{display:grid;gap:10px;margin-bottom:24px}
+.step{
+  display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;
+  background:rgba(255,248,236,.05);border:1px solid rgba(201,164,106,.2);font-size:13.5px;line-height:1.45;color:#e8d5bd;
+}
+.step b{
+  flex:0 0 26px;height:26px;border-radius:50%;background:#c9a46a;color:#221106;
+  display:flex;align-items:center;justify-content:center;font:800 12px/1 "Source Serif 4",Georgia,serif;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 22px;border-radius:10px;text-decoration:none;font:800 14px/1 "Open Sans",sans-serif;
+  transition:transform .2s,filter .2s;
+}
+.btn.primary{
+  background:linear-gradient(180deg,#e3bc7c,#b68340);color:#221106;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+.btn.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.secondary{
+  background:rgba(255,248,236,.08);border:1.5px solid rgba(201,164,106,.4);color:#f7efe4;
+}
+.btn.secondary:hover{background:rgba(255,248,236,.15)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top-bar">
+    <a class="back" href="../../casebook.html">← İlimsaray Kitabına Dön</a>
+    <span class="badge">Unity 3D · Android APK</span>
+  </div>
+  <h1>Şehri Kurtar 3D</h1>
+  <p class="lead">Yasin Ayaz — İlimsaray Platformu kapsamında genç lise öğrencileri için geliştirilen 3 boyutlu Android aksiyon ve bilgi oyunu (v0.1.0-test).</p>
+
+  <div class="notice">
+    <strong>Önemli Bilgi:</strong> Bu oyun derlenmiş bir <strong>Android Unity 3D (.apk)</strong> uygulamasıdır (44,6 MB). Android APK dosyaları doğrudan web tarayıcısı içinde çalıştırılamaz; telefon veya tabletinize indirip kurarak oynayabilirsiniz. Unity WebGL sürümü eklendiğinde doğrudan bu sayfadan da oynanabilir hâle gelecektir.
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>1</b><span>Aşağıdaki <strong>Android APK İndir</strong> butonuna tıklayarak <code>SehriKurtar3D-v0.1.0-test.apk</code> dosyasını cihazınıza indirin.</span></div>
+    <div class="step"><b>2</b><span>Android telefon veya tabletinizde indirilen dosyaya dokunun ve gerekirse <em>“Bilinmeyen kaynaklardan uygulama yükleme”</em> iznini verin.</span></div>
+    <div class="step"><b>3</b><span>Kurulum tamamlandıktan sonra <strong>Şehri Kurtar 3D</strong> oyununu başlatıp oynayabilirsiniz.</span></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn primary" href="../SehriKurtar3D-v0.1.0-test.apk" download>📱 Android APK İndir (44,6 MB)</a>
+    <a class="btn secondary" href="../../casebook.html">📖 Kitaba Geri Dön</a>
+  </div>
+</main>
+</body>
+</html>
