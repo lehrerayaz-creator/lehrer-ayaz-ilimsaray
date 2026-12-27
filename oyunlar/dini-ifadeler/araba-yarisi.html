@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script defer src="../ortak.js?v=20261227"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Araba Yarışı - Dinî İfadeler</title>
+<link rel="stylesheet" href="css/style.css?v=20261227">
+<link rel="stylesheet" href="css/araba-yarisi.css?v=20261227">
+</head>
+<body>
+
+<div class="ustbar">
+  <div class="ustbar-sol">
+    <a href="index.html" class="icon-btn" title="Ana Menü">🏠</a>
+    <span class="rozet">🏁 <span id="soruSayaci">0/10</span></span>
+  </div>
+  <div class="ustbar-sag">
+    <span class="rozet canlar" id="canGosterge">❤️❤️❤️</span>
+    <span class="rozet">⭐ <span id="skorGosterge">0</span></span>
+    <button id="btnSes" class="icon-btn" title="Sesi Aç/Kapat">🔊</button>
+    <button id="btnTamEkran" class="icon-btn" title="Tam Ekran">⛶</button>
+  </div>
+</div>
+
+<div class="oyun-sarmal">
+  <div class="yol" id="yol">
+    <div class="kenar-cizgi sol"></div>
+    <div class="serit-cizgi"></div>
+    <div class="serit-cizgi sag"></div>
+    <div class="kenar-cizgi sag2"></div>
+
+    <div class="serit-alan" data-serit="0"></div>
+    <div class="serit-alan" data-serit="1"></div>
+    <div class="serit-alan" data-serit="2"></div>
+
+    <div class="araba" id="araba">🚗</div>
+  </div>
+
+  <div class="soru-panel" id="soruPanel">
+    <div class="soru-no">Soru <span id="soruNo">1</span> / 10</div>
+    <div class="soru-metni" id="soruMetni">Hazırlanıyor...</div>
+  </div>
+
+  <div class="yon-kontrol">
+    <button class="icon-btn" id="btnSol" title="Sola Geç" style="font-size:30px;">⬅️</button>
+    <button class="icon-btn" id="btnSag" title="Sağa Geç" style="font-size:30px;">➡️</button>
+  </div>
+</div>
+
+<!-- Başlangıç ekranı -->
+<div class="perde" id="perdeBaslangic">
+  <div class="panel">
+    <div class="emoji-buyuk">🚗🏁</div>
+    <h1>Araba Yarışı</h1>
+    <p>Ekranda bir soru ve 3 şeritte 3 farklı cevap göreceksin. Arabanı <b>ok tuşları</b>, <b>A / D</b> tuşları ya da <b>fare/dokunma</b> ile doğru cevabın olduğu şeride sür!</p>
+    <p>Doğru şeritten geçersen puan kazanırsın, yanlış şeritten geçersen bir canını kaybedersin. 10 soru sonunda yarış biter. Hazır mısın?</p>
+    <div class="buton-grubu">
+      <button class="btn-buyuk yesil" id="btnBasla">Başla ▶️</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sonuç ekranı -->
+<div class="perde gizli" id="perdeSonuc">
+  <div class="panel">
+    <div class="emoji-buyuk" id="sonucEmoji">🏆</div>
+    <h1 id="sonucBaslik">Yarış Bitti!</h1>
+    <p id="sonucMetni">Skorun: 0 / 10</p>
+    <div id="sonucYildizlar" style="font-size:40px;"></div>
+    <div class="buton-grubu">
+      <button class="btn-buyuk yesil" id="btnTekrar">Yeniden Oyna 🔄</button>
+      <a href="index.html" class="btn-buyuk mavi">Ana Menü 🏠</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js?v=20261227"></script>
+<script src="js/questions.js?v=20261227"></script>
+<script src="js/araba-yarisi.js?v=20261227"></script>
+</body>
+</html>

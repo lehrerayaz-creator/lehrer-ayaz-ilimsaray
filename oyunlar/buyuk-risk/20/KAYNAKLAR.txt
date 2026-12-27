@@ -1,0 +1,188 @@
+BÜYÜK RİSK 20
+160 yeni pano sorusu
+
+Kategori adları Büyük Risk 1 ve 2’den alınmıştır.
+Her kategoride 200–500 puan için üçer, 600 puan için dört soru var.
+Kaynak sütunu konunun öğretmence denetlenebileceği ayet, hadis kitabı bölümü veya ansiklopedi maddesini gösterir.
+Ayetler için https://kuran.diyanet.gov.tr/
+Kavram ve biyografiler için https://islamansiklopedisi.org.tr/
+
+İBADET
+r1   |   200   |   Ayakta, tekbir ve dualarla   |   TDV İslâm Ansiklopedisi, Cenaze
+r2   |   200   |   Kamet   |   TDV İslâm Ansiklopedisi, Kāmet
+r3   |   200   |   Allah’ın selamı ve rahmeti üzerinize olsun   |   TDV İslâm Ansiklopedisi, Selâm
+r4   |   300   |   İkisi de okunmaz   |   TDV İslâm Ansiklopedisi, Bayram
+r5   |   300   |   Altı   |   Müslim, Sıyâm
+r6   |   300   |   Söylemesi gerekmez, niyeti yeterlidir   |   TDV İslâm Ansiklopedisi, Zekât
+r7   |   400   |   Hervele   |   TDV İslâm Ansiklopedisi, Sa‘y
+r8   |   400   |   Akraba, komşu ve dostlara   |   TDV İslâm Ansiklopedisi, Kurban
+r9   |   400   |   Sünnet   |   TDV İslâm Ansiklopedisi, Abdest
+r10   |   500   |   Niyet etmek   |   TDV İslâm Ansiklopedisi, Abdest
+r11   |   500   |   İlk iki rekâtında   |   TDV İslâm Ansiklopedisi, Kıraat
+r12   |   500   |   Kunut duası   |   TDV İslâm Ansiklopedisi, Kunut
+r13   |   600   |   Altı ayı aşıp bir yaşındaymış gibi gösterişli olmasına   |   TDV İslâm Ansiklopedisi, Kurban
+r14   |   600   |   Farz   |   TDV İslâm Ansiklopedisi, Namaz
+r15   |   600   |   Gārimîn   |   Tevbe 9/60
+r16   |   600   |   Kaza namazını vakit namazından önce kılmalı   |   TDV İslâm Ansiklopedisi, Tertip
+
+KUR’AN VE SURELER
+r17   |   200   |   “Razı etmiş ve razı edilmiş olarak Rabbine dön.”   |   Fecr 89/27-30
+r18   |   200   |   Kaleme ve yazdıklarına   |   Kalem 68/1
+r19   |   200   |   Açlık gününde yetimi doyurmak   |   Beled 90/11-16
+r20   |   300   |   İnşikāk   |   İnşikāk 84/1
+r21   |   300   |   Bütün insanlık   |   Bakara 2/21
+r22   |   300   |   Şairlerden   |   Şuarâ 26/224-227
+r23   |   400   |   Müddessir   |   Müddessir 74/1-2
+r24   |   400   |   Cum‘a   |   Cum‘a 62/9-10
+r25   |   400   |   Malının kendisini ebedî yaşatacağını sanması   |   Hümeze 104/2-3
+r26   |   500   |   Ahzâb   |   Ahzâb 33/6
+r27   |   500   |   Arza   |   TDV İslâm Ansiklopedisi, Arza
+r28   |   500   |   Medd-i tabiî   |   TDV İslâm Ansiklopedisi, Med
+r29   |   600   |   el-Müfredât   |   TDV İslâm Ansiklopedisi, el-Müfredât
+r30   |   600   |   es-Seb‘u’t-tıvâl   |   TDV İslâm Ansiklopedisi, Sûre
+r31   |   600   |   Mahallî ve Süyûtî   |   TDV İslâm Ansiklopedisi, Tefsîrü’l-Celâleyn
+r32   |   600   |   Âsım kıraatinin Hafs rivayeti   |   TDV İslâm Ansiklopedisi, Âsım b. Behdele
+
+PEYGAMBERLER
+r33   |   200   |   Teslimiyet ve sabrını   |   Sâffât 37/102
+r34   |   200   |   Eşi   |   Tahrîm 66/10
+r35   |   200   |   Firavun’un eşi   |   Tahrîm 66/11
+r36   |   300   |   Onunla alay etmişlerdir   |   Hûd 11/38
+r37   |   300   |   Hikmet   |   Meryem 19/12-14
+r38   |   300   |   Şiddetli rüzgârla   |   Hâkka 69/6-7
+r39   |   400   |   Güneş ve Ay’ı   |   Yûsuf 12/4, 100
+r40   |   400   |   Secdeye kapanıp iman etmişlerdir   |   A‘râf 7/117-126
+r41   |   400   |   Bismillâhirrahmânirrahîm   |   Neml 27/30-31
+r42   |   500   |   Tevhid inancını   |   Yûsuf 12/37-40
+r43   |   500   |   Hz. İsmâil ve Hz. İdrîs   |   Enbiyâ 21/85
+r44   |   500   |   Melekler   |   Hûd 11/69-81
+r45   |   600   |   Kırk   |   A‘râf 7/142
+r46   |   600   |   Hz. Süleyman   |   Sâd 38/35-38
+r47   |   600   |   Hz. İdrîs   |   Meryem 19/56-57
+r48   |   600   |   Lokmân   |   Lokmân 31/12
+
+PEYGAMBERİMİZ
+r49   |   200   |   Koyun gütmek   |   Buhârî, İcâre
+r50   |   200   |   Rukıyye   |   TDV İslâm Ansiklopedisi, Rukıyye
+r51   |   200   |   Ebû Cehil   |   TDV İslâm Ansiklopedisi, Ebû Cehil
+r52   |   300   |   Tefekkür ve ibadet   |   TDV İslâm Ansiklopedisi, Hira
+r53   |   300   |   Kırmadan, yumuşaklıkla uyarırdı   |   Buhârî, Edeb
+r54   |   300   |   Umretü’l-kazâ   |   TDV İslâm Ansiklopedisi, Umretü’l-Kazâ
+r55   |   400   |   Şehrin giriş çıkışlarını denetletmesi   |   TDV İslâm Ansiklopedisi, Fetih
+r56   |   400   |   Senetü’l-vüfûd   |   TDV İslâm Ansiklopedisi, Vüfûd
+r57   |   400   |   Arafat   |   TDV İslâm Ansiklopedisi, Vedâ Hutbesi
+r58   |   500   |   Kimin evinde kalacağı tartışmasını   |   TDV İslâm Ansiklopedisi, Hicret
+r59   |   500   |   Onu yere bırakır, kalkınca yeniden alırdı   |   Buhârî, Salât
+r60   |   500   |   Devesine arkadaşlarıyla nöbetleşe binmiştir   |   TDV İslâm Ansiklopedisi, Bedir Gazvesi
+r61   |   600   |   İfk   |   TDV İslâm Ansiklopedisi, İfk Hadisesi
+r62   |   600   |   Yüz   |   TDV İslâm Ansiklopedisi, Hicret
+r63   |   600   |   Mancınık   |   TDV İslâm Ansiklopedisi, Tâif
+r64   |   600   |   Süheyl b. Amr   |   TDV İslâm Ansiklopedisi, Hudeybiye Antlaşması
+
+SAHÂBÎLER
+r65   |   200   |   “Ehad, ehad”   |   TDV İslâm Ansiklopedisi, Bilâl-i Habeşî
+r66   |   200   |   Selmân-ı Fârisî   |   TDV İslâm Ansiklopedisi, Selmân-ı Fârisî
+r67   |   200   |   Câbir b. Abdullah   |   Buhârî, Megāzî
+r68   |   300   |   Hz. Abbas   |   TDV İslâm Ansiklopedisi, Abbas b. Abdülmuttalib
+r69   |   300   |   Osman b. Maz‘ûn   |   TDV İslâm Ansiklopedisi, Osman b. Maz‘ûn
+r70   |   300   |   Ümmü Eymen   |   TDV İslâm Ansiklopedisi, Ümmü Eymen
+r71   |   400   |   Ümmü Süleym   |   TDV İslâm Ansiklopedisi, Ümmü Süleym
+r72   |   400   |   Ebû Mûsâ el-Eş‘arî   |   TDV İslâm Ansiklopedisi, Ebû Mûsâ el-Eş‘arî
+r73   |   400   |   Hz. Safiyye   |   TDV İslâm Ansiklopedisi, Safiyye
+r74   |   500   |   Berîre   |   TDV İslâm Ansiklopedisi, Berîre
+r75   |   500   |   Ebü’d-Derdâ   |   TDV İslâm Ansiklopedisi, Ebü’d-Derdâ
+r76   |   500   |   Hanzale b. Ebû Âmir   |   TDV İslâm Ansiklopedisi, Hanzale b. Ebû Âmir
+r77   |   600   |   Ebû Dücâne   |   TDV İslâm Ansiklopedisi, Ebû Dücâne
+r78   |   600   |   Erkam b. Ebü’l-Erkam   |   TDV İslâm Ansiklopedisi, Erkam b. Ebü’l-Erkam
+r79   |   600   |   Vahşî b. Harb   |   TDV İslâm Ansiklopedisi, Vahşî b. Harb
+r80   |   600   |   Huzeyme b. Sâbit   |   TDV İslâm Ansiklopedisi, Huzeyme b. Sâbit
+
+ESMÂ-İ HÜSNÂ
+r81   |   200   |   Ganî   |   Fâtır 35/15
+r82   |   200   |   Sabûr   |   TDV İslâm Ansiklopedisi, Sabûr
+r83   |   200   |   Rahîm   |   TDV İslâm Ansiklopedisi, Rahîm
+r84   |   300   |   Semî‘ ve Basîr   |   Nisâ 4/58
+r85   |   300   |   Gafûr – Rahîm   |   Bakara 2/173
+r86   |   300   |   Kādir   |   En‘âm 6/65
+r87   |   400   |   Aliyy ve Azîm   |   Bakara 2/255
+r88   |   400   |   Mâlikü’l-mülk   |   Âl-i İmrân 3/26
+r89   |   400   |   Câmi‘   |   Âl-i İmrân 3/9
+r90   |   500   |   Zü’l-celâli ve’l-ikrâm   |   Rahmân 55/27
+r91   |   500   |   İçinde lamba bulunan bir kandil yuvasıyla   |   Nûr 24/35
+r92   |   500   |   Mütekebbir   |   Haşr 59/23
+r93   |   600   |   Cebbâr   |   TDV İslâm Ansiklopedisi, Cebbâr
+r94   |   600   |   Mecîd   |   Hûd 11/73
+r95   |   600   |   Vâsi‘   |   Bakara 2/115
+r96   |   600   |   Bâis   |   Hac 22/7
+
+DÜNYA DİNLERİ
+r97   |   200   |   On   |   TDV İslâm Ansiklopedisi, Yahudilik
+r98   |   200   |   “Sizin dininiz size, benim dinim bana.”   |   Kâfirûn 109/6
+r99   |   200   |   Vişnu   |   TDV İslâm Ansiklopedisi, Hinduizm
+r100   |   300   |   Romalılar   |   TDV İslâm Ansiklopedisi, Yahudilik
+r101   |   300   |   Koşer   |   TDV İslâm Ansiklopedisi, Yahudilik
+r102   |   300   |   Sakrament   |   TDV İslâm Ansiklopedisi, Hıristiyanlık
+r103   |   400   |   Anglikanizm   |   TDV İslâm Ansiklopedisi, Anglikanizm
+r104   |   400   |   Diaspora   |   TDV İslâm Ansiklopedisi, Yahudilik
+r105   |   400   |   Konfüçyüsçülük   |   TDV İslâm Ansiklopedisi, Konfüçyüs
+r106   |   500   |   Budizm   |   TDV İslâm Ansiklopedisi, Japonya
+r107   |   500   |   Kesilmemiş saç   |   TDV İslâm Ansiklopedisi, Sihizm
+r108   |   500   |   Yalnız Kutsal Kitap   |   TDV İslâm Ansiklopedisi, Protestanlık
+r109   |   600   |   Ermeni Apostolik Kilisesi   |   TDV İslâm Ansiklopedisi, Kadıköy Konsili
+r110   |   600   |   Zohar   |   TDV İslâm Ansiklopedisi, Kabala
+r111   |   600   |   Upanişadlar   |   TDV İslâm Ansiklopedisi, Upanişadlar
+r112   |   600   |   Pavlus   |   TDV İslâm Ansiklopedisi, Pavlus
+
+KÜLTÜR VE MEDENİYET
+r113   |   200   |   Toplumsal birlikteliğe   |   TDV İslâm Ansiklopedisi, Mevlid
+r114   |   200   |   Dinî değerlerin toplum hayatına yansıması   |   TDV İslâm Ansiklopedisi, Surre
+r115   |   200   |   Semâhane   |   TDV İslâm Ansiklopedisi, Tekke
+r116   |   300   |   Tabhâne   |   TDV İslâm Ansiklopedisi, Tabhâne
+r117   |   300   |   Topkapı Sarayı   |   TDV İslâm Ansiklopedisi, Hırka-i Saâdet
+r118   |   300   |   Hâfız-ı kütüb   |   TDV İslâm Ansiklopedisi, Hâfız-ı Kütüb
+r119   |   400   |   Varak   |   TDV İslâm Ansiklopedisi, Tezhip
+r120   |   400   |   Çiçeğin   |   TDV İslâm Ansiklopedisi, Hatâyî
+r121   |   400   |   Kanûnî Sultan Süleyman   |   TDV İslâm Ansiklopedisi, Bâkī
+r122   |   500   |   Zahriye   |   TDV İslâm Ansiklopedisi, Zahriye
+r123   |   500   |   Hz. Nûh’un gemisinin karaya oturması   |   TDV İslâm Ansiklopedisi, Âşûrâ
+r124   |   500   |   Şeriat, tarikat, marifet, hakikat   |   TDV İslâm Ansiklopedisi, Bektaşîlik
+r125   |   600   |   Mekânın bütün ve geniş algılanması   |   TDV İslâm Ansiklopedisi, Selimiye Camii ve Külliyesi
+r126   |   600   |   Ketebe   |   TDV İslâm Ansiklopedisi, Ketebe
+r127   |   600   |   Meşk   |   TDV İslâm Ansiklopedisi, Meşk
+r128   |   600   |   İçi boş küplerin   |   TDV İslâm Ansiklopedisi, Süleymaniye Camii ve Külliyesi
+
+ÂLİMLER VE GÖNÜL ERLERİ
+r129   |   200   |   Abdülkādir-i Geylânî   |   TDV İslâm Ansiklopedisi, Abdülkādir-i Geylânî
+r130   |   200   |   İbrâhim b. Edhem   |   TDV İslâm Ansiklopedisi, İbrâhim b. Edhem
+r131   |   200   |   Urve b. Zübeyr   |   TDV İslâm Ansiklopedisi, Urve b. Zübeyr
+r132   |   300   |   Halkın kolay anlaması   |   TDV İslâm Ansiklopedisi, Ahmed Yesevî
+r133   |   300   |   Molla Gürânî   |   TDV İslâm Ansiklopedisi, Molla Gürânî
+r134   |   300   |   Dinin ibadet ve hukuk hükümlerini   |   TDV İslâm Ansiklopedisi, Fıkıh
+r135   |   400   |   Şa‘bân-ı Velî   |   TDV İslâm Ansiklopedisi, Şâbân-ı Velî
+r136   |   400   |   Muhammed b. Hasan eş-Şeybânî   |   TDV İslâm Ansiklopedisi, es-Siyerü’l-Kebîr
+r137   |   400   |   İsmâil Hakkı Bursevî   |   TDV İslâm Ansiklopedisi, İsmâil Hakkı Bursevî
+r138   |   500   |   Fuzûlî   |   TDV İslâm Ansiklopedisi, Fuzûlî
+r139   |   500   |   Bidâyetü’l-müctehid   |   TDV İslâm Ansiklopedisi, Bidâyetü’l-Müctehid
+r140   |   500   |   Tahâvî   |   TDV İslâm Ansiklopedisi, Tahâvî
+r141   |   600   |   İbn Hazm   |   TDV İslâm Ansiklopedisi, İbn Hazm
+r142   |   600   |   Teftâzânî   |   TDV İslâm Ansiklopedisi, Teftâzânî
+r143   |   600   |   Şehristânî   |   TDV İslâm Ansiklopedisi, el-Milel ve’n-Nihal
+r144   |   600   |   Hâris el-Muhâsibî   |   TDV İslâm Ansiklopedisi, Muhâsibî
+
+AYET VE HADİS YORUMU
+r145   |   200   |   Görgü kurallarına   |   Buhârî, Edeb
+r146   |   200   |   Nimetin kıymetini bilmeye   |   İbrâhîm 14/7
+r147   |   200   |   Kitap bağışı kampanyası başlatmak   |   Müslim, İmâre
+r148   |   300   |   “Selâm” deyip geçerler   |   Furkān 25/63
+r149   |   300   |   Acıyı paylaşma ve dayanışmayı   |   Buhârî, Edeb
+r150   |   300   |   Paketi üzerindeki gramajdan eksik satmayı   |   İsrâ 17/35
+r151   |   400   |   En güzel biçimde   |   Nahl 16/125
+r152   |   400   |   Bunun kibir sayılıp sayılmayacağı   |   Müslim, Îmân
+r153   |   400   |   Yetkililere rüşvet vermek   |   Bakara 2/188
+r154   |   500   |   Adil yönetici   |   Buhârî, Ezân
+r155   |   500   |   Alay edilenlerin daha hayırlı olabileceğiyle   |   Hucurât 49/11
+r156   |   500   |   Dindarlığı yalnız şekilden ibaret görmeyi   |   Bakara 2/177
+r157   |   600   |   İnancın kişiliğe sinmesini   |   Bakara 2/138
+r158   |   600   |   İnsanlara güzel ahlakla davranmak   |   Tirmizî, Birr
+r159   |   600   |   Karar vermeden önce düşünmek   |   Enbiyâ 21/37
+r160   |   600   |   İçtenlikle iyiliğini istemek   |   Müslim, Îmân

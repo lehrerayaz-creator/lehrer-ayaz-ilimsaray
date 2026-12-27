@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script defer src="../ortak.js?v=20261227"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Kelime Bulma - Dinî İfadeler</title>
+<link rel="stylesheet" href="css/style.css?v=20261227">
+<link rel="stylesheet" href="css/kelime-bulma.css?v=20261227">
+</head>
+<body>
+
+<div class="ustbar">
+  <div class="ustbar-sol">
+    <a href="index.html" class="icon-btn" title="Ana Menü">🏠</a>
+    <span class="rozet">📖 <span id="kelimeSayaci">0/8</span></span>
+  </div>
+  <div class="ustbar-sag">
+    <span class="rozet">⭐ <span id="skorGosterge">0</span></span>
+    <button id="btnSes" class="icon-btn" title="Sesi Aç/Kapat">🔊</button>
+    <button id="btnTamEkran" class="icon-btn" title="Tam Ekran">⛶</button>
+  </div>
+</div>
+
+<div class="kb-sarmal">
+  <div class="kb-ipucu-kutu">
+    <div class="etiket">İPUCU</div>
+    <div class="metin" id="kbIpucu">Hazırlanıyor...</div>
+  </div>
+
+  <div class="kb-gorsel-alan" id="kbGorselAlan"></div>
+
+  <div class="kb-kelime-satir" id="kbKelimeSatir"></div>
+
+  <div class="kb-klavye" id="kbKlavye"></div>
+</div>
+
+<!-- Başlangıç ekranı -->
+<div class="perde" id="perdeBaslangic">
+  <div class="panel">
+    <div class="emoji-buyuk">🔤🚀</div>
+    <h1>Kelime Bulma</h1>
+    <p>İpucunu oku ve günlük hayatta kullandığımız dinî ifadeyi <b>harf harf</b> bul!</p>
+    <p>Türkçe alfabe tuşlarına dokunarak harf seç. Doğru harfte kelime açılır, yanlış harfte roketin yakıtı (veya çiçeğin yaprakları) azalır. Hazır mısın?</p>
+    <div class="buton-grubu">
+      <button class="btn-buyuk yesil" id="btnBasla">Başla ▶️</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sonuç ekranı -->
+<div class="perde gizli" id="perdeSonuc">
+  <div class="panel">
+    <div class="emoji-buyuk" id="sonucEmoji">🏆</div>
+    <h1 id="sonucBaslik">Harika İş Çıkardın!</h1>
+    <p id="sonucMetni">Skorun: 0 / 8</p>
+    <div id="sonucYildizlar" style="font-size:40px;"></div>
+    <div class="buton-grubu">
+      <button class="btn-buyuk yesil" id="btnTekrar">Yeniden Oyna 🔄</button>
+      <a href="index.html" class="btn-buyuk mavi">Ana Menü 🏠</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js?v=20261227"></script>
+<script src="js/questions.js?v=20261227"></script>
+<script src="js/kelime-bulma.js?v=20261227"></script>
+</body>
+</html>

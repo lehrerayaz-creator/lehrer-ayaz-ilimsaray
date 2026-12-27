@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script defer src="../ortak.js?v=20261227"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Uçak Oyunu - Dinî İfadeler</title>
+<link rel="stylesheet" href="css/style.css?v=20261227">
+<link rel="stylesheet" href="css/ucak.css?v=20261227">
+</head>
+<body>
+
+<div class="ustbar">
+  <div class="ustbar-sol">
+    <a href="index.html" class="icon-btn" title="Ana Menü">🏠</a>
+    <span class="rozet">🎯 <span id="soruSayaci">0/10</span></span>
+  </div>
+  <div class="ustbar-sag">
+    <span class="rozet canlar" id="canGosterge">❤️❤️❤️</span>
+    <span class="rozet">⭐ <span id="skorGosterge">0</span></span>
+    <button id="btnSes" class="icon-btn" title="Sesi Aç/Kapat">🔊</button>
+    <button id="btnTamEkran" class="icon-btn" title="Tam Ekran">⛶</button>
+  </div>
+</div>
+
+<div class="oyun-sarmal">
+  <canvas id="canvas" class="gokyuzu-canvas"></canvas>
+
+  <div class="soru-panel" id="ucakSoruPanel">
+    <div class="soru-no">Soru <span id="soruNo">1</span> / 10</div>
+    <div class="soru-metni" id="soruMetni">Hazırlanıyor...</div>
+  </div>
+</div>
+
+<!-- Başlangıç ekranı -->
+<div class="perde" id="perdeBaslangic">
+  <div class="panel">
+    <div class="emoji-buyuk">✈️☁️</div>
+    <h1>Uçak Oyunu</h1>
+    <p>Ekranda sürekli bir soru görünecek. Sağdan gelen cevap kutucuklarından <b>doğru</b> olanın üzerine uç, puan kazan!</p>
+    <p>Uçağını <b>ok tuşları (yukarı/aşağı)</b>, <b>fare</b> ile veya <b>parmağınla sürükleyerek</b> yönetebilirsin. Yanlış cevaba çarparsan can kaybedersin. 10 doğru cevaptan sonra oyun biter.</p>
+    <div class="buton-grubu">
+      <button class="btn-buyuk yesil" id="btnBasla">Başla ▶️</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sonuç ekranı -->
+<div class="perde gizli" id="perdeSonuc">
+  <div class="panel">
+    <div class="emoji-buyuk" id="sonucEmoji">🏆</div>
+    <h1 id="sonucBaslik">Uçuş Tamamlandı!</h1>
+    <p id="sonucMetni">Skorun: 0 / 10</p>
+    <div id="sonucYildizlar" style="font-size:40px;"></div>
+    <div class="buton-grubu">
+      <button class="btn-buyuk yesil" id="btnTekrar">Yeniden Oyna 🔄</button>
+      <a href="index.html" class="btn-buyuk mavi">Ana Menü 🏠</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js?v=20261227"></script>
+<script src="js/questions.js?v=20261227"></script>
+<script src="js/ucak.js?v=20261227"></script>
+</body>
+</html>

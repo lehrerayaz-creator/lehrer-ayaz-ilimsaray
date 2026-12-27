@@ -1,0 +1,188 @@
+BÜYÜK RİSK 18
+160 yeni pano sorusu
+
+Kategori adları Büyük Risk 1 ve 2’den alınmıştır.
+Her kategoride 200–500 puan için üçer, 600 puan için dört soru var.
+Kaynak sütunu konunun öğretmence denetlenebileceği ayet, hadis kitabı bölümü veya ansiklopedi maddesini gösterir.
+Ayetler için https://kuran.diyanet.gov.tr/
+Kavram ve biyografiler için https://islamansiklopedisi.org.tr/
+
+İNANÇ
+r1   |   200   |   Kendi sorumluluğunu kadere yüklemek   |   Necm 53/39
+r2   |   200   |   Ahirete iman   |   TDV İslâm Ansiklopedisi, Âmentü
+r3   |   200   |   Gaybı yalnız Allah’ın bilmesi   |   Neml 27/65
+r4   |   300   |   Tevhidi   |   Enbiyâ 21/22
+r5   |   300   |   Ölü toprağın   |   Fâtır 35/9
+r6   |   300   |   Fıtrat   |   Rûm 30/30
+r7   |   400   |   Kader   |   Nisâ 4/136
+r8   |   400   |   Vehbî   |   TDV İslâm Ansiklopedisi, Nübüvvet
+r9   |   400   |   Kur’an’ın gerçek olduğunun anlaşılması   |   Fussılet 41/53
+r10   |   500   |   Ne mümin ne kâfir   |   TDV İslâm Ansiklopedisi, Mu‘tezile
+r11   |   500   |   Kelâm   |   TDV İslâm Ansiklopedisi, Kelâm
+r12   |   500   |   Bir kısmının kıssası Kur’an’da anlatılmamıştır   |   Mü’min 40/78
+r13   |   600   |   Burhân-ı temânu‘   |   TDV İslâm Ansiklopedisi, Burhân-ı Temânu‘
+r14   |   600   |   Mâtürîdiyye   |   TDV İslâm Ansiklopedisi, Tekvin
+r15   |   600   |   Câiz   |   TDV İslâm Ansiklopedisi, İmkân
+r16   |   600   |   Başarının Allah’ın yardımıyla gerçekleştiğini   |   Enfâl 8/17
+
+KUR’AN VE SURELER
+r17   |   200   |   Her birinin bir yörüngede yüzdüğü   |   Yâsîn 36/40
+r18   |   200   |   Tilâvet secdesi   |   TDV İslâm Ansiklopedisi, Tilâvet Secdesi
+r19   |   200   |   O’na kulluk etmeleri   |   Kureyş 106/3-4
+r20   |   300   |   Allah’ın nimet verdiği kimselerin yolu olarak   |   Fâtiha 1/6-7
+r21   |   300   |   Tencîm   |   TDV İslâm Ansiklopedisi, Kur’an
+r22   |   300   |   Ağır ağır ve anlayarak   |   Müzzemmil 73/4
+r23   |   400   |   Tahrîm   |   Tahrîm 66/1-3
+r24   |   400   |   Cinler ve kuşlar   |   Neml 27/17
+r25   |   400   |   Mücâdele   |   Mücâdele 58/1-4
+r26   |   500   |   Hac   |   Hac 22/18, 77
+r27   |   500   |   Durmanın gerekli olduğunu   |   TDV İslâm Ansiklopedisi, Secâvendî
+r28   |   500   |   Dil ve belâgat   |   TDV İslâm Ansiklopedisi, Mecâzü’l-Kur’ân
+r29   |   600   |   Münâsebâtü’l-Kur’ân   |   TDV İslâm Ansiklopedisi, Münâsebâtü’l-Âyât ve’s-Süver
+r30   |   600   |   “Kellâ” ifadesinin bu surelerde geçmesi   |   TDV İslâm Ansiklopedisi, Mekkî ve Medenî
+r31   |   600   |   Garîbü’l-Kur’ân   |   TDV İslâm Ansiklopedisi, Garîbü’l-Kur’ân
+r32   |   600   |   Yeminleri   |   TDV İslâm Ansiklopedisi, Aksâmü’l-Kur’ân
+
+PEYGAMBERLER
+r33   |   200   |   Hz. Dâvûd   |   Sebe’ 34/10
+r34   |   200   |   Kralın rüyasını yorumlaması   |   Yûsuf 12/43-54
+r35   |   200   |   Firavun’un ailesi   |   Kasas 28/7-9
+r36   |   300   |   “Babacığım” diyerek nazik konuşmuştur   |   Meryem 19/42-47
+r37   |   300   |   Çamur   |   Âl-i İmrân 3/49
+r38   |   300   |   “Senden başka ilah yoktur. Ben zalimlerden oldum.”   |   Enbiyâ 21/87
+r39   |   400   |   Sâmirî   |   Tâhâ 20/85-88
+r40   |   400   |   Kārûn   |   Kasas 28/76-81
+r41   |   400   |   Bir kurdun asasını kemirmesiyle   |   Sebe’ 34/14
+r42   |   500   |   Sekiz veya on   |   Kasas 28/27-28
+r43   |   500   |   “Bizimle alay mı ediyorsun?” demiştir   |   Bakara 2/67-71
+r44   |   500   |   Üzeyir   |   Bakara 2/259, Kur’an Yolu tefsiri
+r45   |   600   |   Hz. Yûnus   |   Enbiyâ 21/87
+r46   |   600   |   Hz. İlyâs   |   Sâffât 37/123-125
+r47   |   600   |   Ved ve Yeğûs   |   Nûh 71/23
+r48   |   600   |   Tek koyununu   |   Sâd 38/21-24
+
+SAHÂBÎLER
+r49   |   200   |   Annesi   |   TDV İslâm Ansiklopedisi, Mus‘ab b. Umeyr
+r50   |   200   |   Yargı ve fıkıh   |   TDV İslâm Ansiklopedisi, Ali
+r51   |   200   |   Nehcü’l-belâga   |   TDV İslâm Ansiklopedisi, Nehcü’l-Belâga
+r52   |   300   |   Rûmî   |   TDV İslâm Ansiklopedisi, Suheyb b. Sinân
+r53   |   300   |   Ebû Zer   |   TDV İslâm Ansiklopedisi, Ebû Zer el-Gıfârî
+r54   |   300   |   Abdullah b. Selâm   |   TDV İslâm Ansiklopedisi, Abdullah b. Selâm
+r55   |   400   |   Selmân-ı Fârisî   |   TDV İslâm Ansiklopedisi, Selmân-ı Fârisî
+r56   |   400   |   Abdullah b. Ömer   |   TDV İslâm Ansiklopedisi, Abdullah b. Ömer
+r57   |   400   |   Zübeyr b. Avvâm   |   TDV İslâm Ansiklopedisi, Zübeyr b. Avvâm
+r58   |   500   |   Abdullah b. Abbas   |   TDV İslâm Ansiklopedisi, Abdullah b. Abbas
+r59   |   500   |   Şeymâ   |   TDV İslâm Ansiklopedisi, Şeymâ
+r60   |   500   |   Hz. Osman   |   Müslim, Fezâilü’s-sahâbe
+r61   |   600   |   Mikdâd b. Esved   |   TDV İslâm Ansiklopedisi, Mikdâd b. Esved
+r62   |   600   |   Hz. Ebû Bekir   |   TDV İslâm Ansiklopedisi, Ebû Bekir
+r63   |   600   |   Ayakları ot ile örtülmüştür   |   Buhârî, Cenâiz
+r64   |   600   |   Sâbit b. Kays   |   TDV İslâm Ansiklopedisi, Sâbit b. Kays
+
+İSLAM TARİHİ
+r65   |   200   |   Hz. Osman   |   TDV İslâm Ansiklopedisi, Osman
+r66   |   200   |   Medine’ye   |   TDV İslâm Ansiklopedisi, Hicaz Demiryolu
+r67   |   200   |   Fahreddin Paşa   |   TDV İslâm Ansiklopedisi, Fahreddin Paşa
+r68   |   300   |   Emevîler   |   TDV İslâm Ansiklopedisi, İstanbul
+r69   |   300   |   Hasan Sabbâh   |   TDV İslâm Ansiklopedisi, Hasan Sabbâh
+r70   |   300   |   I. Richard   |   TDV İslâm Ansiklopedisi, Haçlılar
+r71   |   400   |   Yönetimi saltanata dönüştürmüştür   |   TDV İslâm Ansiklopedisi, Emevîler
+r72   |   400   |   Divan   |   TDV İslâm Ansiklopedisi, Divan
+r73   |   400   |   İmâdüddin Zengî   |   TDV İslâm Ansiklopedisi, İmâdüddin Zengî
+r74   |   500   |   II. Kılıçarslan   |   TDV İslâm Ansiklopedisi, Kılıcarslan II
+r75   |   500   |   Siyasi gücünü zayıflatmıştır   |   TDV İslâm Ansiklopedisi, Emîrü’l-Ümerâ
+r76   |   500   |   Yassıçemen   |   TDV İslâm Ansiklopedisi, Yassıçemen Savaşı
+r77   |   600   |   Fâtımîler   |   TDV İslâm Ansiklopedisi, Fâtımîler
+r78   |   600   |   Cevher es-Sıkıllî   |   TDV İslâm Ansiklopedisi, Cevher es-Sıkıllî
+r79   |   600   |   Puvatya   |   TDV İslâm Ansiklopedisi, Balâtüşşühedâ
+r80   |   600   |   Raziye Begüm   |   TDV İslâm Ansiklopedisi, Raziyye Begüm
+
+AHLAK VE HADİS
+r81   |   200   |   Adalet   |   TDV İslâm Ansiklopedisi, Adâlet
+r82   |   200   |   Sevgi bağını güçlendirmesine   |   Buhârî, el-Edebü’l-müfred
+r83   |   200   |   Mahremiyete saygıyı   |   Nûr 24/27
+r84   |   300   |   Tahıl yığınının altının ıslak olduğunu   |   Müslim, Îmân
+r85   |   300   |   İçselleştirilmiş sorumluluğu   |   TDV İslâm Ansiklopedisi, Ahlâk
+r86   |   300   |   İbadetleri olduğu hâlde kul hakkıyla geleni   |   Müslim, Birr
+r87   |   400   |   Hadisi nakleden kişiye   |   TDV İslâm Ansiklopedisi, Râvi
+r88   |   400   |   İnsanı dış görünüş ve servetle ölçmeyi   |   Müslim, Birr
+r89   |   400   |   Sakinlikle yanlışını anlatmıştır   |   Müslim, Tahâret
+r90   |   500   |   Semâ   |   TDV İslâm Ansiklopedisi, Semâ
+r91   |   500   |   Hz. Âişe   |   Müslim, Müsâfirîn
+r92   |   500   |   Abdullah b. Amr b. Âs   |   TDV İslâm Ansiklopedisi, es-Sahîfetü’s-Sâdıka
+r93   |   600   |   Cübün   |   TDV İslâm Ansiklopedisi, Şecaat
+r94   |   600   |   Zabt   |   TDV İslâm Ansiklopedisi, Zabt
+r95   |   600   |   İbn Miskeveyh   |   TDV İslâm Ansiklopedisi, İbn Miskeveyh
+r96   |   600   |   Müdrec   |   TDV İslâm Ansiklopedisi, Müdrec
+
+BİLİM İNSANLARI
+r97   |   200   |   Aziz Sancar   |   Nobel Vakfı, 2015 Nobel Kimya Ödülü
+r98   |   200   |   Hârizmî   |   TDV İslâm Ansiklopedisi, Hârizmî, Muhammed b. Mûsâ
+r99   |   200   |   Fuat Sezgin   |   TDV İslâm Ansiklopedisi, Sezgin, Fuat
+r100   |   300   |   Erzurumlu İbrâhim Hakkı   |   TDV İslâm Ansiklopedisi, Mârifetnâme
+r101   |   300   |   Bîrûnî   |   TDV İslâm Ansiklopedisi, Bîrûnî
+r102   |   300   |   Akrabâzîn   |   TDV İslâm Ansiklopedisi, Akrabâzîn
+r103   |   400   |   Huneyn b. İshak   |   TDV İslâm Ansiklopedisi, Huneyn b. İshak
+r104   |   400   |   Kindî   |   TDV İslâm Ansiklopedisi, Kindî, Ya‘kūb b. İshak
+r105   |   400   |   Abdurrahman es-Sûfî   |   TDV İslâm Ansiklopedisi, Sûfî, Abdurrahman b. Ömer
+r106   |   500   |   İbn Tufeyl   |   TDV İslâm Ansiklopedisi, Hay b. Yakzân
+r107   |   500   |   Gıyâseddin Cemşîd el-Kâşî   |   TDV İslâm Ansiklopedisi, Kâşî, Gıyâseddin Cemşîd
+r108   |   500   |   Müstensih   |   TDV İslâm Ansiklopedisi, İstinsah
+r109   |   600   |   Kemâleddin el-Fârisî   |   TDV İslâm Ansiklopedisi, Kemâleddin el-Fârisî
+r110   |   600   |   İbnü’ş-Şâtır   |   TDV İslâm Ansiklopedisi, İbnü’ş-Şâtır
+r111   |   600   |   Hâzinî   |   TDV İslâm Ansiklopedisi, Hâzinî
+r112   |   600   |   Yâkūt el-Hamevî   |   TDV İslâm Ansiklopedisi, Mu‘cemü’l-Büldân
+
+DÜNYA DİNLERİ
+r113   |   200   |   Ahura Mazda   |   TDV İslâm Ansiklopedisi, Zerdüştîlik
+r114   |   200   |   Matta   |   TDV İslâm Ansiklopedisi, İncil
+r115   |   200   |   Kudüs   |   TDV İslâm Ansiklopedisi, Kudüs
+r116   |   300   |   Menora   |   TDV İslâm Ansiklopedisi, Menora
+r117   |   300   |   Üç Mücevher   |   TDV İslâm Ansiklopedisi, Budizm
+r118   |   300   |   Keşiş   |   Hadîd 57/27; TDV İslâm Ansiklopedisi, Ruhbanlık
+r119   |   400   |   Beytülmakdis   |   TDV İslâm Ansiklopedisi, Mescid-i Aksâ
+r120   |   400   |   Samsara   |   TDV İslâm Ansiklopedisi, Hinduizm
+r121   |   400   |   Avesta   |   TDV İslâm Ansiklopedisi, Avesta
+r122   |   500   |   Acıyı ve ondan kurtulmayı   |   TDV İslâm Ansiklopedisi, Budizm
+r123   |   500   |   Kutsal Kabir Kilisesi   |   TDV İslâm Ansiklopedisi, Kumâme Kilisesi
+r124   |   500   |   Sukot   |   TDV İslâm Ansiklopedisi, Yahudilik
+r125   |   600   |   Purim   |   TDV İslâm Ansiklopedisi, Yahudilik
+r126   |   600   |   Dalay Lama   |   TDV İslâm Ansiklopedisi, Budizm
+r127   |   600   |   Petrus   |   TDV İslâm Ansiklopedisi, Papalık
+r128   |   600   |   Efes   |   TDV İslâm Ansiklopedisi, Konsil
+
+İSLAM COĞRAFYASI
+r129   |   200   |   Bosna-Hersek   |   TDV İslâm Ansiklopedisi, Mostar
+r130   |   200   |   Cebelirahme   |   TDV İslâm Ansiklopedisi, Arafat
+r131   |   200   |   Dağıstan   |   TDV İslâm Ansiklopedisi, Derbend
+r132   |   300   |   Irak   |   TDV İslâm Ansiklopedisi, Kerbelâ
+r133   |   300   |   Mısır   |   TDV İslâm Ansiklopedisi, Sînâ
+r134   |   300   |   Vedat Dalokay   |   TDV İslâm Ansiklopedisi, Faysal Camii
+r135   |   400   |   Hartum   |   TDV İslâm Ansiklopedisi, Hartum
+r136   |   400   |   Şam   |   TDV İslâm Ansiklopedisi, Şam
+r137   |   400   |   Myanmar   |   TDV İslâm Ansiklopedisi, Arakan
+r138   |   500   |   Sâmerrâ   |   TDV İslâm Ansiklopedisi, Sâmerrâ
+r139   |   500   |   Tatarların   |   TDV İslâm Ansiklopedisi, Kazan
+r140   |   500   |   Mali   |   TDV İslâm Ansiklopedisi, Cenne
+r141   |   600   |   Bahçesaray   |   TDV İslâm Ansiklopedisi, Bahçesaray
+r142   |   600   |   Umman   |   TDV İslâm Ansiklopedisi, Mağrib
+r143   |   600   |   Medînetüzzehrâ   |   TDV İslâm Ansiklopedisi, Medînetüzzehrâ
+r144   |   600   |   Etiyopya   |   TDV İslâm Ansiklopedisi, Harar
+
+AYET VE HADİS YORUMU
+r145   |   200   |   Yerdeki çöpü kimse görmeden atmak   |   Zilzâl 99/7
+r146   |   200   |   Umudunu yitirmeyip çabalamayı   |   İnşirâh 94/5-7
+r147   |   200   |   Nezakete nezaketle karşılık vermeyi   |   Nisâ 4/86
+r148   |   300   |   Düzenli kan bağışında bulunmak   |   Mâide 5/32
+r149   |   300   |   Atıkları dereye boşaltmayı   |   A‘râf 7/56
+r150   |   300   |   Verdiği öğüdü kendisi tutmayanı   |   Saf 61/2-3
+r151   |   400   |   Emanet edilenleri gözetme görevini   |   Buhârî, Cum‘a
+r152   |   400   |   İnsanlara güven vermekle   |   Buhârî, Edeb
+r153   |   400   |   Kaybolan evlatlar aranırken   |   Yûsuf 12/87
+r154   |   500   |   Dünyaya bağlanıp kalmamayı   |   Buhârî, Rikāk
+r155   |   500   |   Hak aranabilir, bağışlamak daha değerlidir   |   Şûrâ 42/40
+r156   |   500   |   Kaynağını araştırıp öyle aktarmak   |   TDV İslâm Ansiklopedisi, Mevzû
+r157   |   600   |   Bireysel hatanın herkese zarar verebileceğini   |   Buhârî, Şerike
+r158   |   600   |   Sonucu görmese de iyiliğe devam etmeyi   |   Ahmed b. Hanbel, el-Müsned
+r159   |   600   |   Dünya ve ahiret dengesini   |   Bakara 2/201; Kasas 28/77
+r160   |   600   |   Oruç   |   Bakara 2/183-187

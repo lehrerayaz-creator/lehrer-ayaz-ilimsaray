@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Dinî İfadeler Oyunları — Araba yarışı, uçak ve kelime bulma. Yasin Ayaz, İlimsaray Oyunlar.">
+<link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/dini-ifadeler/">
+<meta property="og:title" content="Dinî İfadeler Oyunları — İlimsaray Oyunlar">
+<meta property="og:description" content="Araba yarışı, uçak ve kelime bulma.">
+<meta property="og:url" content="https://lehrer.ilimsaray.com/oyunlar/dini-ifadeler/">
+<meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/dini-ifadeler.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<script defer src="../ortak.js?v=20261227"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Günlük Hayattaki Dinî İfadeler - Oyunlar</title>
+<link rel="stylesheet" href="css/style.css?v=20261227">
+<style>
+  .kart-liste .oyun-karti .ikon{ user-select:none; }
+  .baslik-sarmal{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .din-ikon-satir{ font-size: 44px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<div class="ustbar">
+  <div class="ustbar-sol"></div>
+  <div class="ustbar-sag">
+    <button id="btnSes" class="icon-btn" title="Sesi Aç/Kapat">🔊</button>
+    <button id="btnTamEkran" class="icon-btn" title="Tam Ekran">⛶</button>
+  </div>
+</div>
+
+<div class="menu-sarmal">
+  <div class="baslik-sarmal">
+    <div class="din-ikon-satir">🕌</div>
+    <h1 class="menu-baslik">Günlük Hayattaki Dinî İfadeler</h1>
+    <p class="menu-altbaslik">4. Sınıf Din Kültürü ve Ahlak Bilgisi — Oyunlarla Öğreniyorum</p>
+  </div>
+
+  <div class="kart-liste">
+    <a class="oyun-karti" href="araba-yarisi.html">
+      <div class="ikon">🚗</div>
+      <h2>Araba Yarışı</h2>
+      <p>Doğru cevabın olduğu şeride geç, yarışı tamamla!</p>
+      <span class="btn-buyuk mavi">Oyuna Git</span>
+    </a>
+
+    <a class="oyun-karti" href="ucak.html">
+      <div class="ikon">✈️</div>
+      <h2>Uçak Oyunu</h2>
+      <p>Uçağını doğru cevaba uçur, puan topla!</p>
+      <span class="btn-buyuk yesil">Oyuna Git</span>
+    </a>
+
+    <a class="oyun-karti" href="kelime-bulma.html">
+      <div class="ikon">🔤</div>
+      <h2>Kelime Bulma</h2>
+      <p>İpucuna bakarak dinî ifadeyi harf harf bul!</p>
+      <span class="btn-buyuk mor">Oyuna Git</span>
+    </a>
+  </div>
+
+  <p class="footer-not">Bu oyunlar internet bağlantısı gerektirmeden, tamamen bilgisayarınızda çalışır. Öğretmeninizin belirlediği sorularla günlük hayatta kullandığımız dinî ifadeleri eğlenerek öğrenebilirsiniz.</p>
+</div>
+
+<script src="js/common.js?v=20261227"></script>
+<script>
+  DinOyun.sesDugmesiKur("btnSes");
+  DinOyun.tamEkranDugmesiKur("btnTamEkran");
+</script>
+</body>
+</html>

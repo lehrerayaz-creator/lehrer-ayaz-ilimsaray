@@ -1,0 +1,199 @@
+BÜYÜK RİSK 17  •  DERLEME
+160 pano sorusu
+ 
+Kaynak oyun      Kökü korunan     Uyarlanan      Toplam
+1                     8               16            24
+2                    18                6            24
+3                     8               16            24
+4                    10               14            24
+5                     3               21            24
+Toplam               47               73           120
+
+Kökü korunan sorularda seçeneklerin sırası değişebilir. Uyarlamalarda soru metni değişmiştir.
+İslam Medeniyeti ve Kurumları ile Kur’an’da Doğa ve Canlılar başlıkları panoya sığması için kısaltıldı.
+Her kaynak oyundan 24 soru seçildi veya uyarlandı. 40 soru yeni yazıldı.
+Her kategoride 200–500 puan için üçer, 600 puan için dört soru var.
+Kodlar ilk beş oyunun kendi soru kimlikleridir. Yeni sorular 17 olarak gösterilir.
+Ayetler için Diyanet Kur’an Yolu meali ve tefsiri  https://kuran.diyanet.gov.tr/
+Kavram ve biyografiler için TDV İslâm Ansiklopedisi  https://islamansiklopedisi.org.tr/
+Namaz konuları için ayrıca TDV İlmihal, I. cilt, Temizlik ve Namaz bölümleri.
+
+ESMÂ-İ HÜSNÂ  •  Büyük Risk Random 1.html  •  ESMÂ-İ HÜSNÂ
+r1   |   200   |   1 • s151   |   Semî'   |   Şûrâ 42/11
+r2   |   200   |   1 • s154   |   Yaratan   |   Haşr 59/24
+r3   |   200   |   1 • s157   |   Diri ve ölümsüz olan   |   Bakara 2/255
+r4   |   300   |   1 • s159   |   Tevvâb   |   Bakara 2/37
+r5   |   300   |   1 • s160   |   Kullarını çok seven   |   Hûd 11/90
+r6   |   300   |   17 • yeni   |   Doğru yola iletmek   |   Furkān 25/31
+r7   |   400   |   1 • s162   |   Vekîl   |   Âl-i İmrân 3/173
+r8   |   400   |   1 • s163   |   Her türlü eksiklikten uzak olan   |   Haşr 59/23
+r9   |   400   |   1 • s165   |   Vehhâb   |   Âl-i İmrân 3/8
+r10   |   500   |   1 • s166   |   Halîm   |   Bakara 2/225
+r11   |   500   |   1 • s168   |   Mü'min   |   Haşr 59/23
+r12   |   500   |   17 • yeni   |   Melik   |   Haşr 59/23
+r13   |   600   |   1 • s171   |   Evvel   |   Hadîd 57/3
+r14   |   600   |   1 • s174   |   Habîr   |   Mülk 67/14
+r15   |   600   |   17 • yeni   |   Aralarında hüküm veren   |   Sebe’ 34/26
+r151   |   600   |   17 • yeni   |   Zâhir ve Bâtın   |   Hadîd 57/3
+
+PEYGAMBERLER  •  Büyük Risk Random 1.html  •  PEYGAMBERLER
+r16   |   200   |   1 • s124   |   Hz. Nûh   |   Hûd 11/42-43
+r17   |   200   |   1 • s126   |   Hz. Yûnus   |   Sâffât 37/139-145
+r18   |   200   |   1 • s127   |   Hz. Dâvûd   |   İsrâ 17/55
+r19   |   300   |   1 • s129   |   Hz. Yûsuf   |   Yûsuf 12/15-19
+r20   |   300   |   1 • s130   |   Hz. İbrâhim   |   Bakara 2/127
+r21   |   300   |   17 • yeni   |   Su içme hakkı   |   Şuarâ 26/155-156
+r22   |   400   |   1 • s132   |   Hz. Eyyûb   |   Enbiyâ 21/83-84
+r23   |   400   |   1 • s136   |   Hz. Mûsâ   |   Şuarâ 26/63
+r24   |   400   |   1 • s138   |   Hz. Şuayb   |   Hûd 11/84-85
+r25   |   500   |   1 • s139   |   İsmet   |   TDV İslâm Ansiklopedisi, İsmet
+r26   |   500   |   1 • s141   |   Hz. Zekeriyyâ   |   Meryem 19/4-7
+r27   |   500   |   17 • yeni   |   Allah’ın izniyle olması   |   Âl-i İmrân 3/49
+r28   |   600   |   1 • s145   |   Hz. Hârûn   |   Kasas 28/34
+r29   |   600   |   1 • s148   |   Hz. Dâvûd   |   Sebe’ 34/10-11
+r30   |   600   |   17 • yeni   |   Hz. Ya‘kūb   |   Yûsuf 12/86-87
+r152   |   600   |   17 • yeni   |   Haberi sınayarak karar vermek   |   Neml 27/22-28
+
+BİLİM İNSANLARI  •  Büyük Risk Random 2.html  •  BİLİM İNSANLARI
+r31   |   200   |   2 • s272   |   İbn Sînâ   |   TDV İslâm Ansiklopedisi, el-Kānûn fi’t-tıb
+r32   |   200   |   2 • s275   |   Uluğ Bey   |   TDV İslâm Ansiklopedisi, Uluğ Bey
+r33   |   200   |   2 • s541   |   Kâşgarlı Mahmud   |   TDV İslâm Ansiklopedisi, Dîvânü lugāti’t-Türk
+r34   |   300   |   2 • s542   |   Evliya Çelebi   |   TDV İslâm Ansiklopedisi, Seyahatnâme (Evliya Çelebi)
+r35   |   300   |   2 • s278   |   İbn Haldun   |   TDV İslâm Ansiklopedisi, Mukaddime (İbn Haldûn)
+r36   |   300   |   17 • yeni   |   Denklem çözümü   |   TDV İslâm Ansiklopedisi, Hârizmî, Muhammed b. Mûsâ
+r37   |   400   |   2 • s281   |   Ömer Hayyam   |   TDV İslâm Ansiklopedisi, Ömer Hayyâm
+r38   |   400   |   2 • s543   |   İbn Battûta   |   TDV İslâm Ansiklopedisi, İbn Battûta
+r39   |   400   |   2 • s284   |   Takiyyüddin   |   TDV İslâm Ansiklopedisi, Takıyyüddin er-Râsıd
+r40   |   500   |   2 • s287   |   Ebû Bekir er-Râzî   |   TDV İslâm Ansiklopedisi, Râzî, Ebû Bekir
+r41   |   500   |   2 • s290   |   Cihannümâ   |   TDV İslâm Ansiklopedisi, Cihannümâ
+r42   |   500   |   17 • yeni   |   İbnü’l-Heysem   |   TDV İslâm Ansiklopedisi, İbnü’l-Heysem
+r43   |   600   |   2 • s293   |   el-Medînetü'l-Fâzıla   |   TDV İslâm Ansiklopedisi, el-Medînetü’l-fâzıla
+r44   |   600   |   2 • s296   |   Kitâbü'ş-Şifâ   |   TDV İslâm Ansiklopedisi, eş-Şifâ
+r45   |   600   |   17 • yeni   |   Bîrûnî   |   TDV İslâm Ansiklopedisi, Bîrûnî
+r153   |   600   |   17 • yeni   |   Cezerî   |   TDV İslâm Ansiklopedisi, Cezerî, İsmâil b. Rezzâz
+
+SAHÂBÎLER  •  Büyük Risk Random 2.html  •  SAHÂBÎLER
+r46   |   200   |   2 • s212   |   Hz. Bilâl   |   TDV İslâm Ansiklopedisi, Bilâl-i Habeşî
+r47   |   200   |   2 • s215   |   Hz. Hatice   |   TDV İslâm Ansiklopedisi, Hatice
+r48   |   200   |   2 • s218   |   Hz. Hamza   |   TDV İslâm Ansiklopedisi, Hamza
+r49   |   300   |   2 • s221   |   Ebû Hüreyre   |   TDV İslâm Ansiklopedisi, Ebû Hüreyre
+r50   |   300   |   2 • s523   |   Hz. Enes b. Mâlik   |   TDV İslâm Ansiklopedisi, Enes b. Mâlik
+r51   |   300   |   17 • yeni   |   Azık torbasıyla su tulumunu bağlaması   |   TDV İslâm Ansiklopedisi, Esmâ bint Ebû Bekir
+r52   |   400   |   2 • s524   |   Hassân b. Sâbit   |   TDV İslâm Ansiklopedisi, Hassân b. Sâbit
+r53   |   400   |   2 • s224   |   Ebû Eyyûb el-Ensârî   |   TDV İslâm Ansiklopedisi, Ebû Eyyûb el-Ensârî
+r54   |   400   |   2 • s230   |   Zeyd b. Hârise   |   Ahzâb 33/37
+r55   |   500   |   2 • s527   |   Abdullah b. Ümmü Mektûm   |   TDV İslâm Ansiklopedisi, İbn Ümmü Mektûm
+r56   |   500   |   2 • s528   |   Abdullah b. Abbas   |   TDV İslâm Ansiklopedisi, Abdullah b. Abbas
+r57   |   500   |   17 • yeni   |   Sancağı taşımak   |   TDV İslâm Ansiklopedisi, Mus‘ab b. Umeyr
+r58   |   600   |   2 • s236   |   Hz. Câfer b. Ebû Tâlib   |   TDV İslâm Ansiklopedisi, Ca‘fer b. Ebû Tâlib
+r59   |   600   |   2 • s529   |   Osman b. Talha   |   TDV İslâm Ansiklopedisi, Osman b. Talha
+r60   |   600   |   17 • yeni   |   İran’da bildiği bir tekniği önermesi   |   TDV İslâm Ansiklopedisi, Selmân-ı Fârisî
+r154   |   600   |   17 • yeni   |   Sevilen şeylerden harcamak   |   TDV İslâm Ansiklopedisi, Ebû Talha el-Ensârî
+
+KISA SURELER  •  Büyük Risk Random 3.html  •  KISA SURELER
+r61   |   200   |   3 • t82   |   Kâfirûn   |   Kâfirûn 109/1-6
+r62   |   200   |   3 • t85   |   Namaz kılması ve kurban kesmesi   |   Kevser 108/2
+r63   |   200   |   3 • t86   |   Kış ve yaz yolculukları   |   Kureyş 106/1-4
+r64   |   300   |   3 • t87   |   Çoklukla övünme   |   Tekâsür 102/1-2
+r65   |   300   |   3 • t88   |   İnşirah   |   İnşirâh 94/5-6
+r66   |   300   |   17 • yeni   |   Hak ve sabır   |   Asr 103/3
+r67   |   400   |   3 • t89   |   Sabahın aydınlığı   |   Felak 113/1
+r68   |   400   |   3 • t90   |   Kalemle   |   Alak 96/4-5
+r69   |   400   |   3 • t91   |   Ödünç verilen bir kap   |   Mâûn 107/7
+r70   |   500   |   3 • t92   |   Zilzâl   |   Zilzâl 99/7-8
+r71   |   500   |   3 • t94   |   Tîn   |   Tîn 95/1-4
+r72   |   500   |   17 • yeni   |   Her şeyin kendisine muhtaç olduğu   |   İhlâs 112/2
+r73   |   600   |   3 • t95   |   Duhâ   |   Duhâ 93/1-3
+r74   |   600   |   3 • t100   |   Hamd ile tesbih edip istiğfar etmesi   |   Nasr 110/1-3
+r75   |   600   |   17 • yeni   |   Tan yerinin ağarması   |   Kadr 97/3-5
+r155   |   600   |   17 • yeni   |   Nankörlük ve aşırı mal sevgisi   |   Âdiyât 100/6-11
+
+NAMAZ VE TEMİZLİK  •  Büyük Risk Random 3.html  •  NAMAZ VE TEMİZLİK
+r76   |   200   |   3 • t2   |   Öğle namazı   |   TDV İlmihal I, Namaz • Cuma namazı
+r77   |   200   |   3 • t5   |   Necaset   |   TDV İlmihal I, Temizlik • Necâset
+r78   |   200   |   3 • t6   |   Şükür secdesi   |   TDV İlmihal I, Namaz • Secde
+r79   |   300   |   3 • t7   |   Başı mesh etmek   |   TDV İlmihal I, Temizlik • Abdest
+r80   |   300   |   3 • t8   |   Kaza   |   TDV İlmihal I, Namaz • Kazâ
+r81   |   300   |   17 • yeni   |   Abdest almalı   |   TDV İlmihal I, Temizlik • Teyemmüm
+r82   |   400   |   3 • t9   |   Vacip   |   TDV İlmihal I, Namaz • Tilâvet secdesi
+r83   |   400   |   3 • t10   |   3   |   TDV İlmihal I, Namaz • Cenaze
+r84   |   400   |   3 • t12   |   Hades   |   TDV İlmihal I, Temizlik • Hades
+r85   |   500   |   3 • t13   |   Fâtiha suresini okumak   |   TDV İlmihal I, Namaz • Namaz
+r86   |   500   |   3 • t14   |   Sünnet   |   TDV İlmihal I, Namaz • Namaz
+r87   |   500   |   17 • yeni   |   İstikbâl-i kıble   |   TDV İlmihal I, Namaz • Kıble
+r88   |   600   |   3 • t16   |   Zevâid tekbirleri   |   TDV İlmihal I, Namaz • Bayram namazı
+r89   |   600   |   3 • t18   |   Mesbûk   |   TDV İlmihal I, Namaz • Mesbûk
+r90   |   600   |   17 • yeni   |   Devam edip sehiv secdesi yapmalı   |   TDV İlmihal I, Namaz • Sehiv secdesi
+r156   |   600   |   17 • yeni   |   7   |   TDV İlmihal I, Namaz • Sefer
+
+İSLAM SANATLARI  •  Büyük Risk random 4.html  •  İSLAM SANATLARI
+r91   |   200   |   4 • v121   |   Kûfî   |   TDV İslâm Ansiklopedisi, Kûfî
+r92   |   200   |   4 • v122   |   Divânî   |   TDV İslâm Ansiklopedisi, Divanî
+r93   |   200   |   4 • v123   |   Nakkaşhâne   |   TDV İslâm Ansiklopedisi, Nakkaşhâne
+r94   |   300   |   4 • v124   |   Meşk   |   TDV İslâm Ansiklopedisi, Meşk
+r95   |   300   |   4 • v126   |   Yazının iri ölçüde oluşunu   |   TDV İslâm Ansiklopedisi, Celî
+r96   |   300   |   17 • yeni   |   Müzehhip   |   TDV İslâm Ansiklopedisi, Tezhip
+r97   |   400   |   4 • v127   |   Battal ebru   |   TDV İslâm Ansiklopedisi, Ebru
+r98   |   400   |   4 • v128   |   Mozaik çini   |   TDV İslâm Ansiklopedisi, Çini
+r99   |   400   |   4 • v130   |   Kaleme altlık olur   |   TDV İslâm Ansiklopedisi, Makta‘
+r100   |   500   |   4 • v131   |   Mürekkebin kâğıda işlemesini sınırlamak   |   TDV İslâm Ansiklopedisi, Âhar
+r101   |   500   |   4 • v132   |   Edirnekâri   |   TDV İslâm Ansiklopedisi, Edirnekârî
+r102   |   500   |   17 • yeni   |   Minyatür   |   TDV İslâm Ansiklopedisi, Minyatür
+r103   |   600   |   4 • v134   |   Ayasofya   |   TDV İslâm Ansiklopedisi, Mustafa İzzet, Kazasker
+r104   |   600   |   4 • v135   |   Mıklep   |   TDV İslâm Ansiklopedisi, Cilt
+r105   |   600   |   17 • yeni   |   Şemse   |   TDV İslâm Ansiklopedisi, Şemse
+r157   |   600   |   17 • yeni   |   Nem ve sıcaklıkla oluşan çarpılmayı   |   TDV İslâm Ansiklopedisi, Kündekârî
+
+İSLAM KURUMLARI  •  Büyük Risk random 4.html  •  İSLAM MEDENİYETİ VE KURUMLARI
+r106   |   200   |   4 • v141   |   Bîmâristan   |   TDV İslâm Ansiklopedisi, Bîmâristan
+r107   |   200   |   4 • v142   |   Beytülmal   |   TDV İslâm Ansiklopedisi, Beytülmâl
+r108   |   200   |   4 • v143   |   Müderris   |   TDV İslâm Ansiklopedisi, Müderris
+r109   |   300   |   4 • v144   |   Sebil   |   TDV İslâm Ansiklopedisi, Sebil
+r110   |   300   |   4 • v145   |   Hasta bakımı ve tıp eğitimi   |   TDV İslâm Ansiklopedisi, Gevher Nesibe Dârüşşifâsı ve Tıp Medresesi
+r111   |   300   |   17 • yeni   |   Sürekli gelir sağlamak   |   TDV İslâm Ansiklopedisi, Vakıf
+r112   |   400   |   4 • v146   |   II. Bayezid   |   TDV İslâm Ansiklopedisi, Beyazıt II Camii ve Külliyesi (Edirne)
+r113   |   400   |   4 • v147   |   Şer'iyye sicilleri   |   TDV İslâm Ansiklopedisi, Şer‘iyye Sicilleri
+r114   |   400   |   4 • v148   |   Divan   |   TDV İslâm Ansiklopedisi, Divan
+r115   |   500   |   4 • v149   |   Berîd   |   TDV İslâm Ansiklopedisi, Berîd
+r116   |   500   |   4 • v150   |   Ribat   |   TDV İslâm Ansiklopedisi, Ribât
+r117   |   500   |   17 • yeni   |   Muvakkit   |   TDV İslâm Ansiklopedisi, Muvakkithâne
+r118   |   600   |   4 • v151   |   Dersi tekrar ettirmek   |   TDV İslâm Ansiklopedisi, Muîd
+r119   |   600   |   4 • v152   |   Nişancı   |   TDV İslâm Ansiklopedisi, Nişancı
+r120   |   600   |   17 • yeni   |   Muhtesibin   |   TDV İslâm Ansiklopedisi, Hisbe
+r158   |   600   |   17 • yeni   |   Vakfiye   |   TDV İslâm Ansiklopedisi, Vakfiye
+
+KUR’AN’DA DOĞA  •  Büyük Risk Random 5.html  •  KUR'AN'DA DOĞA VE CANLILAR
+r121   |   200   |   5 • w241   |   Öldükten sonra dirilişe   |   Rûm 30/50
+r122   |   200   |   5 • w243   |   Su   |   Enbiyâ 21/30
+r123   |   200   |   5 • w245   |   Bir kor veya yol gösterecek birini   |   Tâhâ 20/10-12
+r124   |   300   |   5 • w247   |   Konuşurken sesi alçaltma   |   Lokmân 31/19
+r125   |   300   |   5 • w248   |   Girişte ön ayaklarını uzatmış   |   Kehf 18/18
+r126   |   300   |   17 • yeni   |   Şifa taşıması   |   Nahl 16/68-69
+r127   |   400   |   5 • w249   |   Kazıklar   |   Nebe’ 78/6-7
+r128   |   400   |   5 • w252   |   Yıldız, ay, güneş   |   En‘âm 6/76-78
+r129   |   400   |   5 • w253   |   İnci ve mercan   |   Rahmân 55/22
+r130   |   500   |   5 • w254   |   Ayırıcı bir engeli   |   Furkān 25/53
+r131   |   500   |   5 • w255   |   Yedi başak veren bir taneye   |   Bakara 2/261
+r132   |   500   |   17 • yeni   |   Allah dışında edinilen dayanakların zayıflığına   |   Ankebût 29/41
+r133   |   600   |   5 • w258   |   Şiddetli bir selle   |   Sebe’ 34/15-16
+r134   |   600   |   5 • w259   |   Yoksulların bahçeye girmesini önlemek   |   Kalem 68/17-25
+r135   |   600   |   17 • yeni   |   Ordunun fark etmeden onları ezebilmesi   |   Neml 27/18
+r159   |   600   |   17 • yeni   |   Güzel sözü   |   İbrâhîm 14/24-25
+
+ERDEMLER VE DEĞERLER  •  Büyük Risk Random 5.html  •  ERDEMLER VE DEĞERLER
+r136   |   200   |   5 • w161   |   Dürüstlük   |   Tevbe 9/119
+r137   |   200   |   5 • w162   |   Affedicilik   |   Âl-i İmrân 3/134
+r138   |   200   |   5 • w163   |   Cimrilik   |   İsrâ 17/29
+r139   |   300   |   5 • w164   |   İhlâs   |   Beyyine 98/5
+r140   |   300   |   5 • w165   |   Sorumluluk bilinci   |   İsrâ 17/36
+r141   |   300   |   17 • yeni   |   Kendisinin de o monta ihtiyaç duyması   |   Haşr 59/9
+r142   |   400   |   5 • w166   |   Hz. İbrâhim   |   Hûd 11/69
+r143   |   400   |   5 • w168   |   Hüsnüzan   |   Hucurât 49/12
+r144   |   400   |   5 • w173   |   Hukuk önünde herkesin eşitliği   |   Nisâ 4/135
+r145   |   500   |   5 • w175   |   Hilm   |   TDV İslâm Ansiklopedisi, Hilim
+r146   |   500   |   5 • w176   |   Hz. Mûsâ   |   Kasas 28/23-24
+r147   |   500   |   17 • yeni   |   Tecessüs ve gıybet   |   Hucurât 49/12
+r148   |   600   |   5 • w177   |   Şecaat (yiğitlik)   |   TDV İslâm Ansiklopedisi, Şecaat
+r149   |   600   |   5 • w178   |   Kestiği yardımı yeniden başlatması   |   Nûr 24/22, Kur’an Yolu tefsiri
+r150   |   600   |   17 • yeni   |   Yardımı başa kakmama   |   Bakara 2/264
+r160   |   600   |   17 • yeni   |   Kötülüğü en güzel davranışla savmak   |   Fussılet 41/34

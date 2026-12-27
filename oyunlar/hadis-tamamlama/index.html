@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Hadis Tamamlama Yarışması — Hadislerin eksik bölümünü tamamlama yarışması. Yasin Ayaz, İlimsaray Oyunlar.">
+<link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/hadis-tamamlama/">
+<meta property="og:title" content="Hadis Tamamlama Yarışması — İlimsaray Oyunlar">
+<meta property="og:description" content="Hadislerin eksik bölümünü tamamlama yarışması.">
+<meta property="og:url" content="https://lehrer.ilimsaray.com/oyunlar/hadis-tamamlama/">
+<meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/hadis-tamamlama.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<script defer src="../ortak.js?v=20261227"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadis Tamamlama Yarışması</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+:root{
+  --gold:#d4a843; --gold-l:#f0c96a; --gold-d:#9a7530; --gold-pale:#fdf3dc;
+  --em:#1b6b45; --em-l:#28a065; --em-d:#0e3d26; --em-pale:#e8f5ee;
+  --cream:#fefcf5; --parch:#f0e6c5; --ink:#1a1208;
+  --red:#c0392b; --red-l:#e74c3c; --red-pale:#fdf0ee;
+  --blue:#2980b9; --blue-l:#3498db; --blue-pale:#ebf5fb;
+  --purple:#7d3c98; --purple-pale:#f5eef8;
+  --gray:#6c757d; --gray-l:#adb5bd; --gray-pale:#f8f9fa;
+  --shadow: 0 20px 60px rgba(0,0,0,.4);
+  --radius:16px; --radius-sm:10px; --radius-lg:24px;
+  font-size:15px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:linear-gradient(135deg,#0a2b1a 0%,#0e3d26 40%,#0b2f1e 100%);
+  min-height:100vh; color:var(--ink); overflow-x:hidden;
+}
+body::before{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 10%, rgba(212,168,67,.09), transparent),
+    radial-gradient(ellipse 50% 60% at 90% 90%, rgba(40,160,101,.12), transparent),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4a843' fill-opacity='0.025'%3E%3Cpath d='M40 40 L50 30 L60 40 L50 50 Z M20 20 L30 10 L40 20 L30 30 Z M60 20 L70 10 L80 20 L70 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px;position:relative;z-index:1;}
+.screen{display:none;}.screen.active{display:block;}
+
+/* ═══════════════════════════════════════
+   MONTSERRAT UTILITIES
+═══════════════════════════════════════ */
+.mont-thin   {font-family:'Montserrat',sans-serif;font-weight:300;}
+.mont-reg    {font-family:'Montserrat',sans-serif;font-weight:400;}
+.mont-med    {font-family:'Montserrat',sans-serif;font-weight:500;}
+.mont-semi   {font-family:'Montserrat',sans-serif;font-weight:600;}
+.mont-bold   {font-family:'Montserrat',sans-serif;font-weight:700;}
+.mont-extra  {font-family:'Montserrat',sans-serif;font-weight:800;}
+.mont-black  {font-family:'Montserrat',sans-serif;font-weight:900;}
+.arabic-font {font-family:'Scheherazade New',serif;}
+
+/* ═══════════════════════════════════════
+   GLASS CARD
+═══════════════════════════════════════ */
+.glass{
+  background:rgba(255,255,255,.97);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.6);
+  overflow:hidden;
+  position:relative;
+}
+.glass::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--em-l),var(--gold-l),var(--gold-d));
+}
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+.hdr{text-align:center;padding:24px 0 12px;}
+.hdr-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.35);
+  border-radius:30px;padding:5px 18px;margin-bottom:10px;
+  font-size:.65rem;font-weight:700;letter-spacing:3px;color:var(--gold-l);text-transform:uppercase;
+}
+.hdr h1{
+  font-size:clamp(1rem,3vw,1.7rem);font-weight:900;color:#fff;
+  letter-spacing:1px;text-shadow:0 2px 20px rgba(0,0,0,.4);
+  line-height:1.2;margin-bottom:4px;
+}
+.hdr-ar{
+  font-family:'Scheherazade New',serif;
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  color:var(--gold-l);direction:rtl;margin-top:2px;
+}
+.hdr-sub{font-size:.72rem;color:rgba(212,168,67,.6);letter-spacing:2px;margin-top:6px;font-weight:500;}
+
+/* ═══════════════════════════════════════
+   FLOATING CONTROLS
+═══════════════════════════════════════ */
+.float-bar{
+  position:fixed;top:14px;right:14px;z-index:200;
+  display:flex;gap:8px;
+}
+.float-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(14,61,38,.85);border:1.5px solid rgba(212,168,67,.4);
+  color:var(--gold-l);font-size:1.05rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;backdrop-filter:blur(8px);
+  transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.float-btn:hover{background:rgba(14,61,38,.95);border-color:var(--gold);}
+.float-btn.active-btn{background:var(--gold);color:#1a1208;}
+
+/* ═══════════════════════════════════════
+   START SCREEN
+═══════════════════════════════════════ */
+.start-wrap{display:flex;justify-content:center;padding:8px 0 40px;}
+.start-inner{max-width:660px;width:100%;}
+.start-card{padding:44px 40px;}
+.bismillah{
+  font-family:'Scheherazade New',serif;font-size:2.6rem;color:var(--em);
+  direction:rtl;text-align:center;line-height:1.7;
+  margin-bottom:6px;
+}
+.start-title-main{
+  font-size:clamp(.95rem,2.5vw,1.4rem);font-weight:900;
+  color:var(--ink);text-align:center;margin-bottom:2px;letter-spacing:.5px;
+}
+.start-title-sub{
+  font-size:.8rem;color:var(--gray);text-align:center;font-weight:500;
+  letter-spacing:1px;margin-bottom:28px;
+}
+
+/* QUESTION COUNT SELECT */
+.qcount-wrap{margin-bottom:22px;}
+.section-label{
+  font-size:.65rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  color:var(--em);margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:rgba(28,107,69,.15);}
+.qcount-row{display:flex;gap:8px;flex-wrap:wrap;}
+.qc-btn{
+  flex:1;min-width:52px;padding:9px 4px;text-align:center;
+  background:var(--gray-pale);border:2px solid transparent;
+  border-radius:var(--radius-sm);font-size:.82rem;font-weight:700;
+  color:var(--gray);cursor:pointer;transition:all .15s;
+  font-family:'Montserrat',sans-serif;
+}
+.qc-btn:hover{border-color:var(--em-l);color:var(--em);}
+.qc-btn.sel{background:var(--em);border-color:var(--em);color:#fff;box-shadow:0 4px 12px rgba(28,107,69,.35);}
+
+/* GROUP SELECT */
+.gs-wrap{margin-bottom:20px;}
+.gb-row{display:flex;gap:8px;flex-wrap:wrap;}
+.gb{
+  flex:1;min-width:56px;padding:10px 4px;text-align:center;
+  background:var(--gray-pale);border:2px solid transparent;
+  border-radius:var(--radius-sm);font-size:.85rem;font-weight:700;
+  color:var(--gray);cursor:pointer;transition:all .15s;
+  font-family:'Montserrat',sans-serif;
+}
+.gb:hover{border-color:var(--gold);color:var(--gold-d);}
+.gb.sel{background:var(--gold-d);border-color:var(--gold-d);color:#fff;box-shadow:0 4px 12px rgba(154,117,48,.35);}
+
+/* NAME INPUTS */
+#nameArea{margin-bottom:20px;}
+.name-label{font-size:.62rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray);margin-bottom:8px;}
+.ni{
+  flex:1;min-width:80px;padding:8px 12px;font-family:'Montserrat',sans-serif;
+  border:1.5px solid #e0e0e0;border-radius:8px;
+  font-size:.82rem;font-weight:600;color:var(--ink);background:#fff;outline:none;
+  transition:border-color .15s;
+}
+.ni:focus{border-color:var(--gold);}
+
+/* DIFFICULTY */
+.diff-wrap{margin-bottom:22px;}
+.diff-row{display:flex;gap:8px;}
+.diff-btn{
+  flex:1;padding:10px 6px;text-align:center;border-radius:var(--radius-sm);
+  font-size:.78rem;font-weight:700;cursor:pointer;border:2px solid transparent;
+  font-family:'Montserrat',sans-serif;transition:all .15s;
+}
+.diff-btn[data-d="easy"]{background:#e8f5ee;color:var(--em);}
+.diff-btn[data-d="easy"].sel{background:var(--em);color:#fff;border-color:var(--em);}
+.diff-btn[data-d="medium"]{background:#fdf3dc;color:var(--gold-d);}
+.diff-btn[data-d="medium"].sel{background:var(--gold-d);color:#fff;border-color:var(--gold-d);}
+.diff-btn[data-d="hard"]{background:#fdf0ee;color:var(--red);}
+.diff-btn[data-d="hard"].sel{background:var(--red);color:#fff;border-color:var(--red);}
+
+/* RULES */
+.rules-box{background:var(--gray-pale);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:24px;}
+.rules-box h3{font-size:.62rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--em);margin-bottom:10px;}
+.rule{display:flex;align-items:flex-start;gap:10px;padding:5px 0;font-size:.8rem;font-weight:500;color:#444;border-bottom:1px solid rgba(0,0,0,.06);}
+.rule:last-child{border:none;}
+.rule-icon{font-size:.85rem;flex-shrink:0;margin-top:1px;}
+
+.start-btn{
+  display:block;width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--em-l),var(--em));
+  color:#fff;border:none;border-radius:12px;
+  font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:800;
+  letter-spacing:2px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(28,107,69,.4);transition:all .22s;
+  text-transform:uppercase;
+}
+.start-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 32px rgba(28,107,69,.5);}
+.start-btn:disabled{opacity:.35;cursor:not-allowed;}
+
+/* ═══════════════════════════════════════
+   GAME SCREEN — TOP BARS
+═══════════════════════════════════════ */
+.top-stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.stat-pill{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  border-radius:30px;padding:7px 16px;text-align:center;min-width:90px;
+  backdrop-filter:blur(4px);
+}
+.stat-pill-label{font-size:.55rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(212,168,67,.7);margin-bottom:2px;}
+.stat-pill-val{font-size:1.45rem;font-weight:800;color:var(--gold-l);}
+
+.group-pills{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px;}
+.g-pill{
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.14);
+  border-radius:30px;padding:5px 14px;text-align:center;min-width:80px;
+  transition:all .2s;
+}
+.g-pill.act{background:rgba(212,168,67,.2);border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,168,67,.15);}
+.g-pill-label{font-size:.55rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(212,168,67,.6);}
+.g-pill-val{font-size:1.05rem;font-weight:800;color:var(--gold-l);}
+
+/* PROGRESS BAR */
+.prog-wrap{margin:4px 0 6px;display:flex;align-items:center;gap:10px;}
+.prog-bar-bg{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));border-radius:4px;transition:width .5s ease;box-shadow:0 0 8px rgba(212,168,67,.5);}
+.prog-text{font-size:.65rem;font-weight:700;color:rgba(212,168,67,.6);white-space:nowrap;letter-spacing:1px;}
+
+/* Q DOTS */
+.qdots{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:10px;}
+.qdot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);transition:all .25s;cursor:default;}
+.qdot.shown{background:var(--gold);border-color:var(--gold-d);}
+.qdot.skipped{background:var(--gray-l);border-color:var(--gray);}
+.qdot.cur{box-shadow:0 0 0 3px rgba(212,168,67,.4);transform:scale(1.3);}
+
+/* ═══════════════════════════════════════
+   QUESTION CARD
+═══════════════════════════════════════ */
+.qcard{
+  background:#fff;border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);border:1px solid rgba(212,168,67,.2);
+  overflow:hidden;margin-bottom:14px;
+  position:relative;
+  animation:slideUp .35s ease;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.qcard-stripe{height:4px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--em-l),var(--gold-l),var(--gold-d));}
+
+.qcard-head{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:14px 22px 10px;border-bottom:1px solid #f0f0f0;
+}
+.q-num-badge{
+  font-size:.62rem;font-weight:800;letter-spacing:3px;color:var(--em);text-transform:uppercase;
+}
+.src-badge{
+  background:var(--em-d);color:var(--gold-l);
+  font-size:.6rem;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.8px;
+}
+.diff-badge{font-size:.6rem;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.5px;}
+.diff-badge.easy{background:var(--em-pale);color:var(--em);}
+.diff-badge.medium{background:var(--gold-pale);color:var(--gold-d);}
+.diff-badge.hard{background:var(--red-pale);color:var(--red);}
+.turn-badge{
+  margin-left:auto;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.3);
+  color:var(--gold-d);font-size:.6rem;font-weight:700;padding:3px 10px;border-radius:20px;
+}
+
+.qcard-body{padding:18px 22px;}
+
+/* ARABIC */
+.ar-block{
+  font-family:'Scheherazade New',serif;
+  font-size:clamp(1.4rem,3.5vw,2rem);
+  line-height:2.3;direction:rtl;text-align:center;color:#1a1208;
+  padding:18px 14px;margin-bottom:12px;
+  background:linear-gradient(135deg,#f8f4e8,#fdf9f0);
+  border-radius:12px;border:1px solid rgba(212,168,67,.2);
+  position:relative;
+}
+.ar-block::before,.ar-block::after{
+  content:'"';font-size:3rem;color:rgba(212,168,67,.2);
+  position:absolute;font-family:serif;line-height:1;
+}
+.ar-block::before{top:4px;right:12px;}
+.ar-block::after{bottom:4px;left:12px;content:'"';}
+
+/* RAVI BAR */
+.ravi-bar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:7px 12px;margin-bottom:12px;
+  background:#f9f9f9;border-radius:8px;border:1px solid #eee;
+}
+.ravi-tag{font-size:.58rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-d);white-space:nowrap;}
+.ravi-name{font-size:.75rem;font-weight:600;color:#333;}
+.ravi-ar{font-family:'Scheherazade New',serif;font-size:.9rem;color:#666;}
+.ravi-dot{color:#ccc;font-size:.6rem;}
+.kitab-name{font-size:.7rem;font-weight:700;color:var(--em);font-style:italic;}
+
+/* TURKISH */
+.tr-block{
+  font-size:.9rem;font-weight:500;color:#333;line-height:2;
+  padding:13px 16px;
+  background:linear-gradient(135deg,rgba(212,168,67,.06),rgba(212,168,67,.02));
+  border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
+  margin-bottom:12px;
+}
+.tr-blank{
+  display:inline-block;border-bottom:2.5px dashed var(--em-l);
+  min-width:90px;padding:0 5px;color:var(--em);font-style:italic;font-weight:600;
+  vertical-align:bottom;
+}
+.tr-fill{
+  display:inline-block;background:var(--em-pale);color:var(--em-d);
+  font-weight:700;padding:1px 8px;border-radius:5px;border:1px solid rgba(28,107,69,.2);
+}
+
+/* ANSWER REVEAL */
+.reveal-box{
+  display:none;
+  background:linear-gradient(135deg,var(--em-pale),rgba(40,160,101,.05));
+  border:1.5px solid rgba(28,107,69,.3);border-radius:10px;
+  padding:13px 16px;margin-bottom:14px;
+}
+.reveal-box.on{display:block;animation:slideUp .25s ease;}
+.reveal-label{font-size:.6rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--em);margin-bottom:5px;}
+.reveal-ans{font-size:1rem;font-weight:700;color:var(--em-d);}
+
+/* ═══════════════════════════════════════
+   TIMER
+═══════════════════════════════════════ */
+.timer-row{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:10px 16px;background:#f9f9f9;border-radius:10px;}
+.timer-ring{position:relative;width:68px;height:68px;flex-shrink:0;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring circle{fill:none;stroke-width:6;}
+.t-bg{stroke:#e8e8e8;}
+.t-p{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s;filter:drop-shadow(0 0 4px rgba(212,168,67,.5));}
+.t-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;color:var(--ink);}
+.timer-info{flex:1;}
+.timer-info-title{font-size:.8rem;font-weight:700;color:var(--em);margin-bottom:2px;}
+.timer-info-sub{font-size:.72rem;font-weight:500;color:var(--gray);}
+
+/* HINT SYSTEM (new) */
+.hint-bar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.hint-label{font-size:.62rem;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;}
+.hint-btn{
+  padding:4px 12px;font-family:'Montserrat',sans-serif;
+  font-size:.7rem;font-weight:700;border-radius:20px;cursor:pointer;
+  border:1.5px solid;transition:all .15s;
+}
+.hint-btn.h-letter{border-color:var(--blue);color:var(--blue);background:var(--blue-pale);}
+.hint-btn.h-letter:hover{background:var(--blue);color:#fff;}
+.hint-btn.h-word{border-color:var(--purple);color:var(--purple);background:var(--purple-pale);}
+.hint-btn.h-word:hover{background:var(--purple);color:#fff;}
+.hint-btn:disabled{opacity:.35;cursor:not-allowed;}
+.hint-cost{font-size:.62rem;color:var(--red);font-weight:600;}
+.hint-display{
+  width:100%;padding:6px 12px;background:var(--blue-pale);border-radius:8px;
+  font-size:.88rem;font-weight:600;color:var(--blue);
+  font-family:'Montserrat',sans-serif;letter-spacing:3px;display:none;
+}
+.hint-display.on{display:block;}
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:6px;}
+.btn{
+  padding:11px 22px;border-radius:10px;font-family:'Montserrat',sans-serif;
+  font-size:.82rem;font-weight:700;cursor:pointer;border:2px solid transparent;
+  transition:all .18s;letter-spacing:.5px;
+}
+.btn-show{
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#1a1208;
+  box-shadow:0 4px 14px rgba(212,168,67,.35);
+}
+.btn-show:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(212,168,67,.45);}
+.btn-show:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.btn-skip{background:transparent;border-color:#ddd;color:var(--gray);}
+.btn-skip:hover:not(:disabled){border-color:var(--gray-l);color:#444;}
+.btn-skip:disabled{opacity:.3;cursor:not-allowed;}
+.btn-ok{background:linear-gradient(135deg,var(--em-l),var(--em));color:#fff;box-shadow:0 4px 14px rgba(28,107,69,.3);}
+.btn-ok:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgba(28,107,69,.4);}
+.btn-ok:disabled{opacity:.35;cursor:not-allowed;}
+.btn-bad{background:linear-gradient(135deg,var(--red-l),var(--red));color:#fff;box-shadow:0 4px 14px rgba(192,57,43,.28);}
+.btn-bad:hover:not(:disabled){transform:translateY(-1px);}
+.btn-bad:disabled{opacity:.35;cursor:not-allowed;}
+.btn-next{background:linear-gradient(135deg,var(--em-l),var(--em));color:#fff;box-shadow:0 4px 14px rgba(28,107,69,.28);}
+.btn-next:hover{transform:translateY(-1px);}
+.score-hint{text-align:center;font-size:.7rem;font-weight:600;color:var(--gray);margin-bottom:7px;letter-spacing:.5px;}
+
+/* ═══════════════════════════════════════
+   STREAK & COMBO
+═══════════════════════════════════════ */
+.streak-bar{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-bottom:8px;height:32px;
+}
+.streak-icon{font-size:1.1rem;}
+.streak-text{font-size:.8rem;font-weight:700;color:rgba(212,168,67,.8);}
+.combo-flash{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:2.5rem;font-weight:900;pointer-events:none;z-index:500;
+  text-shadow:0 4px 20px rgba(0,0,0,.4);
+  animation:comboPop .8s ease forwards;
+  font-family:'Montserrat',sans-serif;
+}
+@keyframes comboPop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.5);}
+  30%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}
+  70%{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  100%{opacity:0;transform:translate(-50%,-60%) scale(.9);}
+}
+
+/* ═══════════════════════════════════════
+   FLASH OVERLAY
+═══════════════════════════════════════ */
+@keyframes flashG{0%{opacity:.6}100%{opacity:0}}
+@keyframes flashR{0%{opacity:.5}100%{opacity:0}}
+.flash-ok{position:fixed;inset:0;background:rgba(40,160,101,.2);z-index:999;pointer-events:none;animation:flashG .55s ease forwards;}
+.flash-no{position:fixed;inset:0;background:rgba(192,57,43,.18);z-index:999;pointer-events:none;animation:flashR .55s ease forwards;}
+
+/* ═══════════════════════════════════════
+   LEADERBOARD SIDEBAR (new)
+═══════════════════════════════════════ */
+.lb-panel{
+  position:fixed;top:0;right:-340px;width:320px;height:100vh;
+  background:#fff;box-shadow:-8px 0 40px rgba(0,0,0,.3);
+  z-index:300;transition:right .35s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;
+}
+.lb-panel.open{right:0;}
+.lb-head{
+  background:linear-gradient(135deg,var(--em-l),var(--em));
+  padding:20px;color:#fff;display:flex;align-items:center;justify-content:space-between;
+}
+.lb-head h3{font-size:.9rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.lb-close{background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem;}
+.lb-body{padding:16px;}
+.lb-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  margin-bottom:8px;border-radius:10px;background:var(--gray-pale);
+  border:1.5px solid transparent;transition:all .2s;
+}
+.lb-item.first{background:linear-gradient(135deg,#fff9e6,#fef3c0);border-color:var(--gold);}
+.lb-item.second{background:linear-gradient(135deg,#f5f5f5,#e8e8e8);border-color:#aaa;}
+.lb-item.third{background:linear-gradient(135deg,#fdf0e6,#fde5cc);border-color:#cd7f32;}
+.lb-rank{font-size:1.1rem;width:28px;text-align:center;}
+.lb-name{flex:1;font-size:.82rem;font-weight:700;}
+.lb-score{font-size:1rem;font-weight:800;color:var(--em);}
+.lb-detail{font-size:.65rem;color:var(--gray);font-weight:500;}
+
+/* HISTORY PANEL (new) */
+.hist-panel{
+  position:fixed;top:0;left:-360px;width:340px;height:100vh;
+  background:#fff;box-shadow:8px 0 40px rgba(0,0,0,.3);
+  z-index:300;transition:left .35s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;
+}
+.hist-panel.open{left:0;}
+.hist-head{
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));
+  padding:20px;color:#1a1208;display:flex;align-items:center;justify-content:space-between;
+}
+.hist-head h3{font-size:.9rem;font-weight:800;letter-spacing:1px;}
+.hist-close{background:rgba(0,0,0,.15);border:none;color:#1a1208;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem;}
+.hist-body{padding:16px;}
+.hist-item{
+  padding:10px 12px;margin-bottom:8px;border-radius:10px;
+  border:1px solid #eee;background:#fff;
+}
+.hist-item-num{font-size:.6rem;font-weight:800;color:var(--gray);letter-spacing:2px;margin-bottom:4px;}
+.hist-item-q{font-size:.78rem;font-weight:600;color:#333;margin-bottom:3px;line-height:1.4;}
+.hist-item-ans{font-size:.75rem;font-weight:700;margin-bottom:3px;}
+.hist-item-ans.correct-hist{color:var(--em);}
+.hist-item-ans.skip-hist{color:var(--gray);}
+.hist-item-pts{font-size:.65rem;font-weight:700;color:var(--gold-d);}
+
+/* OVERLAY BACKDROP */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:290;
+  display:none;backdrop-filter:blur(2px);
+}
+.overlay.on{display:block;}
+
+/* ═══════════════════════════════════════
+   END SCREEN
+═══════════════════════════════════════ */
+.end-wrap{display:flex;justify-content:center;padding:10px 0 50px;}
+.end-card{max-width:700px;width:100%;padding:44px 36px;}
+.end-trophy{font-size:4rem;text-align:center;margin-bottom:8px;}
+.end-score-big{font-size:5rem;font-weight:900;color:var(--gold-d);line-height:1;text-align:center;margin:6px 0 4px;}
+.end-score-label{text-align:center;font-size:.65rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:14px;}
+.rank-badge{
+  display:inline-block;padding:9px 26px;border-radius:30px;
+  font-size:.85rem;font-weight:800;letter-spacing:.5px;margin-bottom:22px;
+  font-family:'Montserrat',sans-serif;
+}
+.grr-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0;}
+.grr{flex:1;min-width:110px;background:var(--gray-pale);border-radius:12px;padding:12px 10px;border:2px solid transparent;text-align:center;}
+.grr.winner{background:linear-gradient(135deg,#fffbea,#fef3c0);border-color:var(--gold);}
+.grr-rank{font-size:1.3rem;margin-bottom:4px;}
+.grr-name{font-size:.62rem;font-weight:700;color:var(--gray);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.grr-s{font-size:2rem;font-weight:900;color:var(--em);}
+.grr-detail{font-size:.65rem;color:var(--gray);margin-top:2px;}
+
+.end-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0;}
+.es-item{background:var(--gray-pale);border-radius:10px;padding:10px;text-align:center;border:1px solid #eee;}
+.es-v{font-size:1.5rem;font-weight:800;color:var(--em);}
+.es-l{font-size:.58rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-top:2px;}
+
+.end-achievements{margin:16px 0;}
+.ach-title{font-size:.65rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--em);margin-bottom:10px;}
+.ach-list{display:flex;gap:8px;flex-wrap:wrap;}
+.ach-badge{
+  padding:6px 14px;border-radius:20px;font-size:.72rem;font-weight:700;
+  background:var(--em-pale);color:var(--em);border:1px solid rgba(28,107,69,.2);
+}
+.ach-badge.gold{background:var(--gold-pale);color:var(--gold-d);border-color:rgba(212,168,67,.3);}
+.ach-badge.red{background:var(--red-pale);color:var(--red);border-color:rgba(192,57,43,.2);}
+
+.end-chart{margin:16px 0;padding:14px;background:var(--gray-pale);border-radius:12px;}
+.chart-title{font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px;}
+.chart-bars{display:flex;gap:6px;align-items:flex-end;height:70px;}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.chart-bar{width:100%;border-radius:4px 4px 0 0;transition:height .5s ease;min-height:3px;}
+.chart-bar-label{font-size:.55rem;font-weight:700;color:var(--gray);text-align:center;}
+.chart-bar-val{font-size:.6rem;font-weight:700;color:var(--em);}
+
+.ar-end{font-family:'Scheherazade New',serif;font-size:1.3rem;color:var(--em-d);direction:rtl;text-align:center;margin:14px 0 5px;}
+.re-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.re-btn{
+  padding:12px 28px;border-radius:11px;
+  font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:800;
+  cursor:pointer;letter-spacing:1px;transition:all .2s;border:none;text-transform:uppercase;
+}
+.re-btn-main{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#1a1208;box-shadow:0 6px 20px rgba(212,168,67,.4);}
+.re-btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(212,168,67,.5);}
+.re-btn-sec{background:var(--gray-pale);color:var(--gray);border:2px solid #ddd !important;}
+.re-btn-sec:hover{background:#fff;border-color:var(--gray-l) !important;}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:580px){
+  .start-card,.end-card{padding:26px 18px;}
+  .ar-block{font-size:1.3rem;}
+  .end-stats{grid-template-columns:1fr 1fr;}
+  .lb-panel,.hist-panel{width:100%;}
+  .grr{min-width:90px;}
+  .chart-bars{height:50px;}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING CONTROLS -->
+<div class="float-bar">
+  <button class="float-btn" id="soundBtn" onclick="toggleSound()" title="Ses">🔊</button>
+  <button class="float-btn" id="histBtn" onclick="toggleHist()" title="Geçmiş">📋</button>
+  <button class="float-btn" id="lbBtn" onclick="toggleLB()" title="Sıralama">🏆</button>
+</div>
+
+<!-- PANELS -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<div class="lb-panel" id="lbPanel">
+  <div class="lb-head">
+    <h3>🏆 Sıralama</h3>
+    <button class="lb-close" onclick="toggleLB()">✕</button>
+  </div>
+  <div class="lb-body" id="lbBody"><p style="color:#999;font-size:.8rem;text-align:center;padding:20px">Oyun başladığında güncellenecek</p></div>
+</div>
+
+<div class="hist-panel" id="histPanel">
+  <div class="hist-head">
+    <h3>📋 Soru Geçmişi</h3>
+    <button class="hist-close" onclick="toggleHist()">✕</button>
+  </div>
+  <div class="hist-body" id="histBody"><p style="color:#999;font-size:.8rem;text-align:center;padding:20px">Henüz cevaplanan soru yok</p></div>
+</div>
+
+<div class="wrap">
+
+<!-- ════════ START SCREEN ════════ -->
+<div class="screen active" id="startScreen">
+  <div class="hdr">
+    <div class="hdr-badge">✦ HADİS YARIŞMASI ✦</div>
+    <h1>HADİS TAMAMLAMA<br>YARIŞMASI</h1>
+    <div class="hdr-ar">مسابقة إكمال الحديث الشريف</div>
+    <div class="hdr-sub">MONTSERRAT EDITION — 25 YENİ HADİS</div>
+  </div>
+
+  <div class="start-wrap"><div class="start-inner">
+  <div class="glass start-card">
+
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="start-title-main">HADİS TAMAMLAMA YARIŞMASI</div>
+    <div class="start-title-sub">KAPSAMLI HADİS BİLGİ YARIŞMASI — YENİ SORULAR</div>
+
+    <!-- SORU SAYISI -->
+    <div class="qcount-wrap">
+      <div class="section-label">📊 KAÇ SORU OYNANSIN?</div>
+      <div class="qcount-row">
+        <button class="qc-btn" onclick="selQCount(5,this)">5</button>
+        <button class="qc-btn" onclick="selQCount(10,this)">10</button>
+        <button class="qc-btn" onclick="selQCount(15,this)">15</button>
+        <button class="qc-btn" onclick="selQCount(20,this)">20</button>
+        <button class="qc-btn sel" onclick="selQCount(25,this)">25 (Tümü)</button>
+      </div>
+    </div>
+
+    <!-- GRUP SAYISI -->
+    <div class="gs-wrap">
+      <div class="section-label">⚖ KAÇ GRUP YARIŞACAK?</div>
+      <div class="gb-row">
+        <button class="gb" onclick="selGroups(1,this)">1</button>
+        <button class="gb" onclick="selGroups(2,this)">2</button>
+        <button class="gb" onclick="selGroups(3,this)">3</button>
+        <button class="gb" onclick="selGroups(4,this)">4</button>
+        <button class="gb" onclick="selGroups(5,this)">5</button>
+        <button class="gb" onclick="selGroups(6,this)">6</button>
+      </div>
+    </div>
+
+    <div id="nameArea" style="display:none;margin-bottom:20px;">
+      <div class="name-label">GRUP ADLARI (isteğe bağlı)</div>
+      <div id="nameInputs" style="display:flex;gap:7px;flex-wrap:wrap;"></div>
+    </div>
+
+    <!-- ZORLUK -->
+    <div class="diff-wrap">
+      <div class="section-label">🎯 ZORLUK SEVİYESİ</div>
+      <div class="diff-row">
+        <button class="diff-btn sel" data-d="easy" onclick="selDiff('easy',this)">🟢 Kolay<br><span style="font-size:.65rem;font-weight:500">60 sn</span></button>
+        <button class="diff-btn" data-d="medium" onclick="selDiff('medium',this)">🟡 Orta<br><span style="font-size:.65rem;font-weight:500">45 sn</span></button>
+        <button class="diff-btn" data-d="hard" onclick="selDiff('hard',this)">🔴 Zor<br><span style="font-size:.65rem;font-weight:500">30 sn</span></button>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <h3>📋 NASIL OYNANIR?</h3>
+      <div class="rule"><span class="rule-icon">📖</span>Hadisin tam harekeli Arapçası ve ravi bilgisi gösterilir</div>
+      <div class="rule"><span class="rule-icon">🔍</span>Türkçe mealde boşluk var — gruplar cevabı tartışır</div>
+      <div class="rule"><span class="rule-icon">👁</span><strong>Cevabı Göster</strong> butonuna basılınca cevap açılır</div>
+      <div class="rule"><span class="rule-icon">💡</span>İpucu butonları (-15 puan): Harf ipucu veya Kelime ipucu</div>
+      <div class="rule"><span class="rule-icon">⚡</span>Hızlı cevap = yüksek puan, seri doğru = Combo bonusu!</div>
+      <div class="rule"><span class="rule-icon">🏅</span>Doğru gruba puan eklenir; başarımlar kazanılır</div>
+    </div>
+
+    <button class="start-btn" id="startBtn" onclick="startGame()" disabled>▶ YARIŞMAYI BAŞLAT</button>
+  </div>
+  </div></div>
+</div>
+
+<!-- ════════ GAME SCREEN ════════ -->
+<div class="screen" id="gameScreen">
+  <div class="hdr" style="padding:14px 0 8px">
+    <div class="hdr-badge">✦ OYUN DEVAM EDİYOR ✦</div>
+    <h1>HADİS TAMAMLAMA</h1>
+  </div>
+
+  <div class="top-stats">
+    <div class="stat-pill"><div class="stat-pill-label">Toplam Puan</div><div class="stat-pill-val" id="totScore">0</div></div>
+    <div class="stat-pill"><div class="stat-pill-label">Gösterilen</div><div class="stat-pill-val" id="shownCnt" style="color:var(--gold-l)">0</div></div>
+    <div class="stat-pill"><div class="stat-pill-label">Pas</div><div class="stat-pill-val" id="skipCnt" style="color:var(--gray-l)">0</div></div>
+    <div class="stat-pill"><div class="stat-pill-label">Seri 🔥</div><div class="stat-pill-val" id="streakDisp" style="color:#ff6b35">0</div></div>
+  </div>
+  <div class="group-pills" id="gPillRow"></div>
+
+  <div class="prog-wrap">
+    <div class="prog-bar-bg"><div class="prog-bar-fill" id="pb" style="width:0%"></div></div>
+    <div class="prog-text" id="plbl">1/25</div>
+  </div>
+  <div class="qdots" id="qdots"></div>
+
+  <div class="streak-bar" id="streakBar" style="display:none;">
+    <span class="streak-icon">🔥</span>
+    <span class="streak-text" id="streakMsg"></span>
+  </div>
+
+  <!-- QUESTION CARD -->
+  <div class="qcard" id="qCard">
+    <div class="qcard-stripe"></div>
+    <div class="qcard-head">
+      <div class="q-num-badge" id="qNum">SORU 1</div>
+      <div class="src-badge" id="srcBadge">📚</div>
+      <div class="diff-badge easy" id="diffBadge">Kolay</div>
+      <div class="turn-badge" id="turnBadge">Sıra: —</div>
+    </div>
+    <div class="qcard-body">
+      <div class="ar-block" id="arBlock" dir="rtl"></div>
+      <div class="ravi-bar" id="raviBar">
+        <span class="ravi-tag">✦ Ravi</span>
+        <span class="ravi-name" id="rName">—</span>
+        <span class="ravi-dot">·</span>
+        <span class="ravi-ar" id="rAr">—</span>
+        <span class="ravi-dot">·</span>
+        <span class="kitab-name" id="rKitab">—</span>
+      </div>
+      <div class="tr-block" id="trBlock"></div>
+      <div class="reveal-box" id="revBox">
+        <div class="reveal-label">✅ DOĞRU CEVAP</div>
+        <div class="reveal-ans" id="revAns"></div>
+      </div>
+
+      <!-- HINT SYSTEM -->
+      <div class="hint-bar" id="hintBar">
+        <span class="hint-label">💡 İpucu:</span>
+        <button class="hint-btn h-letter" id="hintLetterBtn" onclick="useHint('letter')">Harf (-15 puan)</button>
+        <button class="hint-btn h-word" id="hintWordBtn" onclick="useHint('word')">Kelime (-15 puan)</button>
+        <span class="hint-cost" id="hintMsg"></span>
+      </div>
+      <div class="hint-display" id="hintDisplay"></div>
+
+      <div class="timer-row">
+        <div class="timer-ring">
+          <svg width="68" height="68" viewBox="0 0 68 68">
+            <circle class="t-bg" cx="34" cy="34" r="30"/>
+            <circle class="t-p" id="tCircle" cx="34" cy="34" r="30"/>
+          </svg>
+          <div class="t-num" id="tNum">60</div>
+        </div>
+        <div class="timer-info">
+          <div class="timer-info-title">Cevabı düşünün</div>
+          <div class="timer-info-sub">Hazır olunca "Cevabı Göster"e basın<br>Hızlı cevap = yüksek puan 🚀</div>
+        </div>
+      </div>
+
+      <!-- PRE-REVEAL -->
+      <div id="preDiv">
+        <div class="btn-row">
+          <button class="btn btn-show" id="showBtn" onclick="showAnswer()">👁 Cevabı Göster</button>
+          <button class="btn btn-skip" id="skipBtn" onclick="skipQ()">⏭ Pas Geç</button>
+        </div>
+      </div>
+
+      <!-- POST-REVEAL -->
+      <div id="postDiv" style="display:none;">
+        <div class="score-hint" id="scoreHint">Hangi gruba puan?</div>
+        <div id="scoreBtns" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;"></div>
+        <div class="btn-row"><button class="btn btn-next" onclick="nextQ()">Sonraki Soru ➜</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ END SCREEN ════════ -->
+<div class="screen" id="endScreen">
+  <div class="hdr"><div class="hdr-badge">✦ YARIŞMA SONA ERDİ ✦</div><h1>SONUÇLAR</h1></div>
+  <div class="end-wrap"><div class="glass end-card">
+    <div class="end-trophy" id="endTrophy">🏆</div>
+    <div class="end-score-big" id="finTotal">0</div>
+    <div class="end-score-label">TOPLAM PUAN</div>
+    <div style="text-align:center"><div id="rankBadge" class="rank-badge"></div></div>
+    <div class="grr-grid" id="grrGrid"></div>
+    <div class="end-stats">
+      <div class="es-item"><div class="es-v" id="eShown">0</div><div class="es-l">Cevaplanan</div></div>
+      <div class="es-item"><div class="es-v" id="eSkip" style="color:var(--gray)">0</div><div class="es-l">Pas Geçilen</div></div>
+      <div class="es-item"><div class="es-v" id="ePct">0%</div><div class="es-l">Katılım</div></div>
+      <div class="es-item"><div class="es-v" id="eBestStreak" style="color:#ff6b35">0</div><div class="es-l">En İyi Seri</div></div>
+    </div>
+    <div class="end-achievements">
+      <div class="ach-title">🏅 KAZANILAN BAŞARIMLAR</div>
+      <div class="ach-list" id="achList"></div>
+    </div>
+    <div class="end-chart">
+      <div class="chart-title">PUAN DAĞILIMI (İlk 10 soru)</div>
+      <div class="chart-bars" id="chartBars"></div>
+    </div>
+    <div class="ar-end">جَزَاكُمُ اللَّهُ خَيْرًا — بَارَكَ اللَّهُ فِيكُمْ</div>
+    <p style="text-align:center;color:var(--gray);font-size:.8rem;margin-bottom:20px;font-weight:500;">Allah herkesten razı olsun — Tebrikler! 🤲</p>
+    <div class="re-btns">
+      <button class="re-btn re-btn-main" onclick="restartGame()">↺ Tekrar Oyna</button>
+      <button class="re-btn re-btn-sec" style="border:2px solid #ddd" onclick="goStart()">⚙ Ayarlar</button>
+    </div>
+  </div></div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ══════════════════════════════════════════
+// SOUND ENGINE
+// ══════════════════════════════════════════
+let soundOn=true, audioCtx=null;
+function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function playCorrect(){
+  if(!soundOn)return;try{
+    const ctx=getCtx();
+    [[523.25,0],[659.25,.1],[783.99,.2],[1046.5,.3]].forEach(([f,d])=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=f;
+      const t=ctx.currentTime+d;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.35);
+      o.start(t);o.stop(t+.35);
+    });flashScreen('ok');
+  }catch(e){}
+}
+function playWrong(){
+  if(!soundOn)return;try{
+    const ctx=getCtx();
+    [[220,0],[185,.18]].forEach(([f,d])=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);o.type='sawtooth';o.frequency.value=f;
+      const t=ctx.currentTime+d;
+      g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);
+      o.start(t);o.stop(t+.28);
+    });flashScreen('no');
+  }catch(e){}
+}
+function playReveal(){
+  if(!soundOn)return;try{
+    const ctx=getCtx(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);o.type='sine';
+    o.frequency.setValueAtTime(440,ctx.currentTime);
+    o.frequency.linearRampToValueAtTime(660,ctx.currentTime+.15);
+    g.gain.setValueAtTime(.15,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.25);
+    o.start();o.stop(ctx.currentTime+.25);
+  }catch(e){}
+}
+function playCombo(){
+  if(!soundOn)return;try{
+    const ctx=getCtx();
+    [[523.25,0],[659.25,.08],[783.99,.16],[1046.5,.24],[1318.5,.32]].forEach(([f,d])=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=f;
+      const t=ctx.currentTime+d;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);
+      o.start(t);o.stop(t+.3);
+    });
+  }catch(e){}
+}
+function playTick(){
+  if(!soundOn)return;try{
+    const ctx=getCtx(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=880;
+    g.gain.setValueAtTime(.05,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.06);
+    o.start();o.stop(ctx.currentTime+.06);
+  }catch(e){}
+}
+function flashScreen(t){
+  const d=document.createElement('div');d.className=t==='ok'?'flash-ok':'flash-no';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),700);
+}
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'🔊':'🔇';}
+
+// ══════════════════════════════════════════
+// HADIS DATA — 25 YENİ HADİS
+// ══════════════════════════════════════════
+const ALL_HD = [
+  {
+    ar:`عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو رَضِيَ اللَّهُ عَنْهُمَا أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «مَنْ أَحَبَّ أَنْ يُزَحْزَحَ عَنِ النَّارِ وَيُدْخَلَ الْجَنَّةَ فَلْتُدْرِكْهُ مَنِيَّتُهُ وَهُوَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ، وَلْيَأْتِ إِلَى النَّاسِ الَّذِي يُحِبُّ أَنْ يُؤْتَى إِلَيْهِ»`,
+    tr:`Abdullah b. Amr'dan: Peygamberimiz ﷺ buyurdu: "Ateşten uzaklaştırılmayı ve cennete girmeyi isteyen kişi, Allah'a ve ahiret gününe iman ederek ölsün ve ___ gibi davransın."`,
+    ans:`kendisine yapılmasını istediği şekilde insanlara`,
+    ravi:`Abdullah b. Amr رضي الله عنهما`, raviAr:`عَبْدُ اللَّهِ بْنُ عَمْرو`, kitab:`Müslim`
+  },
+  {
+    ar:`عَنْ سُفْيَانَ بْنِ عَبْدِ اللَّهِ الثَّقَفِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قُلْتُ: يَا رَسُولَ اللَّهِ قُلْ لِي فِي الإِسْلَامِ قَوْلًا لَا أَسْأَلُ عَنْهُ أَحَدًا غَيْرَكَ. قَالَ: «قُلْ آمَنْتُ بِاللَّهِ ثُمَّ اسْتَقِمْ»`,
+    tr:`Süfyân b. Abdillah'tan: "Ya Resulullah, İslam hakkında bana öyle bir söz söyle ki artık senden başkasına sormayayım" dedim. Buyurdu: "___ sonra dosdoğru ol."`,
+    ans:`"Allah'a iman ettim" de,`,
+    ravi:`Süfyân b. Abdillah رضي الله عنه`, raviAr:`سُفْيَانُ بْنُ عَبْدِ اللَّه`, kitab:`Müslim`
+  },
+  {
+    ar:`عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «لَا تَدْخُلُوا الْجَنَّةَ حَتَّى تُؤْمِنُوا وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا، أَوَلَا أَدُلُّكُمْ عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ: أَفْشُوا السَّلَامَ بَيْنَكُمْ»`,
+    tr:`Ebu Hüreyre'den: Resulullah ﷺ buyurdu: "İman etmedikçe cennete giremezsiniz; birbirinizi sevmedikçe de iman etmiş sayılmazsınız. Yaptığınızda birbirinizi seveceğiniz bir şeyi size göstereyim mi: ___"`,
+    ans:`Selamı aranızda yayın`,
+    ravi:`Ebu Hüreyre رضي الله عنه`, raviAr:`أَبُو هُرَيْرَة`, kitab:`Müslim`
+  },
+  {
+    ar:`عَنِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «إِذَا اسْتَأْذَنَ أَحَدُكُمْ ثَلَاثًا فَلَمْ يُؤْذَنْ لَهُ فَلْيَرْجِعْ»`,
+    tr:`İbn Ömer'den: Resulullah ﷺ buyurdu: "Biriniz ___ izin isteyip de izin verilmezse geri dönsün."`,
+    ans:`üç kez`,
+    ravi:`İbn Ömer رضي الله عنهما`, raviAr:`اِبْنُ عُمَر`, kitab:`Buhârî & Müslim`
+  },
+  {
+    ar:`عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا قَالَتْ: كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا أَمَرَهُمْ أَمَرَهُمْ مِنَ الأَعْمَالِ بِمَا يُطِيقُونَ. قَالُوا: إِنَّا لَسْنَا كَهَيْئَتِكَ يَا رَسُولَ اللَّهِ، إِنَّ اللَّهَ قَدْ غَفَرَ لَكَ مَا تَقَدَّمَ مِنْ ذَنْبِكَ وَمَا تَأَخَّرَ. فَيَغْضَبُ حَتَّى يُعْرَفَ الْغَضَبُ فِي وَجْهِهِ ثُمَّ يَقُولُ: «إِنَّ أَتْقَاكُمْ وَأَعْلَمَكُمْ بِاللَّهِ أَنَا»`,
+    tr:`Hz. Aişe'den: Resulullah ﷺ onlara güçlerinin yeteceği amelleri emrederdi. "Biz senin gibiyiz" dediklerinde kızar ve yüzünde öfke belirirdi; sonra "Hepinizin en takvası ve Allah'ı en iyi bileniyim ___" derdi.`,
+    ans:`— yine de ben!`,
+    ravi:`Hz. Âişe رضي الله عنها`, raviAr:`عَائِشَة أُمُّ الْمُؤْمِنِين`, kitab:`Buhârî & Müslim`
+  },
+  {
+    ar:`عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِئَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ»`,
+    tr:`Ebu Hüreyre'den: Resulullah ﷺ buyurdu: "Kim günde yüz kez 'Sübhanallahi ve bihamdihi' derse günahları ___ de olsa silinir."`,
+    ans:`deniz köpüğü kadar`,
+    ravi:`Ebu Hüreyre رضي الله عنه`, raviAr:`أَبُو هُرَيْرَة`, kitab:`Buhârî & Müslim`
+  },
+  {
+    ar:`عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «خَيْرُ بُيُوتِ الْمُسْلِمِينَ بَيْتٌ فِيهِ يَتِيمٌ يُحْسَنُ إِلَيْهِ، وَشَرُّ بُيُوتِ الْمُسْلِمِينَ بَيْتٌ فِيهِ يَتِيمٌ يُسَاءُ إِلَيْهِ»`,
+    tr:`Ebu Hüreyre'den: Resulullah ﷺ buyurdu: "Müslümanların evlerinin en hayırlısı ___ yetime iyi davranılan evdir. En şerlisi ise yetimin kötü muamele gördüğü evdir."`,
+    ans:`içinde`,
+    ravi:`Ebu Hüreyre رضي الله عنه`, raviAr:`أَبُو هُرَيْرَة`, kitab:`İbn Mâce`
+  },
+  {
+    ar:`عَنْ عَبْدِ اللَّهِ بْنِ أَبِي أَوْفَى رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «إِنَّ اللَّهَ مَعَ الْقَاضِي مَا لَمْ يَجُرْ، فَإِذَا جَارَ تَخَلَّى عَنْهُ وَلَزِمَهُ الشَّيْطَانُ»`,
+    tr:`Abdullah b. Ebi Evfâ'dan: Resulullah ﷺ buyurdu: "Allah ___ haksızlık etmediği sürece hâkimle beraberdir. Haksızlık edince Allah onu bırakır ve şeytan ona yapışır."`,
+    ans:`hâkimle`,
+    ravi:`Abdullah b. Ebi Evfâ رضي الله عنه`, raviAr:`عَبْدُ اللَّهِ بْنُ أَبِي أَوْفَى`, kitab:`Tirmizî`
+  },
+  {
+    ar:`عَنْ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «ابْتَغُوا الرِّفْعَةَ عِنْدَ اللَّهِ». قِيلَ: وَمَا هِيَ يَا رَسُولَ اللَّهِ؟ قَالَ: «تَصِلُ مَنْ قَطَعَكَ، وَتُعْطِي مَنْ حَرَمَكَ، وَتَعْفُو عَمَّنْ ظَلَمَكَ»`,
+    tr:`Enes'ten: Resulullah ﷺ buyurdu: "Allah katında yücelik arayın." Nedir o yücelik, ya Resulullah? "Seni terk edeni ziyaret etmek, senden esirgeyen'e vermek ve ___"`,
+    ans:`sana zulmedeni affetmek`,
+    ravi:`Enes b. Mâlik رضي الله عنه`, raviAr:`أَنَسُ بْنُ مَالِك`, kitab:`Taberânî`
+  },
+  {
+    ar:`عَنِ ابْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «إِيَّاكُمْ وَمُحَقَّرَاتِ الذُّنُوبِ فَإِنَّهُنَّ يَجْتَمِعْنَ عَلَى الرَّجُلِ حَتَّى يُهْلِكْنَهُ»`,
+    tr:`İbn Mes'ud'dan: Resulullah ﷺ buyurdu: "___ kaçının; zira onlar kişi üzerinde birikip onu helak eder."`,
+    ans:`Küçük günahlardan`,
+    ravi:`İbn Mes'ûd رضي الله عنه`, raviAr:`عَبْدُ اللَّهِ بْنُ مَسْعُود`, kitab:`Ahmed b. Hanbel`
+  },
+  {
+    ar:`عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «مَنْ يَأْخُذُ عَنِّي هَؤُلَاءِ الْكَلِمَاتِ فَيَعْمَلُ بِهِنَّ أَوْ يُعَلِّمُ مَنْ يَعْمَلُ بِهِنَّ؟» فَقُلْتُ: أَنَا يَا رَسُولَ اللَّهِ. فَأَخَذَ بِيَدِي وَعَدَّ خَمْسًا وَقَالَ: «اتَّقِ الْمَحَارِمَ تَكُنْ أَعْبَدَ النَّاسِ، وَارْضَ بِمَا قَسَمَ اللَّهُ لَكَ تَكُنْ أَغْنَى النَّاسِ، وَأَحْسِنْ إِلَى جَارِكَ تَكُنْ مُؤْمِنًا، وَأَحِبَّ لِلنَّاسِ مَا تُحِبُّ لِنَفْسِكَ تَكُنْ مُسْلِمًا، وَلَا تُكْثِرِ الضَّحِكَ فَإِنَّ كَثْرَةَ الضَّحِكِ تُمِيتُ الْقَلْبَ»`,
+    tr:`Ebu Hüreyre'den: Resulullah ﷺ elimi tuttu ve beş şey saydı: "Haramlardan kaçın — ibadetin en üstünü olursun. Allah'ın taksimine razı ol — en zengin olursun. Komşuna iyi davran — gerçek mümin olursun. ___ — gerçek Müslüman olursun. Çok gülme — çünkü o kalbi öldürür."`,
+    ans:`İnsanlar için de kendine istediğini iste`,
+    ravi:`Ebu Hüreyre رضي الله عنه`, raviAr:`أَبُو هُرَيْرَة`, kitab:`Tirmizî`
+  },
+  {
+    ar:`عَنْ عُقْبَةَ بْنِ عَامِرٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «إِيَّاكُمْ وَالدُّخُولَ عَلَى النِّسَاءِ». فَقَالَ رَجُلٌ مِنَ الأَنْصَارِ: أَفَرَأَيْتَ الْحَمْوَ؟ قَالَ: «الْحَمْوُ الْمَوْتُ»`,
+    tr:`Ukbe b. Âmir'den: Resulullah ﷺ buyurdu: "Yabancı kadınların yanına girmeyin!" Ensardan biri dedi: Kayınpeder ne olacak? Buyurdu: "Kayınpeder ___"`,
+    ans:`ölümdür (en tehlikelisidir)`,
+    ravi:`Ukbe b. Âmir رضي الله عنه`, raviAr:`عُقْبَةُ بْنُ عَامِر`, kitab:`Buhârî & Müslim`
+  },
+  {
+    ar:`عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِذَا دَعَا الرَّجُلُ امْرَأَتَهُ إِلَى فِرَاشِهِ فَأَبَتْ فَبَاتَ غَضْبَانَ عَلَيْهَا لَعَنَتْهَا الْمَلَائِكَةُ حَتَّى تُصْبِحَ»`,
+    tr:`Ebu Hüreyre'den: Resulullah ﷺ buyurdu: "Bir erkek hanımını yatağına davet ettiğinde kadın reddeder ve adam ___ geçirirse sabaha kadar melekler o kadına lanet eder."`,
+    ans:`ona kızgın olarak geceyi`,
+    ravi:`Ebu Hüreyre رضي الله عنه`, raviAr:`أَبُو هُرَيْرَة`, kitab:`Buhârî & Müslim`
+  },
+  {
+    ar:`عَنْ حُذَيْفَةَ بْنِ الْيَمَانِ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «لَا تَكُونُوا إِمَّعَةً، تَقُولُونَ إِنْ أَحْسَنَ النَّاسُ أَحْسَنَّا وَإِنْ ظَلَمُوا ظَلَمْنَا، وَلَكِنْ وَطِّنُوا أَنْفُسَكُمْ، إِنْ أَحْسَنَ النَّاسُ أَنْ تُحْسِنُوا وَإِنْ أَسَاءُوا فَلَا تَظْلِمُوا»`,
+    tr:`Huzeyfe'den: Resulullah ﷺ buyurdu: "Karaktersiz olmayın; 'İnsanlar iyi davranırsa biz de iyi davranırız, zulmederlerse zulmederiz' demeyin. Aksine kendinizi şuna hazırlayın: İnsanlar iyilik yaparsa siz de iyilik yapın, kötülük yaparlarsa ___"`,
+    ans:`zulmetmeyin`,
+    ravi:`Huzeyfe b. el-Yemân رضي الله عنه`, raviAr:`حُذَيْفَةُ بْنُ الْيَمَان`, kitab:`Tirmizî`
+  },
+  {
+    ar:`عَنِ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «أَلَا أُخْبِرُكُمْ بِخَيْرِكُمْ؟» قَالُوا: بَلَى. قَالَ: «خَيْرُكُمُ الَّذِينَ إِذَا رُؤُوا ذُكِرَ اللَّهُ»`,
+    tr:`İbn Abbas'tan: Resulullah ﷺ buyurdu: "Sizin en hayırlınızı söyleyeyim mi?" "Evet" dediler. "Sizin en hayırlınız ___ Allah'ın hatırlatıldığı kişilerdir."`,
+    ans:`görüldüklerinde`,
+    ravi:`İbn Abbâs رضي الله عنهما`, raviAr:`اِبْنُ عَبَّاس`, kitab:`İbn Mâce`
+  },
+  {
+    ar:`عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللَّهُ»`,
+    tr:`Ebu Hüreyre'den: Resulullah ﷺ buyurdu: "Sadaka malı eksiltmez. Allah, affeden kulunu ancak ___ arttırır. Allah için tevazu gösteren kişiyi ise Allah mutlaka yükseltir."`,
+    ans:`izzet (değer ve şeref) ile`,
+    ravi:`Ebu Hüreyre رضي الله عنه`, raviAr:`أَبُو هُرَيْرَة`, kitab:`Müslim`
+  },
+  {
+    ar:`عَنْ أَبِي ذَرٍّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ لِي رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ»`,
+    tr:`Ebu Zer'den: Resulullah ﷺ buyurdu: "Hiçbir iyiliği küçük görme; ___ de olsa."`,
+    ans:`kardeşini güler yüzle karşılamak`,
+    ravi:`Ebu Zer el-Gifârî رضي الله عنه`, raviAr:`أَبُو ذَرٍّ الْغِفَارِيّ`, kitab:`Müslim`
+  },
+  {
+    ar:`عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «مَنْ نَامَ عَنْ حِزْبِهِ أَوْ عَنْ شَيْءٍ مِنْهُ فَقَرَأَهُ فِيمَا بَيْنَ صَلَاةِ الْفَجْرِ وَصَلَاةِ الظُّهْرِ كُتِبَ لَهُ كَأَنَّمَا قَرَأَهُ مِنَ اللَّيْلِ»`,
+    tr:`Ebu Hüreyre'den: Resulullah ﷺ buyurdu: "Kim gece virdini okumadan uyuyakalır veya bir kısmını atlayıp ___ arasında okursa gece okumuş gibi yazılır."`,
+    ans:`sabah ile öğle namazı`,
+    ravi:`Ebu Hüreyre رضي الله عنه`, raviAr:`أَبُو هُرَيْرَة`, kitab:`Müslim`
+  },
+  {
+    ar:`عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِيَّاكُمْ وَالْجُلُوسَ بِالطُّرُقَاتِ». قَالُوا: يَا رَسُولَ اللَّهِ مَا لَنَا مِنْ مَجَالِسِنَا بُدٌّ نَتَحَدَّثُ فِيهَا. قَالَ: «فَإِذَا أَبَيْتُمْ إِلَّا الْمَجَالِسَ فَأَعْطُوا الطَّرِيقَ حَقَّهُ». قِيلَ: وَمَا حَقُّ الطَّرِيقِ؟ قَالَ: «غَضُّ الْبَصَرِ وَكَفُّ الأَذَى وَرَدُّ السَّلَامِ وَالأَمْرُ بِالْمَعْرُوفِ وَالنَّهْيُ عَنِ الْمُنْكَرِ»`,
+    tr:`Ebu Said el-Hudrî'den: Peygamberimiz yol kenarlarına oturmaktan sakındırdı. "Mecbur olursak?" dediklerinde: "Yolun hakkını verin" buyurdu. "Nedir yolun hakkı?" dediler. "___, eziyetten kaçınmak, selamı almak, iyiliği emretmek ve kötülüğü yasaklamaktır."`,
+    ans:`Gözü yummak`,
+    ravi:`Ebu Saîd el-Hudrî رضي الله عنه`, raviAr:`أَبُو سَعِيدٍ الْخُدْرِيّ`, kitab:`Buhârî & Müslim`
+  },
+  {
+    ar:`عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «لَا حَسَدَ إِلَّا فِي اثْنَتَيْنِ: رَجُلٌ آتَاهُ اللَّهُ مَالًا فَسُلِّطَ عَلَى هَلَكَتِهِ فِي الْحَقِّ، وَرَجُلٌ آتَاهُ اللَّهُ الْحِكْمَةَ فَهُوَ يَقْضِي بِهَا وَيُعَلِّمُهَا»`,
+    tr:`İbn Mes'ud'dan: Resulullah ﷺ buyurdu: "İki şeyde haset caizdir: Allah'ın mal verdiği ve onu ___ harcayan kişi; Allah'ın hikmet verdiği, onunla hükmeden ve öğreten kişi."`,
+    ans:`hak yolda`,
+    ravi:`İbn Mes'ûd رضي الله عنه`, raviAr:`عَبْدُ اللَّهِ بْنُ مَسْعُود`, kitab:`Buhârî & Müslim`
+  },
+  {
+    ar:`عَنِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «مَنْ أَرَادَ أَنْ تُسْتَجَابَ دَعْوَتُهُ وَتُكْشَفَ كُرْبَتُهُ فَلْيُفَرِّجْ عَنْ مُعْسِرٍ»`,
+    tr:`İbn Ömer'den: Resulullah ﷺ buyurdu: "Duasının kabul edilmesini ve sıkıntısının giderilmesini isteyen kişi ___"`,
+    ans:`darda kalmış birine kolaylık sağlasın`,
+    ravi:`İbn Ömer رضي الله عنهما`, raviAr:`اِبْنُ عُمَر`, kitab:`Ahmed b. Hanbel`
+  },
+  {
+    ar:`عَنْ أَبِي مُوسَى الأَشْعَرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا». وَشَبَّكَ بَيْنَ أَصَابِعِهِ`,
+    tr:`Ebu Mûsâ'dan: Resulullah ﷺ buyurdu: "Mümin, müminin ___ gibidir; birbirini kuvvetlendirir." Ve parmaklarını birbirine kenetledi.`,
+    ans:`bir binanın parçaları`,
+    ravi:`Ebu Mûsâ el-Eş'arî رضي الله عنه`, raviAr:`أَبُو مُوسَى الأَشْعَرِيّ`, kitab:`Buhârî & Müslim`
+  },
+  {
+    ar:`عَنِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «لَيْسَ الْوَاصِلُ بِالْمُكَافِئِ، وَلَكِنِ الْوَاصِلُ الَّذِي إِذَا قَطَعَهُ رَحِمُهُ وَصَلَهَا»`,
+    tr:`İbn Ömer'den: Peygamberimiz ﷺ buyurdu: "Sıla-i rahim yapan, karşılıklı olarak bağı sürdüren değildir. Asıl ___ kişi, akrabalık bağını koruyandır."`,
+    ans:`sıla-i rahim yapan, akrabası bağı kestiğinde yine de`,
+    ravi:`İbn Ömer رضي الله عنهما`, raviAr:`اِبْنُ عُمَر`, kitab:`Buhârî`
+  },
+  {
+    ar:`عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: «مَنْ أَشَارَ إِلَى أَخِيهِ بِحَدِيدَةٍ فَإِنَّ الْمَلَائِكَةَ تَلْعَنُهُ حَتَّى يَدَعَهُ وَإِنْ كَانَ أَخَاهُ لِأَبِيهِ وَأُمِّهِ»`,
+    tr:`Ebu Hüreyre'den: Peygamberimiz ﷺ buyurdu: "Kim Müslüman kardeşine ___ ile işaret ederse — öz kardeşi de olsa — melekler onu bırakıncaya kadar o kişiye lanet eder."`,
+    ans:`demir (silah, bıçak vb.)`,
+    ravi:`Ebu Hüreyre رضي الله عنه`, raviAr:`أَبُو هُرَيْرَة`, kitab:`Müslim`
+  }
+];
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let nG=0, gNames=[], gScores=[], HD=[], curQ=0, shown=0, skipped=0;
+let tLeft=60, maxTime=60, tInt=null, revealed=false, scored=false;
+let streak=0, bestStreak=0, qHistory=[], pointsHistory=[], hintsUsed=0;
+let comboCnt=0;
+const CIRC=188.5;
+let diff='easy';
+let qCount=25;
+
+// ══════════════════════════════════════════
+// PANELS
+// ══════════════════════════════════════════
+function toggleLB(){
+  const p=document.getElementById('lbPanel');
+  const o=document.getElementById('overlay');
+  const open=p.classList.toggle('open');
+  o.classList.toggle('on',open);
+  if(open){document.getElementById('histPanel').classList.remove('open');updateLB();}
+}
+function toggleHist(){
+  const p=document.getElementById('histPanel');
+  const o=document.getElementById('overlay');
+  const open=p.classList.toggle('open');
+  o.classList.toggle('on',open);
+  if(open){document.getElementById('lbPanel').classList.remove('open');updateHistPanel();}
+}
+function closeAll(){
+  document.getElementById('lbPanel').classList.remove('open');
+  document.getElementById('histPanel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('on');
+}
+function updateLB(){
+  if(nG===0){return;}
+  const sorted=[...gNames.map((n,i)=>({n,s:gScores[i],i}))].sort((a,b)=>b.s-a.s);
+  const ranks=['🥇','🥈','🥉'];
+  const cls=['first','second','third'];
+  document.getElementById('lbBody').innerHTML=sorted.map((g,ri)=>`
+    <div class="lb-item ${cls[ri]||''}">
+      <div class="lb-rank">${ranks[ri]||ri+1+'.'}</div>
+      <div>
+        <div class="lb-name">${g.n}</div>
+        <div class="lb-detail">${gScores[g.i]} puan</div>
+      </div>
+      <div class="lb-score">${gScores[g.i]}</div>
+    </div>`).join('');
+}
+function updateHistPanel(){
+  const b=document.getElementById('histBody');
+  if(!qHistory.length){b.innerHTML='<p style="color:#999;font-size:.8rem;text-align:center;padding:20px">Henüz cevaplanan soru yok</p>';return;}
+  b.innerHTML=[...qHistory].reverse().map(h=>`
+    <div class="hist-item">
+      <div class="hist-item-num">SORU ${h.num}</div>
+      <div class="hist-item-q">${h.tr.replace('___','___').substring(0,80)}…</div>
+      <div class="hist-item-ans ${h.skipped?'skip-hist':'correct-hist'}">${h.skipped?'⏭ Pas geçildi':'✅ '+h.ans}</div>
+      ${!h.skipped?`<div class="hist-item-pts">+${h.pts} puan · ${h.timeUsed}sn'de</div>`:''}
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// SETUP
+// ══════════════════════════════════════════
+function selQCount(n,btn){
+  qCount=n;
+  document.querySelectorAll('.qc-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  checkReady();
+}
+function selGroups(n,btn){
+  nG=n;
+  document.querySelectorAll('.gb').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  const area=document.getElementById('nameArea');
+  area.style.display='block';
+  document.getElementById('nameInputs').innerHTML=
+    Array.from({length:n},(_,i)=>`<input class="ni" id="ni${i}" placeholder="Grup ${i+1}" maxlength="14">`).join('');
+  checkReady();
+}
+function selDiff(d,btn){
+  diff=d;
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  maxTime={easy:60,medium:45,hard:30}[d];
+}
+function checkReady(){
+  document.getElementById('startBtn').disabled=(nG===0);
+}
+
+function startGame(){
+  gNames=Array.from({length:nG},(_,i)=>{const v=document.getElementById(`ni${i}`).value.trim();return v||`Grup ${i+1}`;});
+  gScores=new Array(nG).fill(0);
+  // Shuffle and slice
+  HD=[...ALL_HD].sort(()=>Math.random()-.5).slice(0,Math.min(qCount,ALL_HD.length));
+  curQ=0;shown=0;skipped=0;streak=0;bestStreak=0;qHistory=[];pointsHistory=[];hintsUsed=0;comboCnt=0;
+  document.getElementById('startScreen').classList.remove('active');
+  document.getElementById('gameScreen').classList.add('active');
+  buildGPills();buildDots();showQ();
+}
+
+function buildGPills(){
+  document.getElementById('gPillRow').innerHTML=gNames.map((n,i)=>
+    `<div class="g-pill" id="gp${i}"><div class="g-pill-label">${n}</div><div class="g-pill-val" id="gpv${i}">0</div></div>`).join('');
+}
+function buildDots(){
+  document.getElementById('qdots').innerHTML=HD.map((_,i)=>
+    `<div class="qdot${i===0?' cur':''}" id="qd${i}"></div>`).join('');
+}
+function updDot(i,cls){
+  const d=document.getElementById(`qd${i}`);if(!d)return;
+  d.classList.remove('cur');d.classList.add(cls);
+  const n=document.getElementById(`qd${i+1}`);if(n)n.classList.add('cur');
+}
+function hlGroup(idx){
+  document.querySelectorAll('.g-pill').forEach((el,i)=>el.classList.toggle('act',i===idx));
+}
+
+// ══════════════════════════════════════════
+// QUESTION
+// ══════════════════════════════════════════
+function showQ(){
+  if(curQ>=HD.length){endGame();return;}
+  revealed=false;scored=false;tLeft=maxTime;hintsUsed=0;
+  const h=HD[curQ];
+  document.getElementById('qNum').textContent=`SORU ${curQ+1}`;
+  document.getElementById('srcBadge').textContent=`📚 ${h.kitab}`;
+  const turn=curQ%nG;
+  document.getElementById('turnBadge').textContent=`Sıra: ${gNames[turn]}`;
+  hlGroup(turn);
+
+  // Diff badge
+  const db=document.getElementById('diffBadge');
+  db.textContent={easy:'🟢 Kolay',medium:'🟡 Orta',hard:'🔴 Zor'}[diff];
+  db.className='diff-badge '+diff;
+
+  document.getElementById('arBlock').innerHTML=h.ar;
+  document.getElementById('rName').textContent=h.ravi;
+  document.getElementById('rAr').textContent=h.raviAr;
+  document.getElementById('rKitab').textContent=h.kitab;
+  document.getElementById('trBlock').innerHTML=h.tr.replace('___',`<span class="tr-blank">_ _ _ _ _ _ _ _</span>`);
+  document.getElementById('revBox').classList.remove('on');
+  document.getElementById('revAns').textContent='';
+  document.getElementById('preDiv').style.display='';
+  document.getElementById('showBtn').disabled=false;
+  document.getElementById('skipBtn').disabled=false;
+  document.getElementById('postDiv').style.display='none';
+  document.getElementById('hintDisplay').classList.remove('on');
+  document.getElementById('hintDisplay').textContent='';
+  document.getElementById('hintMsg').textContent='';
+  document.getElementById('hintLetterBtn').disabled=false;
+  document.getElementById('hintWordBtn').disabled=false;
+
+  // Streak bar
+  const sb=document.getElementById('streakBar');
+  if(streak>=2){
+    sb.style.display='flex';
+    document.getElementById('streakMsg').textContent=`🔥 ${streak} Doğru Seri! ${streak>=5?'SÜPER!':streak>=3?'Harika!':'Devam!'}`;
+  } else sb.style.display='none';
+  document.getElementById('streakDisp').textContent=streak;
+
+  const pct=(curQ/HD.length)*100;
+  document.getElementById('pb').style.width=pct+'%';
+  document.getElementById('plbl').textContent=`${curQ+1}/${HD.length}`;
+
+  const c=document.getElementById('qCard');
+  c.style.animation='none';void c.offsetWidth;c.style.animation='slideUp .35s ease';
+  startTimer();
+}
+
+// ══════════════════════════════════════════
+// HINT SYSTEM
+// ══════════════════════════════════════════
+function useHint(type){
+  const h=HD[curQ];
+  const ans=h.ans;
+  hintsUsed++;
+  document.getElementById('hintMsg').textContent=`(-15 puan uygulandı)`;
+  const disp=document.getElementById('hintDisplay');
+  disp.classList.add('on');
+
+  if(type==='letter'){
+    // Show first letter + length dots
+    const words=ans.trim().split(/\s+/);
+    const hint=words.map(w=>w[0]+'_'.repeat(Math.max(0,w.length-1))).join(' ');
+    disp.textContent='🔤 Harf ipucu: '+hint;
+    document.getElementById('hintLetterBtn').disabled=true;
+  } else {
+    // Show first word only
+    const firstWord=ans.trim().split(/\s+/)[0];
+    disp.textContent='💬 İlk kelime: "'+firstWord+'"';
+    document.getElementById('hintWordBtn').disabled=true;
+  }
+}
+
+// ══════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════
+function startTimer(){
+  clearInterval(tInt);updTimer();
+  tInt=setInterval(()=>{
+    tLeft--;updTimer();
+    if(tLeft>0&&tLeft<=10)playTick();
+    if(tLeft<=0){clearInterval(tInt);if(!revealed)autoUp();}
+  },1000);
+}
+function updTimer(){
+  document.getElementById('tNum').textContent=tLeft;
+  const off=CIRC*(1-tLeft/maxTime);
+  const c=document.getElementById('tCircle');
+  c.style.strokeDashoffset=off;
+  const n=document.getElementById('tNum');
+  if(tLeft>maxTime*.5){c.style.stroke='var(--gold)';n.style.color='var(--ink)';}
+  else if(tLeft>maxTime*.25){c.style.stroke='#e67e22';n.style.color='#e67e22';}
+  else{c.style.stroke='var(--red)';n.style.color='var(--red)';}
+}
+function autoUp(){showAnswer(true);}
+
+// ══════════════════════════════════════════
+// REVEAL
+// ══════════════════════════════════════════
+function showAnswer(timedOut){
+  if(revealed)return;
+  clearInterval(tInt);revealed=true;
+  const h=HD[curQ];
+  const timeUsed=maxTime-tLeft;
+  const basePts=Math.max(10,Math.round(100-(timeUsed*90/maxTime)));
+  const hintPenalty=hintsUsed*15;
+  const pts=Math.max(5,basePts-hintPenalty);
+
+  playReveal();
+  document.getElementById('trBlock').innerHTML=h.tr.replace('___',`<span class="tr-fill">${h.ans}</span>`);
+  document.getElementById('revAns').textContent=h.ans;
+  document.getElementById('revBox').classList.add('on');
+  document.getElementById('preDiv').style.display='none';
+  document.getElementById('postDiv').style.display='';
+  document.getElementById('hintLetterBtn').disabled=true;
+  document.getElementById('hintWordBtn').disabled=true;
+
+  if(timedOut){
+    streak=0;comboCnt=0;
+    updDot(curQ,'skipped');skipped++;
+    document.getElementById('skipCnt').textContent=skipped;
+    document.getElementById('scoreHint').textContent='⏰ Süre doldu — sonraki soruya geçin';
+    document.getElementById('scoreBtns').innerHTML='';
+    qHistory.push({num:curQ+1,tr:h.tr,ans:h.ans,skipped:true,pts:0,timeUsed});
+    return;
+  }
+  shown++;document.getElementById('shownCnt').textContent=shown;
+  updDot(curQ,'shown');
+  document.getElementById('scoreHint').textContent=`Doğru cevaplayan gruba ${pts} puan${hintPenalty>0?' (ipucu cezası: -'+hintPenalty+')':''}:`;
+  document.getElementById('scoreBtns').innerHTML=
+    gNames.map((n,i)=>`<button class="btn btn-ok" id="sb${i}" onclick="addPts(${i},${pts},${timeUsed})"
+      style="min-width:80px;padding:10px 14px">✓ ${n}<br><small style="font-weight:500;opacity:.8">+${pts}</small></button>`).join('')+
+    `<button class="btn btn-bad" id="sbno" onclick="noPts(${timeUsed})" style="min-width:80px;padding:10px 14px">✗ Yanlış<br><small style="font-weight:500;opacity:.8">0 puan</small></button>`;
+  qHistory.push({num:curQ+1,tr:h.tr,ans:h.ans,skipped:false,pts,timeUsed});
+}
+
+function addPts(gi,pts,timeUsed){
+  if(scored)return;scored=true;
+  playCorrect();
+  streak++;comboCnt++;
+  if(streak>bestStreak)bestStreak=streak;
+  if(comboCnt>=3)showCombo(comboCnt);
+  gScores[gi]+=pts;
+  document.getElementById(`gpv${gi}`).textContent=gScores[gi];
+  const tot=gScores.reduce((a,b)=>a+b,0);
+  document.getElementById('totScore').textContent=tot;
+  document.getElementById('streakDisp').textContent=streak;
+  pointsHistory.push({q:curQ+1,pts,grp:gi});
+  disScBtns();
+  document.getElementById(`sb${gi}`).style.outline='3px solid rgba(40,160,101,.6)';
+  updateLB();
+  // Update last history item with scored group
+  if(qHistory.length>0)qHistory[qHistory.length-1].group=gNames[gi];
+}
+function noPts(timeUsed){
+  if(scored)return;scored=true;
+  playWrong();
+  streak=0;comboCnt=0;
+  document.getElementById('streakDisp').textContent=streak;
+  pointsHistory.push({q:curQ+1,pts:0,grp:-1});
+  disScBtns();
+  document.getElementById('sbno').style.outline='3px solid rgba(192,57,43,.5)';
+}
+function disScBtns(){document.querySelectorAll('#scoreBtns button').forEach(b=>b.disabled=true);}
+
+function showCombo(n){
+  playCombo();
+  const labels={3:'🔥 3x Seri!',4:'⚡ 4x Seri!',5:'💥 5x Seri!',6:'🌟 6x Seri!',7:'🔱 EFSANE!'};
+  const el=document.createElement('div');
+  el.className='combo-flash';
+  el.style.color=n>=5?'#ff6b35':'#27ae60';
+  el.textContent=labels[Math.min(n,7)]||`🏆 ${n}x Seri!`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),900);
+}
+
+// ══════════════════════════════════════════
+// SKIP / NEXT
+// ══════════════════════════════════════════
+function skipQ(){
+  if(revealed)return;
+  clearInterval(tInt);revealed=true;scored=true;
+  streak=0;comboCnt=0;
+  updDot(curQ,'skipped');skipped++;
+  document.getElementById('skipCnt').textContent=skipped;
+  document.getElementById('preDiv').style.display='none';
+  document.getElementById('postDiv').style.display='';
+  document.getElementById('scoreHint').textContent='⏭ Pas geçildi';
+  document.getElementById('scoreBtns').innerHTML='';
+  document.getElementById('hintLetterBtn').disabled=true;
+  document.getElementById('hintWordBtn').disabled=true;
+  const h=HD[curQ];
+  qHistory.push({num:curQ+1,tr:h.tr,ans:h.ans,skipped:true,pts:0,timeUsed:maxTime-tLeft});
+  pointsHistory.push({q:curQ+1,pts:0,grp:-1});
+}
+function nextQ(){curQ++;showQ();}
+
+// ══════════════════════════════════════════
+// END GAME
+// ══════════════════════════════════════════
+function endGame(){
+  clearInterval(tInt);
+  document.getElementById('gameScreen').classList.remove('active');
+  document.getElementById('endScreen').classList.add('active');
+
+  const tot=gScores.reduce((a,b)=>a+b,0);
+  document.getElementById('finTotal').textContent=tot;
+  document.getElementById('eShown').textContent=shown;
+  document.getElementById('eSkip').textContent=skipped;
+  document.getElementById('ePct').textContent=Math.round((shown/HD.length)*100)+'%';
+  document.getElementById('eBestStreak').textContent=bestStreak;
+
+  const win=gScores.indexOf(Math.max(...gScores));
+  const rb=document.getElementById('rankBadge');
+  const trophy=document.getElementById('endTrophy');
+  if(nG>1){
+    rb.textContent=`🏆 ${gNames[win]} Kazandı!`;
+    rb.style.cssText='background:linear-gradient(135deg,#fffbea,#fef3c0);color:#8a6f2e;border:2px solid var(--gold)';
+    trophy.textContent='🏆';
+  } else {
+    const pct=Math.round((shown/HD.length)*100);
+    if(pct>=90){rb.textContent='🌟 HADİS HAFEZİ';rb.style.cssText='background:linear-gradient(135deg,#fffbea,#fef3c0);color:#8a6f2e;border:2px solid var(--gold)';trophy.textContent='🏆';}
+    else if(pct>=70){rb.textContent='⭐ HADİS ALİMİ';rb.style.cssText='background:var(--em-pale);color:var(--em);border:2px solid var(--em)';trophy.textContent='🎖';}
+    else if(pct>=50){rb.textContent='📖 HADİS TALEBESİ';rb.style.cssText='background:var(--blue-pale);color:var(--blue);border:2px solid var(--blue)';trophy.textContent='📚';}
+    else{rb.textContent='🌱 DAHA ÇOK ÇALIŞALIM';rb.style.cssText='background:var(--gray-pale);color:var(--gray);border:2px solid #ccc';trophy.textContent='💪';}
+  }
+
+  // Group results
+  const sorted=[...gNames.map((n,i)=>({n,s:gScores[i],i}))].sort((a,b)=>b.s-a.s);
+  const rankIcons=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣'];
+  document.getElementById('grrGrid').innerHTML=sorted.map((g,ri)=>`
+    <div class="grr ${ri===0?'winner':''}">
+      <div class="grr-rank">${rankIcons[ri]||''}</div>
+      <div class="grr-name">${g.n}</div>
+      <div class="grr-s">${g.s}</div>
+      <div class="grr-detail">puan</div>
+    </div>`).join('');
+
+  // Achievements
+  const achs=[];
+  if(bestStreak>=5)achs.push({t:'🔥 5+ Seri',c:'gold'});
+  if(bestStreak>=3)achs.push({t:'⚡ 3+ Seri',c:''});
+  if(hintsUsed===0&&shown>0)achs.push({t:'🧠 İpuçsuz',c:'gold'});
+  if(shown===HD.length)achs.push({t:'💯 Tam Katılım',c:''});
+  if(skipped===0&&shown>0)achs.push({t:'🚀 Pas Yok',c:'gold'});
+  if(shown===0)achs.push({t:'🤷 Hiç Göstermedi',c:'red'});
+  const maxPts=pointsHistory.reduce((mx,h)=>Math.max(mx,h.pts),0);
+  if(maxPts>=90)achs.push({t:'⚡ Yıldırım Cevap',c:'gold'});
+  if(tot>=1500)achs.push({t:'🏆 1500+ Puan',c:'gold'});
+  if(!achs.length)achs.push({t:'🌱 Devam Et!',c:''});
+  document.getElementById('achList').innerHTML=achs.map(a=>`<div class="ach-badge ${a.c}">${a.t}</div>`).join('');
+
+  // Chart
+  const chartData=pointsHistory.slice(0,10);
+  const maxPt=Math.max(...chartData.map(h=>h.pts),1);
+  document.getElementById('chartBars').innerHTML=chartData.map(h=>`
+    <div class="chart-bar-wrap">
+      <div class="chart-bar-val">${h.pts}</div>
+      <div class="chart-bar" style="height:${Math.round((h.pts/maxPt)*60)+4}px;background:${h.pts>=80?'var(--em-l)':h.pts>=50?'var(--gold)':'var(--red-l)'}"></div>
+      <div class="chart-bar-label">S${h.q}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// RESTART
+// ══════════════════════════════════════════
+function restartGame(){
+  document.getElementById('endScreen').classList.remove('active');
+  document.getElementById('gameScreen').classList.add('active');
+  gScores=new Array(nG).fill(0);
+  HD=[...ALL_HD].sort(()=>Math.random()-.5).slice(0,Math.min(qCount,ALL_HD.length));
+  curQ=0;shown=0;skipped=0;streak=0;bestStreak=0;qHistory=[];pointsHistory=[];hintsUsed=0;comboCnt=0;
+  document.getElementById('totScore').textContent='0';
+  document.getElementById('shownCnt').textContent='0';
+  document.getElementById('skipCnt').textContent='0';
+  document.getElementById('streakDisp').textContent='0';
+  buildGPills();buildDots();showQ();
+}
+function goStart(){
+  document.getElementById('endScreen').classList.remove('active');
+  document.getElementById('startScreen').classList.add('active');
+  nG=0;
+  document.querySelectorAll('.gb').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('nameArea').style.display='none';
+  document.getElementById('startBtn').disabled=true;
+}
+</script>
+</body>
+</html>

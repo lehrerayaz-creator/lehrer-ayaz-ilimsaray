@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Din Kültürü Çarkıfelek — Çarkı çevir, kısa cevaplı soruyu yanıtla. Yasin Ayaz, İlimsaray Oyunlar.">
+<link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/bilgi-carkifelegi/">
+<meta property="og:title" content="Din Kültürü Çarkıfelek — İlimsaray Oyunlar">
+<meta property="og:description" content="Çarkı çevir, kısa cevaplı soruyu yanıtla.">
+<meta property="og:url" content="https://lehrer.ilimsaray.com/oyunlar/bilgi-carkifelegi/">
+<meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/bilgi-carkifelegi.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<script defer src="../ortak.js?v=20261227"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4. Sınıf Din Kültürü 4. Hafta – Kısa Cevaplı Sorular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f6; --ink:#16324f; --muted:#4b6478; --card:#ffffff; --line:#cfe1e3;
+  --cobalt:#1f4e9c; --turq:#139a91; --red:#c8372d; --green:#3f8f4e; --saffron:#e3a21a; --plum:#6b3f8f;
+  --shadow:0 10px 30px rgba(22,50,79,.15);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1c26; --ink:#e6f0f3; --muted:#9fb4c2; --card:#172a38; --line:#28404f;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1c26; --ink:#e6f0f3; --muted:#9fb4c2; --card:#172a38; --line:#28404f;
+  --shadow:0 10px 30px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.4;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;margin-bottom:12px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:800;color:var(--cobalt)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{color:#7fb0ff}}
+:root[data-theme="dark"] h1{color:#7fb0ff}
+header p{margin:2px 0 0;color:var(--muted);font-size:1.05rem}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:1fr}}
+
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px}
+.wheel-box{position:relative;width:min(92vw,520px);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:var(--shadow)}
+.pointer{
+  position:absolute;top:50%;right:-14px;transform:translateY(-50%);
+  width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;
+  border-right:34px solid var(--red);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));
+}
+.hub{
+  position:absolute;inset:0;margin:auto;width:17%;aspect-ratio:1;border-radius:50%;
+  background:var(--card);border:6px solid var(--cobalt);display:grid;place-items:center;
+  font-weight:800;font-size:clamp(.8rem,2.4vw,1.1rem);color:var(--cobalt);cursor:pointer;
+}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{
+  font:inherit;font-weight:700;font-size:1.05rem;border:0;border-radius:14px;
+  padding:10px 20px;cursor:pointer;transition:transform .08s ease, filter .15s ease;
+}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-main{background:var(--red);color:#fff;font-size:1.25rem;padding:12px 34px}
+.btn-soft{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:1rem}
+.toggle input{width:20px;height:20px;accent-color:var(--turq)}
+
+.panel{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 8px;font-size:1.2rem}
+.count{color:var(--muted);font-size:.95rem;margin-bottom:8px}
+ol.qlist{margin:0;padding-left:1.6em;max-height:520px;overflow:auto}
+ol.qlist li{padding:5px 2px;border-bottom:1px dashed var(--line);font-size:1rem}
+ol.qlist li.used{color:var(--muted);text-decoration:line-through;opacity:.6}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(10,25,40,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.open{display:flex}
+.card{
+  background:var(--card);border-radius:22px;max-width:640px;width:100%;padding:26px 24px 20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:10px solid var(--turq);
+  animation:pop .25s ease-out;
+}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.qnum{color:var(--turq);font-weight:700;font-size:1rem}
+.qtext{font-size:clamp(1.3rem,3.6vw,1.9rem);font-weight:700;margin:4px 0 16px;line-height:1.3}
+.answer{display:none;background:color-mix(in srgb,var(--green) 14%,transparent);border-left:5px solid var(--green);
+  padding:10px 14px;border-radius:10px;font-size:1.15rem;margin-bottom:16px}
+.answer.show{display:block}
+.card .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn-green{background:var(--green);color:#fff}
+.btn-blue{background:var(--cobalt);color:#fff}
+.done{text-align:center;font-size:1.2rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Din Kültürü – Kısa Cevaplı Sorular</h1>
+    <p>4. Sınıf · 4. Hafta — Çarkı çevir, gelen soruyu cevapla!</p>
+  </header>
+
+  <div class="layout">
+    <section class="stage">
+      <div class="wheel-box">
+        <canvas id="wheel" width="1040" height="1040" aria-label="Soru çarkı"></canvas>
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="hub" id="hub" role="button" tabindex="0" aria-label="Çarkı çevir">ÇEVİR</div>
+      </div>
+      <div class="controls">
+        <button class="btn-main" id="spinBtn">Çarkı çevir</button>
+        <button class="btn-soft" id="resetBtn">Baştan başla</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="removeUsed" checked> Sorulan soruyu çarktan çıkar</label>
+    </section>
+
+    <aside class="panel">
+      <h2>Sorular</h2>
+      <div class="count" id="count"></div>
+      <ol class="qlist" id="qlist"></ol>
+    </aside>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="qtext">
+  <div class="card">
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="answer" id="answer"></div>
+    <div class="row">
+      <button class="btn-soft" id="showAns">Cevabı göster</button>
+      <button class="btn-blue" id="closeBtn">Tamam</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  ["Günlük konuşmalarda kullandığımız dini bir kelime söyle.", "Örneğin: Maşallah, İnşallah, Bismillah, Elhamdülillah, Sübhanallah, Estağfirullah."],
+  ["Maşallah kelimesi niçin kullanılır?", "Beğendiğimiz, hoşumuza giden güzel bir şey karşısında \"Allah dilemiş, Allah korusun\" anlamında; güzelliğin Allah'tan geldiğini belirtmek için söylenir."],
+  ["Günlük konuşmalarımızda kullandığımız ve \"Allah dilerse\" anlamına gelen ifade nedir?", "İnşallah"],
+  ["Peygamber kime denir?", "Allah'ın mesajlarını insanlara bildirmek için seçtiği elçilere peygamber denir."],
+  ["Yüce Allah'ın tüm güzel isimlerine ne isim verilir?", "Esmâ-i Hüsnâ"],
+  ["Allah'ın mesajlarını peygamberlere hangi melek iletir?", "Cebrail (a.s.)"],
+  ["Bismillahirrahmanirrahim ifadesine ne isim verilir?", "Besmele"],
+  ["Euzu besmele'yi oku.", "Eûzü billâhi mine'ş-şeytâni'r-racîm. Bismillâhirrahmânirrahîm."],
+  ["Besmele ne anlama gelir? Söyle.", "Rahmân ve Rahîm olan Allah'ın adıyla."],
+  ["Kovulmuş şeytandan korunmak için hangi ifadeyi okumalıyız?", "Eûzü billâhi mine'ş-şeytâni'r-racîm (Eûzü)"],
+  ["Bir günah işleyip pişman olduktan sonra ne diyerek Allah'tan af dilemeliyiz?", "Estağfirullah"],
+  ["Sübhanallah ne demektir?", "Allah'ı her türlü eksiklikten uzak tutarım; Allah her türlü eksiklikten uzaktır."],
+  ["Yüce Allah'ın yararlanmamız için bize verdiği (akıl, sağlık, yiyecekler gibi) tüm güzelliklere ne denir?", "Nimet"],
+  ["İslam dininde en çok kullanılan selamlaşma şekli nedir? Söyleyiniz.", "\"Selamün aleyküm\" – \"Aleyküm selam\""],
+  ["Yemek bitirildikten sonra hangi ifadeyi söyleyerek Allah'a şükredilmelidir?", "Elhamdülillah"],
+  ["\"Selamün aleyküm\" ifadesi tam olarak ne anlama gelir?", "Allah'ın selamı (esenlik, barış) sizin üzerinize olsun."],
+  ["İslam dininin peygamberi kimdir?", "Hz. Muhammed (s.a.v.)"],
+  ["İslam dininin kutsal kitabı nedir?", "Kur'an-ı Kerim"],
+  ["İlk ve son peygamberler kimlerdir?", "İlk peygamber Hz. Âdem, son peygamber Hz. Muhammed'dir (s.a.v.)."]
+];
+const COLORS = ["#1f4e9c","#139a91","#c8372d","#3f8f4e","#e3a21a","#6b3f8f"];
+
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const R = canvas.width/2;
+let remaining = QUESTIONS.map((_,i)=>i);
+let used = new Set();
+let angle = 0, spinning = false;
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const n = remaining.length;
+  if(n===0){
+    ctx.fillStyle="#cfe1e3";ctx.beginPath();ctx.arc(R,R,R-4,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#16324f";ctx.font="700 44px 'Baloo 2', sans-serif";ctx.textAlign="center";
+    ctx.fillText("Tüm sorular bitti!",R,R-150);
+    return;
+  }
+  const seg = Math.PI*2/n;
+  for(let k=0;k<n;k++){
+    const a0 = angle + k*seg, a1 = a0+seg;
+    ctx.beginPath();ctx.moveTo(R,R);ctx.arc(R,R,R-4,a0,a1);ctx.closePath();
+    let c = COLORS[k%COLORS.length];
+    if(n>1 && k===n-1 && k%COLORS.length===0) c = COLORS[2];
+    ctx.fillStyle=c;ctx.fill();
+    ctx.strokeStyle="#ffffff";ctx.lineWidth=4;ctx.stroke();
+    // label
+    ctx.save();ctx.translate(R,R);ctx.rotate(a0+seg/2);
+    ctx.fillStyle="#fff";ctx.textAlign="right";ctx.textBaseline="middle";
+    const fs = Math.max(26, Math.min(64, seg*R*0.55));
+    ctx.font=`800 ${fs}px 'Baloo 2', sans-serif`;
+    ctx.fillText(String(remaining[k]+1), R-40, 2);
+    ctx.restore();
+  }
+  ctx.beginPath();ctx.arc(R,R,R-4,0,Math.PI*2);ctx.lineWidth=10;ctx.strokeStyle="#ffffff";ctx.stroke();
+}
+
+function renderList(){
+  const ol = document.getElementById("qlist");
+  ol.innerHTML="";
+  QUESTIONS.forEach((q,i)=>{
+    const li=document.createElement("li");li.textContent=q[0];
+    if(used.has(i)) li.classList.add("used");
+    ol.appendChild(li);
+  });
+  document.getElementById("count").textContent =
+    `Çarkta ${remaining.length} soru var · ${used.size} soru soruldu`;
+  const dis = remaining.length===0;
+  document.getElementById("spinBtn").disabled = dis;
+}
+
+function pickIndex(){
+  // pointer at angle 0 (right side)
+  const n = remaining.length, seg = Math.PI*2/n;
+  let a = ((-angle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+  return Math.floor(a/seg)%n;
+}
+
+function spin(){
+  if(spinning || remaining.length===0) return;
+  spinning=true;
+  document.getElementById("spinBtn").disabled=true;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const start = angle;
+  const delta = Math.PI*2*(5+Math.random()*3) + Math.random()*Math.PI*2;
+  const dur = reduce ? 600 : 4200 + Math.random()*800;
+  const t0 = performance.now();
+  function frame(t){
+    const p = Math.min(1,(t-t0)/dur);
+    const e = 1-Math.pow(1-p,4);
+    angle = start + delta*e;
+    draw();
+    if(p<1) requestAnimationFrame(frame);
+    else { spinning=false; showQuestion(pickIndex()); }
+  }
+  requestAnimationFrame(frame);
+}
+
+let currentSlot=null;
+function showQuestion(slot){
+  currentSlot = slot;
+  const qi = remaining[slot];
+  document.getElementById("qnum").textContent = `Soru ${qi+1}`;
+  document.getElementById("qtext").textContent = QUESTIONS[qi][0];
+  const ans = document.getElementById("answer");
+  ans.textContent = QUESTIONS[qi][1];
+  ans.classList.remove("show");
+  document.getElementById("showAns").textContent="Cevabı göster";
+  document.getElementById("modal").classList.add("open");
+  document.getElementById("closeBtn").focus();
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.remove("open");
+  if(currentSlot!==null){
+    const qi = remaining[currentSlot];
+    used.add(qi);
+    if(document.getElementById("removeUsed").checked){
+      remaining.splice(currentSlot,1);
+    }
+    currentSlot=null;
+  }
+  draw();renderList();
+}
+
+document.getElementById("spinBtn").onclick=spin;
+const hub=document.getElementById("hub");
+hub.onclick=spin;
+hub.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();spin();}};
+document.getElementById("closeBtn").onclick=closeModal;
+document.getElementById("showAns").onclick=()=>{
+  const a=document.getElementById("answer");
+  a.classList.toggle("show");
+  document.getElementById("showAns").textContent = a.classList.contains("show") ? "Cevabı gizle" : "Cevabı göster";
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && document.getElementById("modal").classList.contains("open")) closeModal();
+});
+document.getElementById("resetBtn").onclick=()=>{
+  remaining = QUESTIONS.map((_,i)=>i); used = new Set(); angle=0; draw(); renderList();
+};
+
+draw();renderList();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
