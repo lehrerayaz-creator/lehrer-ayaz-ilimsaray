@@ -32,7 +32,7 @@
   "genre": ["Educational", "Action", "3D"],
   "gamePlatform": ["Web Browser (WebGL)", "Android"],
   "operatingSystem": "Web, Android",
-  "softwareVersion": "1.4.0",
+  "softwareVersion": "1.4.1",
   "url": "https://lehrer.ilimsaray.com/oyunlar/sehri-kurtar-3d/",
   "author": { "@type": "Person", "name": "Yasin Ayaz" },
   "description": "Genç lise öğrencileri için Unity 3D ile geliştirilmiş Android eğitim oyunu."
@@ -102,7 +102,7 @@ h1{font:900 34px/1.12 "Source Serif 4",Georgia,serif;color:#fff6e8;margin-bottom
 <main class="card">
   <div class="top-bar">
     <a class="back" href="../../casebook.html">← İlimsaray Kitabına Dön</a>
-    <span class="badge">Sürüm 1.4 · Web ve Android</span>
+    <span class="badge">Sürüm 1.4.1 · Web ve Android</span>
   </div>
   <img class="kapak" src="../kapaklar/sehri-kurtar-3d.jpg?v=20261227b" width="640" height="360" alt="Oyundan ekran görüntüsü">
   <h1>Şehri Kurtar 3D</h1>
@@ -110,11 +110,11 @@ h1{font:900 34px/1.12 "Source Serif 4",Georgia,serif;color:#fff6e8;margin-bottom
 
   <div class="actions">
     <a class="btn primary" href="oyna/">▶ Hemen Oyna</a>
-    <button class="btn secondary" id="apk" type="button" style="cursor:pointer">📱 APK İndir (138 MB)</button>
+    <button class="btn secondary" id="apk" type="button" style="cursor:pointer">📱 APK İndir (141 MB)</button>
   </div>
   <p id="durum" role="status"></p>
   <div class="notice" style="margin:18px 0 0">
-    <strong>Bilgi:</strong> Tarayıcı sürümü ilk açılışta yaklaşık 160 MB indirir; bilgisayar veya akıllı tahta önerilir. APK, 64 bit (arm64) Android cihazlar içindir; kurarken “bilinmeyen kaynaklara izin ver” seçeneğini açmanız gerekebilir.
+    <strong>Bilgi:</strong> Tarayıcı sürümü ilk açılışta yaklaşık 165 MB indirir; bilgisayar veya akıllı tahta önerilir. APK, 64 bit (arm64) Android cihazlar içindir; kurarken “bilinmeyen kaynaklara izin ver” seçeneğini açmanız gerekebilir.
   </div>
 </main>
 <script src="parca.js?v=20261227b"></script>
@@ -126,8 +126,8 @@ h1{font:900 34px/1.12 "Source Serif 4",Georgia,serif;color:#fff6e8;margin-bottom
     parcaListesi('').then(function(m){
       return parcaBirlestir('apk/',m.apk,'application/vnd.android.package-archive',false,function(n){inen+=n;y.textContent='İndiriliyor… %'+Math.round(100*inen/m.apk.boyut)+' (sayfayı kapatmayın)';});
     }).then(function(b){
-      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='SehriKurtar3D-v1.4.0.apk';document.body.appendChild(a);a.click();a.remove();
-      y.textContent='Tamamlandı: SehriKurtar3D-v1.4.0.apk indirilenler klasöründe.';setTimeout(function(){URL.revokeObjectURL(a.href);},60000);
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='SehriKurtar3D-v1.4.1.apk';document.body.appendChild(a);a.click();a.remove();
+      y.textContent='Tamamlandı: SehriKurtar3D-v1.4.1.apk indirilenler klasöründe.';setTimeout(function(){URL.revokeObjectURL(a.href);},60000);
     }).catch(function(h){y.textContent='İndirilemedi: '+h.message;}).then(function(){d.disabled=false;});
   });
   if(/[?&]apk=1/.test(location.search)){y.textContent='APK için yukarıdaki düğmeye dokunun.';d.focus();}

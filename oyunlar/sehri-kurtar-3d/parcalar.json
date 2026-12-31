@@ -6,24 +6,24 @@
    "oyun.data.gz.2.bin",
    "oyun.data.gz.3.bin"
   ],
-  "boyut": 153000788,
-  "sha256": "0f2115cbe7f05e038a9499ed6c11d98c7f26bea819dd4f79003fa050bede5810"
+  "boyut": 158413086,
+  "sha256": "0744efa55c2ded68830bdaa979e8118110917ef25d3b3a5a8570d49636917b54"
  },
  "wasm": {
   "parca": [
    "oyun.wasm.gz.0.bin"
   ],
-  "boyut": 13855992,
-  "sha256": "4c8fbb0e116aa5718efd64ca62a0254fec9168e94f0f83c91e4a52c77f7cbdb5"
+  "boyut": 14559740,
+  "sha256": "d92a098dde804776eb20a31074574372af8224c76df79ac0bf819906cab065c8"
  },
  "apk": {
   "parca": [
-   "SehriKurtar3D-v1.4.0.apk.0.bin",
-   "SehriKurtar3D-v1.4.0.apk.1.bin",
-   "SehriKurtar3D-v1.4.0.apk.2.bin",
-   "SehriKurtar3D-v1.4.0.apk.3.bin"
+   "SehriKurtar3D-v1.4.1.apk.0.bin",
+   "SehriKurtar3D-v1.4.1.apk.1.bin",
+   "SehriKurtar3D-v1.4.1.apk.2.bin",
+   "SehriKurtar3D-v1.4.1.apk.3.bin"
   ],
-  "boyut": 144246930,
-  "sha256": "8648ddca37de6f333d833b26dd529ad7bb05794c6beb01293b134c15838bbbfd"
+  "boyut": 148282742,
+  "sha256": "2a48885e8422706404abb9d175fead96934085f6bae33e46b3fc94debf825786"
  }
 }
