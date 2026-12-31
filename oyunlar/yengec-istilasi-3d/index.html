@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+<meta name="description" content="Yengeç İstilası 3D — Sahilden dağa uzanan 3B hayatta kalma oyunu. Yasin Ayaz, İlimsaray Oyunlar.">
+<link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/yengec-istilasi-3d/">
+<meta property="og:title" content="Yengeç İstilası 3D — İlimsaray Oyunlar">
+<meta property="og:description" content="Sahilden dağa uzanan 3B hayatta kalma oyunu.">
+<meta property="og:url" content="https://lehrer.ilimsaray.com/oyunlar/yengec-istilasi-3d/">
+<meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/yengec-istilasi-3d.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<script defer src="../ortak.js?v=20261231"></script>
+
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Yengeç İstilası 3D</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #0a0d0f;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script>
+/* index.pck, 45 MB'lık gzip parçalarından sırayla akıtılır */
+(function(){
+  var parca=["oyun.pck.gz.0.bin","oyun.pck.gz.1.bin","oyun.pck.gz.2.bin","oyun.pck.gz.3.bin","oyun.pck.gz.4.bin","oyun.pck.gz.5.bin"], asil=window.fetch;
+  window.fetch=function(u,o){
+    if(!/index\.pck$/.test(String(u&&u.url||u)))return asil.call(this,u,o);
+    var i=0,ok=null;
+    var akis=new ReadableStream({pull:async function(c){
+      for(;;){
+        if(!ok){
+          if(i>=parca.length){c.close();return;}
+          var r;for(var d=0;d<4;d++){r=await asil(parca[i]+'?v=20261231').catch(function(){return null;});if(r&&r.ok)break;await new Promise(function(t){setTimeout(t,2000*(d+1));});}
+          if(!r||!r.ok){c.error(new Error('Parça indirilemedi: '+parca[i]));return;}
+          i++;ok=r.body.getReader();
+        }
+        var x=await ok.read();if(x.done){ok=null;continue;}
+        c.enqueue(x.value);return;
+      }
+    }});
+    return Promise.resolve(new Response(akis.pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'Content-Type':'application/octet-stream'}}));
+  };
+  /* İlk açılış uyarısı: oyun 2 sn kesintisiz kare üretince kalkar */
+  addEventListener('DOMContentLoaded',function(){
+    var n=document.createElement('div');n.id='ilk-acilis';
+    n.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:50;width:min(640px,92vw);box-sizing:border-box;padding:14px 18px;border-radius:12px;background:rgba(28,15,7,.92);border:1px solid #c9a46a;color:#f7efe4;font:600 15px/1.5 system-ui,sans-serif;text-align:center;pointer-events:none';
+    n.textContent='Oyun yaklaşık 317 MB indirilir. İndirme bitince görüntüler hazırlanır; ekran 2–3 dakika donuk kalabilir. “Sayfa yanıt vermiyor” uyarısı çıkarsa “Bekle”ye bas. Bilgisayar veya akıllı tahta gerekir.';
+    document.body.appendChild(n);
+    var bas=0,son=0;requestAnimationFrame(function f(t){
+      var st=document.getElementById('status'),acik=!st||getComputedStyle(st).visibility==='hidden'||getComputedStyle(st).display==='none';
+      if(!acik||t-son>250)bas=t;son=t;
+      if(acik&&t-bas>2000){n.remove();return;}
+      requestAnimationFrame(f);
+    });
+  });
+})();
+</script>
+<script src="index.js?v=20261231"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":398228228,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
