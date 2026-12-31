@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Büyük Risk Klasik 3 — Kategorili sınıf bilgi yarışması. Yasin Ayaz, İlimsaray Oyunlar.">
+<link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/buyuk-risk-klasik/3/">
+<meta property="og:title" content="Büyük Risk Klasik 3 — İlimsaray Oyunlar">
+<meta property="og:description" content="Kategorili sınıf bilgi yarışması.">
+<meta property="og:url" content="https://lehrer.ilimsaray.com/oyunlar/buyuk-risk-klasik/3/">
+<meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/buyuk-risk-klasik.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32x32.png">
+<script defer src="../../ortak.js?v=20261231"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>BÜYÜK RİSK 3 · Dinî Bilgi Arenası</title>
+<style>
+:root{
+  --bg:#05070b; --cizgi:rgba(255,255,255,.08); --cizgi2:rgba(255,255,255,.15);
+  --yazi:#eef1f5; --yazi2:#9aa6b8; --yazi3:#5d6778;
+  --cyan:#37d6ff; --cyanr:55,214,255; --altin:#e6b450; --altinr:230,180,80;
+  --yesil:#3ddc97; --yesilr:61,220,151; --amber:#ff9f43; --amberr:255,159,67; --kizil:#ff8a6a;
+  --kalin:"DejaVu Sans Condensed","Arial Narrow","Roboto Condensed","DejaVu Sans","Liberation Sans",Arial,sans-serif;
+  --font:"DejaVu Sans","Segoe UI","Noto Sans","Liberation Sans",Arial,sans-serif;
+  --c:#37d6ff; --cr:55,214,255;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--yazi);font-family:var(--font);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+input,textarea,select{font:inherit;color:var(--yazi);-webkit-user-select:text;user-select:text}
+#sahne{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+.ekran{position:absolute;inset:0;display:none;overflow:hidden}
+.ekran.aktif{display:block}
+.fon{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(var(--cyanr),.10),transparent 70%),radial-gradient(ellipse 50% 50% at 50% 110%,rgba(20,40,90,.35),transparent 70%),linear-gradient(180deg,#070b14,#04060a)}
+.izgara{position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 96px),repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 96px);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000,transparent 80%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000,transparent 80%)}
+.et{font-family:var(--kalin);font-weight:700;letter-spacing:.28em;font-size:17px;color:var(--yazi3);text-transform:uppercase}
+.bos{flex:1}
+.gizli{display:none!important}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:84px;padding:0 42px;font-family:var(--kalin);font-weight:700;letter-spacing:.16em;font-size:24px;color:var(--yazi);
+  border:1px solid var(--cizgi2);background:linear-gradient(180deg,#141b29,#0b0f18);white-space:nowrap;transition:transform .1s,filter .1s,opacity .2s}
+.btn:active:not(:disabled){transform:scale(.97);filter:brightness(1.3)}
+.btn:disabled{opacity:.3}
+.btn.ana{background:linear-gradient(180deg,#f0c566,#c9922c);color:#1a1204;border:0;box-shadow:0 0 50px rgba(var(--altinr),.3)}
+.btn.cyan{border-color:rgba(var(--cyanr),.6);color:var(--cyan);background:linear-gradient(180deg,rgba(var(--cyanr),.14),rgba(var(--cyanr),.03))}
+.btn.kucuk{height:66px;padding:0 28px;font-size:18px}
+.btn.mini{height:52px;padding:0 20px;font-size:15px;letter-spacing:.12em}
+.btn.tehlike{border-color:rgba(var(--amberr),.45);color:#ffc8a0;background:linear-gradient(180deg,rgba(120,40,20,.35),rgba(60,20,10,.3))}
+.btn.nabiz{animation:nabiz 1.4s ease-in-out infinite}
+@keyframes nabiz{0%,100%{box-shadow:0 0 30px rgba(var(--altinr),.25)}50%{box-shadow:0 0 80px rgba(var(--altinr),.7)}}
+.cam{background:linear-gradient(180deg,rgba(20,28,44,.94),rgba(9,13,21,.96));border:1px solid var(--cizgi);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px rgba(0,0,0,.45)}
+.cip{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;border:1px solid var(--cizgi2);font-family:var(--kalin);font-weight:700;letter-spacing:.2em;font-size:16px;color:var(--yazi2);white-space:nowrap}
+.cip.altin{border-color:rgba(var(--altinr),.5);color:var(--altin)}
+.cip.cyan{border-color:rgba(var(--cyanr),.5);color:var(--cyan)}
+.cip.amber{border-color:rgba(var(--amberr),.5);color:var(--amber)}
+@keyframes belir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.belir{animation:belir .45s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes titre{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(4px)}}
+.titre{animation:titre .45s}
+
+/* ---------- skorbord ---------- */
+#skorbord{position:absolute;left:0;right:0;top:0;height:112px;display:none;align-items:center;gap:12px;padding:0 34px;background:linear-gradient(180deg,rgba(0,0,0,.85),transparent);z-index:20}
+#skorbord.acik{display:flex}
+.rozet{height:72px;display:flex;align-items:center;gap:12px;padding:0 20px;border:1px solid var(--cizgi2);background:rgba(10,15,25,.92)}
+.rozet b{font-family:var(--kalin);font-weight:800;font-size:34px;color:var(--cyan)}
+.rozet span{font-family:var(--kalin);font-weight:700;font-size:21px;letter-spacing:.14em;white-space:nowrap}
+.rozet span small{display:block;font-size:12px;letter-spacing:.26em;color:var(--yazi3)}
+.menu-btn{height:60px;padding:0 20px;font-size:15px}
+.plakalar{display:flex;gap:10px;align-items:center}
+.takim{position:relative;width:270px;height:72px;display:flex;align-items:center;padding:0 22px 0 30px;gap:10px;background:rgba(10,15,25,.92);border:1px solid var(--cizgi);transition:width .25s,height .25s,opacity .25s}
+.takim:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.takim b{flex:1;font-family:var(--kalin);font-weight:800;font-size:22px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.takim span{font-family:var(--kalin);font-weight:800;font-size:34px;font-variant-numeric:tabular-nums}
+.takim.aktif{width:300px;height:84px;border-color:var(--c);background:linear-gradient(90deg,rgba(var(--cr),.3),rgba(10,15,25,.95) 75%);box-shadow:0 0 36px rgba(var(--cr),.35)}
+.takim.aktif:after{content:"SIRADA";position:absolute;right:22px;top:6px;font-family:var(--kalin);font-weight:800;font-size:11px;letter-spacing:.3em;color:var(--c)}
+.takim.silik{opacity:.55}
+.plakalar.sik .takim{width:170px;height:60px;padding:0 14px 0 20px;gap:6px}
+.plakalar.sik .takim:before{width:5px}
+.plakalar.sik .takim b{font-size:16px;letter-spacing:.05em}
+.plakalar.sik .takim span{font-size:27px}
+.plakalar.sik .takim.aktif{width:204px;height:76px}
+.plakalar.sik .takim.aktif:after{right:14px;top:4px;font-size:10px}
+.plakalar.sik .takim.aktif span{font-size:32px}
+.plakalar.sik8 .takim{width:164px;height:64px;padding:0 10px 0 18px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+.plakalar.sik8 .takim b{flex:none;width:100%;font-size:14px;letter-spacing:.1em;line-height:1.35;padding-top:2px}
+.plakalar.sik8 .takim span{font-size:28px;line-height:1.05}
+.plakalar.sik8 .takim.aktif{width:184px;height:80px}
+.plakalar.sik8 .takim.aktif b{font-size:15px}
+.plakalar.sik8 .takim.aktif span{font-size:34px}
+.plakalar.sik8 .takim.aktif:after{top:8px}
+.plakalar.sik15{display:grid;grid-template-columns:repeat(8,176px);grid-template-rows:45px 45px;height:96px;flex:none;align-content:center;gap:6px 8px}
+.plakalar.sik15 .takim,.plakalar.sik15 .takim.aktif{width:176px;height:45px;padding:0 9px 0 14px;gap:4px}
+.plakalar.sik15 .takim:before{width:5px}
+.plakalar.sik15 .takim b{font-size:13px;letter-spacing:.02em}
+.plakalar.sik15 .takim span,.plakalar.sik15 .takim.aktif span{font-size:22px}
+.plakalar.sik15 .takim.aktif:after{display:none}
+.plakalar.sik15 .takim.silik{opacity:.7}
+.ucan{position:absolute;font-family:var(--kalin);font-weight:800;font-size:40px;pointer-events:none;z-index:30;animation:ucan 1.5s ease-out forwards;text-shadow:0 4px 18px rgba(0,0,0,.85)}
+@keyframes ucan{0%{opacity:0;transform:translateY(16px) scale(.8)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+
+/* ---------- ana ekran ---------- */
+.muhur-kap{position:absolute}
+.muhur-kap svg{display:block}
+#ana-muhur{left:960px;top:410px;margin:-560px 0 0 -560px;opacity:.16;animation:don 160s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+.ana-baslik{position:absolute;left:0;right:0;top:170px;text-align:center}
+.logo{font-family:var(--kalin);font-weight:800;font-size:170px;line-height:.95;letter-spacing:.02em}
+.logo .b{color:#fff}
+.logo .h{background:linear-gradient(180deg,#f7d78c,#e6b450 55%,#9a6b1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cizgi-isik{width:720px;height:2px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 16px var(--cyan)}
+.alt-yazi{font-family:var(--kalin);font-weight:700;font-size:32px;letter-spacing:.5em;margin-top:22px;margin-right:-.5em}
+#modlar{position:absolute;left:170px;right:170px;top:632px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mod{height:150px;padding:22px 26px;text-align:left;border:1px solid var(--cizgi2);background:rgba(10,15,25,.85);transition:transform .12s}
+.mod:active{transform:scale(.98)}
+.mod .no{font-family:var(--kalin);font-weight:800;font-size:20px;color:var(--altin);display:flex;justify-content:space-between}
+.mod .no small{font-size:12px;letter-spacing:.3em;color:var(--cyan);display:none}
+.mod b{display:block;font-family:var(--kalin);font-weight:800;font-size:31px;letter-spacing:.1em;margin-top:12px}
+.mod p{font-size:17px;color:var(--yazi2);margin-top:6px;line-height:1.3}
+.mod.secili{border-color:var(--cyan);background:linear-gradient(180deg,rgba(var(--cyanr),.18),rgba(10,15,25,.95));box-shadow:0 0 40px rgba(var(--cyanr),.25)}
+.mod.secili .no{color:var(--cyan)}.mod.secili .no small{display:inline}
+.ana-alt{position:absolute;left:0;right:0;bottom:66px;display:flex;justify-content:center;gap:16px;align-items:center}
+.sag-ust{position:absolute;right:48px;top:28px;display:flex;gap:12px}
+.sol-ust{position:absolute;left:48px;top:40px}
+
+/* ---------- kurulum ---------- */
+.k-ust{position:absolute;left:110px;top:70px}
+.k-ust .et{color:var(--altin);margin-bottom:10px}
+.k-ust h1{font-family:var(--kalin);font-weight:800;font-size:76px;letter-spacing:.02em;line-height:1}
+.k-ust h1 em{font-style:normal;color:var(--altin)}
+.k-ust p{font-size:22px;color:var(--yazi2);margin-top:12px}
+.k-satir{position:absolute;left:110px;right:110px;display:flex;align-items:center;gap:26px}
+.sure-dongu{height:70px;min-width:230px;margin-left:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:24px;border-color:var(--altin)}
+.sure-dongu small{font-size:11px;letter-spacing:.2em;color:var(--altin);font-weight:700}
+.k-etiket{width:230px;flex:none;font-family:var(--kalin);font-weight:700;letter-spacing:.26em;font-size:16px;color:var(--yazi2)}
+.segler{display:flex;gap:10px;flex-wrap:wrap}
+.seg{min-width:92px;height:70px;padding:0 24px;font-family:var(--kalin);font-weight:800;font-size:25px;letter-spacing:.06em;border:1px solid var(--cizgi2);background:rgba(12,18,30,.9);display:inline-flex;align-items:center;justify-content:center}
+.seg.secili{background:linear-gradient(180deg,#f0c566,#c9922c);color:#1a1204;border-color:transparent}
+.seg:active{transform:scale(.97)}
+.segler.orta .seg{height:58px;min-width:84px;font-size:19px;padding:0 20px}
+#k-takimlar{position:absolute;left:110px;right:110px;top:392px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.k-takim{position:relative;height:118px;padding:16px 22px;border:1px solid var(--cizgi);border-top:4px solid var(--c);background:linear-gradient(160deg,rgba(var(--cr),.18),rgba(10,14,22,.95) 60%);text-align:left}
+.k-takim small{font-family:var(--kalin);font-weight:700;letter-spacing:.26em;font-size:12px;color:var(--yazi3)}
+.k-takim b{display:block;margin-top:6px;font-family:var(--kalin);font-weight:800;font-size:40px;color:var(--c);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.k-takim span{position:absolute;right:16px;bottom:14px;font-family:var(--kalin);font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--yazi2);border:1px solid var(--cizgi2);padding:6px 10px}
+.k-takim:active{transform:scale(.98)}
+#k-takimlar.sik{grid-template-columns:repeat(5,1fr);gap:10px}
+#k-takimlar.sik .k-takim{height:66px;padding:0 18px;display:flex;align-items:center;border-top-width:0;border-left:5px solid var(--c)}
+#k-takimlar.sik .k-takim small,#k-takimlar.sik .k-takim span{display:none}
+#k-takimlar.sik .k-takim b{margin:0;font-size:30px}
+.katlar{display:flex;flex-wrap:wrap;gap:10px}
+.kat-t{height:58px;padding:0 20px;display:inline-flex;align-items:center;gap:12px;font-family:var(--kalin);font-weight:700;letter-spacing:.12em;font-size:17px;border:1px solid var(--cizgi2);background:rgba(12,18,30,.9);color:var(--yazi3)}
+.kat-t i{width:20px;height:20px;border:2px solid var(--yazi3);display:inline-flex;align-items:center;justify-content:center}
+.kat-t.acik{color:var(--yazi);border-color:rgba(var(--cyanr),.55);background:rgba(var(--cyanr),.08)}
+.kat-t.acik i{border-color:var(--cyan);background:var(--cyan)}
+.kat-t.acik i:after{content:"";width:9px;height:5px;border-left:3px solid #04121a;border-bottom:3px solid #04121a;transform:rotate(-45deg) translate(1px,-1px)}
+.kat-t small{font-size:13px;color:var(--yazi3);letter-spacing:.1em;margin-left:auto}
+.kat-izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kat-izgara .kat-t{height:56px;width:100%;font-size:17px}
+.k-alt{position:absolute;left:110px;right:110px;bottom:60px;display:flex;align-items:center;gap:20px}
+
+.perde{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(var(--cr),.18),rgba(var(--cr),0) 70%),#04060a}
+.perde .et{color:var(--c)}
+.perde .dev{font-family:var(--kalin);font-weight:800;font-style:italic;font-size:160px;line-height:1.05;color:var(--c);text-shadow:0 0 60px rgba(var(--cr),.5);margin-top:12px}
+.perde p{font-size:25px;color:var(--yazi2);margin-top:18px;line-height:1.5}
+.perde .btn{margin-top:46px;height:104px;padding:0 80px;font-size:30px}
+.ozet-sayi{display:flex;gap:60px;margin-top:36px}
+.ozet-sayi div{text-align:center;font-family:var(--kalin);font-weight:800}
+.ozet-sayi b{display:block;font-size:76px;line-height:1}
+.ozet-sayi small{font-size:14px;letter-spacing:.3em;color:var(--yazi3)}
+.flas{position:absolute;left:50%;top:430px;transform:translateX(-50%);z-index:14;padding:22px 44px;font-family:var(--kalin);font-weight:800;font-size:40px;letter-spacing:.1em;white-space:nowrap;
+  background:rgba(6,10,16,.95);border:1px solid var(--cizgi2);animation:belir .3s}
+.flas.iyi{color:var(--yesil);border-color:rgba(var(--yesilr),.5)}
+.flas.notr{color:var(--amber);border-color:rgba(var(--amberr),.5)}
+
+/* ---------- oyun sonu ---------- */
+.b-sol{position:absolute;left:110px;top:110px;width:620px}
+.b-sol .kim{font-family:var(--kalin);font-weight:800;font-style:italic;font-size:120px;line-height:1.1;color:var(--c);text-shadow:0 0 60px rgba(var(--cr),.5);margin-top:12px;white-space:nowrap}
+.b-istat{display:flex;gap:34px;margin-top:40px;font-family:var(--kalin);font-weight:800}
+.b-istat div div{font-size:52px}
+#b-tablo{position:absolute;left:790px;width:1020px;top:104px;border-collapse:collapse;font-family:var(--kalin)}
+#b-tablo th{font-weight:700;letter-spacing:.22em;font-size:13px;color:var(--yazi3);padding:8px;text-align:center}
+#b-tablo th:nth-child(2){text-align:left}
+#b-tablo td{text-align:center;font-weight:800;font-size:26px;border-top:1px solid var(--cizgi);color:#c9d0da;padding:12px 6px}
+#b-tablo td.no{width:60px;font-style:italic;color:var(--yazi3)}
+#b-tablo td.ad{text-align:left;border-left:5px solid var(--c);padding-left:20px;color:var(--c);letter-spacing:.1em;font-size:28px}
+#b-tablo td.p{color:#fff;font-size:32px}
+#b-tablo tr.ilk td{font-size:32px}#b-tablo tr.ilk td.p{font-size:40px}
+#b-tablo.sik td{font-size:20px;padding-top:3px!important;padding-bottom:3px!important}
+#b-tablo.sik td.ad{font-size:21px}#b-tablo.sik td.p{font-size:24px}
+#b-tablo.sik tr.ilk td{font-size:24px}#b-tablo.sik tr.ilk td.p{font-size:28px}
+#b-kavramlar{position:absolute;left:110px;right:110px;top:760px}
+#b-cipler{display:flex;flex-wrap:wrap;gap:8px}
+#b-cipler .cip{height:44px;font-size:15px;color:#dfe4ea}
+#b-cipler .cip.x{border-style:dashed;color:var(--amber);border-color:rgba(var(--amberr),.4)}
+.b-alt{position:absolute;right:110px;bottom:34px;display:flex;gap:14px}
+
+/* ---------- öğretmen paneli ---------- */
+#e-panel{background:#06080d}
+.p-ust{position:absolute;left:0;right:0;top:0;height:112px;display:flex;align-items:center;gap:24px;padding:0 60px;border-bottom:1px solid var(--cizgi)}
+.p-ust h1{font-family:var(--kalin);font-weight:800;font-size:44px;letter-spacing:.04em}
+.p-ust h1 em{font-style:normal;color:var(--altin)}
+#p-sekmeler{position:absolute;left:0;top:112px;bottom:0;width:300px;padding:30px 0 30px 40px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--cizgi)}
+.p-sekme{height:76px;text-align:left;padding:0 26px;font-family:var(--kalin);font-weight:700;letter-spacing:.16em;font-size:19px;color:var(--yazi2);border-left:4px solid transparent}
+.p-sekme.secili{color:#fff;border-left-color:var(--altin);background:linear-gradient(90deg,rgba(var(--altinr),.14),transparent)}
+#p-icerik{position:absolute;left:300px;right:0;top:112px;bottom:0;padding:34px 60px 60px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
+#p-icerik::-webkit-scrollbar{width:14px}#p-icerik::-webkit-scrollbar-thumb{background:#262c38}
+.p-satir{display:flex;align-items:center;gap:30px;padding:16px 0;border-bottom:1px solid var(--cizgi)}
+.p-satir .ad{width:400px;flex:none;font-size:22px;font-weight:600}
+.p-satir .ad small{display:block;font-size:16px;color:var(--yazi3);font-weight:400;margin-top:4px;line-height:1.35}
+.p-baslik{font-family:var(--kalin);font-weight:800;letter-spacing:.24em;font-size:17px;color:var(--altin);margin:30px 0 6px}
+.p-baslik:first-child{margin-top:0}
+.p-filtre{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.p-liste{display:flex;flex-direction:column;gap:8px}
+.p-kelime{display:flex;align-items:center;gap:18px;padding:12px 18px;border:1px solid var(--cizgi);background:rgba(16,20,28,.8)}
+.p-kelime .w{flex:none;width:300px;font-family:var(--kalin);font-weight:800;font-size:24px;letter-spacing:.08em}
+.p-kelime .w small{display:block;font-size:12px;letter-spacing:.16em;color:var(--altin);margin-top:4px}
+.p-kelime .m{flex:1;font-size:17px;line-height:1.35;color:#c9d0da}
+.p-bilgi{font-size:19px;color:var(--yazi2);line-height:1.55;max-width:1200px}
+.alan{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.alan label{font-family:var(--kalin);font-weight:700;letter-spacing:.2em;font-size:14px;color:var(--yazi2)}
+.alan input,.alan textarea,.alan select{width:100%;padding:13px 18px;font-size:21px;background:#0b0f16;border:1px solid var(--cizgi2);border-radius:0;outline:none}
+.alan input:focus,.alan textarea:focus,.alan select:focus{border-color:var(--altin)}
+.alan textarea{resize:vertical;min-height:72px;line-height:1.4}
+.uc-sutun{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 20px}
+.hata-metin{margin-top:10px;color:#ffc8a0;font-size:18px;line-height:1.5}
+.puan-satir{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.puan-izgara{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.puan-izgara .puan-satir{gap:8px;margin-bottom:8px}
+.puan-izgara .puan-satir .ad{font-size:21px}
+.puan-izgara .puan-satir .p{width:110px;font-size:26px}
+.puan-izgara .btn.mini{height:46px;padding:0 14px}
+.puan-satir .ad{flex:1;font-family:var(--kalin);font-weight:800;font-size:26px;letter-spacing:.08em;color:var(--c);padding-left:14px;border-left:5px solid var(--c)}
+.puan-satir .p{width:140px;text-align:right;font-family:var(--kalin);font-weight:800;font-size:32px}
+
+/* ---------- modal, bildirim, geçiş ---------- */
+#katman-modal{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78)}
+#katman-modal.aktif{display:flex}
+.m-kutu{width:1000px;max-height:1000px;display:flex;flex-direction:column;border:1px solid var(--cizgi2);border-top:4px solid var(--altin);background:linear-gradient(180deg,#171c26,#0a0d12);box-shadow:0 40px 120px rgba(0,0,0,.8);animation:belir .3s}
+.m-kutu h2{padding:28px 44px 0;font-family:var(--kalin);font-weight:800;font-size:38px;letter-spacing:.06em}
+.m-kutu h2 small{display:block;font-size:16px;letter-spacing:.26em;color:var(--altin);margin-bottom:8px}
+.m-icerik{padding:20px 44px;overflow-y:auto;font-size:22px;line-height:1.5;color:#e4e8ee;touch-action:pan-y}
+.m-icerik p+p{margin-top:12px}
+.m-butonlar{display:flex;justify-content:flex-end;gap:14px;padding:16px 44px 30px}
+.buyuk-secim{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bs{min-height:100px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--cizgi2);background:#10151e;font-family:var(--kalin);font-weight:800;font-size:25px;text-align:center}
+.bs small{font-size:15px;letter-spacing:.12em;color:var(--yazi2);font-weight:700}
+.bs:active{transform:scale(.98)}
+.nasil h3{font-family:var(--kalin);font-weight:800;letter-spacing:.14em;font-size:21px;color:var(--altin);margin:16px 0 4px}
+.nasil h3:first-child{margin-top:0}
+.nasil p{font-size:19px;line-height:1.5;color:#d6dbe2}
+.liste-k{display:grid;grid-template-columns:260px 1fr;gap:6px 22px;font-size:18px;line-height:1.4}
+.liste-k b{font-family:var(--kalin);font-size:21px;letter-spacing:.06em}
+.liste-k b.x{color:var(--amber)}
+#toastlar{position:absolute;right:40px;bottom:40px;z-index:70;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
+.toast{padding:16px 26px;font-family:var(--kalin);font-weight:700;letter-spacing:.1em;font-size:19px;background:rgba(14,18,26,.97);border:1px solid var(--cizgi2);border-left:4px solid var(--altin);animation:belir .3s;text-transform:uppercase}
+#perde{position:absolute;inset:0;z-index:55;pointer-events:none;display:none;overflow:hidden}
+#perde.oyna{display:block}
+#perde i{position:absolute;top:-20%;height:140%;left:-190%;width:170%;transform:skewX(-18deg);background:#05070b}
+#perde i.s{background:linear-gradient(90deg,var(--cyan),#9ff0ff);width:18px;margin-left:-18px;box-shadow:0 0 50px rgba(var(--cyanr),.8)}
+#perde.oyna i{animation:perde .9s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes perde{0%{left:-190%}45%,52%{left:-35%}100%{left:130%}}
+#perde.oyna i.s{animation-name:perdeS}
+@keyframes perdeS{0%{left:-20%}45%,52%{left:135%}100%{left:300%}}
+/* ---------- ana ekran (risk) ---------- */
+#ana-pano{position:absolute;left:50%;top:84px;width:1500px;margin-left:-750px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;opacity:.07;transform:perspective(1400px) rotateX(38deg);transform-origin:50% 0;pointer-events:none}
+#ana-pano i{height:118px;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--kalin);font-weight:800;font-size:56px;color:var(--altin);border:1px solid rgba(255,255,255,.5)}
+.ana-baslik.risk{top:250px}
+#k-kurallar .et{white-space:nowrap;font-size:15px;letter-spacing:.2em}
+#k-kurallar .segler{flex-wrap:nowrap;flex:none}
+#k-katlar .cip{height:40px;padding:0 14px;font-size:14px;letter-spacing:.12em}
+.logo.risk{font-size:190px}
+.ana-alt.risk{bottom:150px}
+.ana-bilgi{position:absolute;left:0;right:0;bottom:78px;text-align:center}
+
+/* ---------- pano ---------- */
+#pano{position:absolute;left:44px;right:44px;top:126px;bottom:26px;display:grid;justify-content:center;grid-template-columns:repeat(6,1fr);grid-template-rows:112px repeat(5,1fr);gap:12px}
+.pk{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 14px;font-family:var(--kalin);font-weight:800;font-size:var(--kf,25px);overflow-wrap:break-word;letter-spacing:.07em;line-height:1.18;color:#fff;border:1px solid rgba(var(--cyanr),.3);border-bottom:4px solid var(--cyan);background:linear-gradient(180deg,rgba(var(--cyanr),.17),rgba(10,15,25,.95))}
+.kutu{position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--kalin);font-weight:800;font-size:var(--sf,76px);letter-spacing:.02em;color:var(--altin);text-shadow:0 0 34px rgba(var(--altinr),.35);border:1px solid var(--cizgi2);background:linear-gradient(180deg,#151d2e,#0a0f19);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:transform .1s}
+.kutu:active:not(:disabled){transform:scale(.97);border-color:var(--altin)}
+.kutu small{position:absolute;right:14px;top:10px;font-size:12px;letter-spacing:.3em;color:var(--yazi3);text-shadow:none}
+.kutu.zor small{color:rgba(var(--amberr),.8)}
+.kutu.bitti{background:rgba(8,11,18,.55);border-style:dashed;border-color:rgba(255,255,255,.07);box-shadow:none;cursor:default}
+.kutu .kim{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:21px;letter-spacing:.12em;color:var(--c);text-shadow:none}
+.kutu .kim em{font-style:normal;font-size:30px;color:var(--c);opacity:.85}
+.kutu .kim.yok{color:var(--yazi3)}
+#pano.dar{gap:8px}
+#pano.dar .pk{padding:0 6px;letter-spacing:.03em;border-bottom-width:3px}
+#pano.dar .kutu small{right:6px;top:5px;font-size:9px;letter-spacing:.14em}
+#pano.dar .kutu .kim{font-size:13px;letter-spacing:.04em;gap:2px;text-align:center;padding:0 4px}
+#pano.dar .kutu .kim em{font-size:20px}
+/* ---------- tur arası ---------- */
+#e-tur .zemin{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(var(--cr),.16),transparent 70%),#04060a}
+#pano.linkli{bottom:88px}
+#pano-bilgi{position:absolute;left:44px;right:300px;bottom:26px;height:46px;display:flex;align-items:center;gap:12px;font-family:var(--kalin);font-weight:800;font-size:22px;letter-spacing:.08em;white-space:nowrap;overflow:hidden}
+#pano-bilgi em{font-style:normal}
+#pano-bilgi small{font-size:13px;letter-spacing:.14em;color:var(--yazi3);font-weight:700}
+.kutu.gizem{color:var(--altin);font-size:calc(var(--sf,76px) * 1.05)}
+.kutu.gizem small{color:var(--yazi3)}
+.kutu.kapali{opacity:.28}
+.kutu.acilan{border-color:var(--altin);box-shadow:0 0 0 2px var(--altin),0 0 50px rgba(var(--altinr),.45);animation:belir .35s}
+#pano-tur{position:absolute;right:44px;bottom:18px;height:58px;padding:0 34px;font-size:19px;border-color:rgba(var(--altinr),.6);color:var(--altin)}
+#tu-sira{display:flex;justify-content:center;gap:16px;margin-top:26px}
+#tu-sec-et{margin-top:30px;color:var(--altin);font-size:16px}
+#tu-sec{display:grid;grid-template-columns:repeat(8,180px);justify-content:center;gap:10px;margin-top:14px}
+#tu-sec .hak-t{height:60px;font-size:20px}
+#tu-sec .hak-t.secili{box-shadow:0 0 0 3px var(--c),0 0 30px rgba(var(--cr),.5);background:linear-gradient(90deg,rgba(var(--cr),.45),rgba(10,15,25,.92))}
+#tu-sira div{min-width:200px;padding:12px 20px;border:1px solid var(--cizgi2);border-top:4px solid var(--c);background:rgba(10,15,25,.9);text-align:center;font-family:var(--kalin);font-weight:800}
+#tu-sira small{display:block;font-size:13px;letter-spacing:.3em;color:var(--yazi3)}
+#tu-sira b{display:block;font-size:42px;line-height:1.1;margin-top:6px;color:#fff}
+#tu-sira span{display:block;font-size:22px;letter-spacing:.1em;color:var(--c);margin-top:4px}
+
+/* ---------- soru ---------- */
+#q-ust{position:absolute;left:90px;right:90px;top:134px;display:flex;gap:10px;align-items:center}
+#q-ust .cip{height:46px;font-size:17px}
+#q-ust .cip.puan{font-size:24px;color:var(--altin);border-color:rgba(var(--altinr),.6);background:rgba(var(--altinr),.08)}
+#q-sure{position:absolute;right:90px;top:118px;width:460px;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:16px}
+#q-sure b{font-family:var(--kalin);font-weight:800;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+#q-sure small{display:block;font-family:var(--kalin);font-weight:700;letter-spacing:.3em;font-size:13px;color:var(--yazi3);text-align:right;padding-bottom:8px}
+#q-sure .bar{grid-column:1 / 3;height:7px;background:rgba(255,255,255,.1);margin-top:8px}
+#q-sure .bar i{display:block;height:100%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);transition:width .2s linear}
+#q-sure.kritik b{color:var(--amber)}#q-sure.kritik .bar i{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+#q-metin{position:absolute;left:90px;right:90px;top:200px;height:236px;display:flex;align-items:center;padding:0 44px;font-size:50px;font-weight:700;line-height:1.28;color:#fff;border-left:6px solid var(--altin);background:linear-gradient(90deg,rgba(var(--altinr),.10),transparent 75%)}
+#q-siklar{position:absolute;left:90px;right:90px;top:462px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.secenek{position:relative;height:138px;display:flex;align-items:center;gap:26px;padding:0 30px;text-align:left;border:1px solid var(--cizgi2);background:linear-gradient(180deg,#151d2e,#0a0f19);font-size:35px;font-weight:700;line-height:1.18;transition:opacity .25s}
+.secenek i{flex:none;width:76px;height:76px;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--kalin);font-weight:800;font-size:38px;color:var(--cyan);border:2px solid rgba(var(--cyanr),.5)}
+.secenek:active:not(:disabled){transform:scale(.99)}
+.secenek.secili{border-color:var(--cyan);box-shadow:0 0 0 2px var(--cyan),0 0 44px rgba(var(--cyanr),.35);background:linear-gradient(180deg,rgba(var(--cyanr),.22),rgba(10,15,25,.95))}
+.secenek.secili i{background:var(--cyan);color:#04121a}
+.secenek.dogru{border-color:var(--yesil);box-shadow:0 0 0 2px var(--yesil),0 0 54px rgba(var(--yesilr),.4);background:linear-gradient(180deg,rgba(var(--yesilr),.26),rgba(10,15,25,.95));color:#fff}
+.secenek.dogru i{background:var(--yesil);border-color:var(--yesil);color:#03150c}
+.secenek.yanlis{border-color:rgba(var(--amberr),.45);color:rgba(255,205,170,.7);background:rgba(70,28,12,.35)}
+.secenek.yanlis i{color:var(--amber);border-color:rgba(var(--amberr),.5)}
+.secenek.yanlis span{text-decoration:line-through;text-decoration-color:rgba(var(--amberr),.6)}
+.secenek.elendi{opacity:.14}
+.secenek.silik{opacity:.45}
+.secenek:disabled{cursor:default}
+#q-alt{position:absolute;left:90px;right:90px;top:792px;bottom:26px}
+#q-durum{height:56px;display:flex;align-items:center;gap:18px;font-family:var(--kalin);font-weight:800;font-size:32px;letter-spacing:.08em;white-space:nowrap}
+#q-durum em{font-style:normal;color:var(--c)}
+#q-durum .iyi{color:var(--yesil)}#q-durum .notr{color:var(--amber)}
+#q-durum small{font-size:17px;letter-spacing:.2em;color:var(--yazi2)}
+#q-dugmeler{display:flex;gap:14px;margin-top:22px;align-items:center}
+#q-dugmeler .btn{height:92px}
+#q-takimlar{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:14px}
+.hak-t{height:66px;padding:0 12px;border:1px solid var(--cizgi2);border-left:6px solid var(--c);background:linear-gradient(90deg,rgba(var(--cr),.2),rgba(10,15,25,.92));font-family:var(--kalin);font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hak-t:active:not(:disabled){transform:scale(.97)}
+.hak-t:disabled{opacity:.2}
+.hak-t.kimse{grid-column:span 3;border-left-color:var(--yazi3);color:var(--yazi);background:#0f141d}
+
+/* ---------- riskli kutu ---------- */
+#e-risk .zemin{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 45%,rgba(var(--altinr),.18),transparent 70%),#04060a}
+.r-orta{position:absolute;left:0;right:0;top:120px;text-align:center}
+.r-orta .dev{font-family:var(--kalin);font-weight:800;font-style:italic;font-size:150px;line-height:1.02;background:linear-gradient(180deg,#f7d78c,#e6b450 55%,#9a6b1c);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:10px}
+.r-orta p{font-size:25px;color:var(--yazi2);margin-top:14px;line-height:1.5}
+#r-takim{font-family:var(--kalin);font-weight:800;font-size:44px;letter-spacing:.1em;color:var(--c);margin-top:26px}
+.r-bahis{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:34px}
+.r-bahis b{min-width:340px;font-family:var(--kalin);font-weight:800;font-size:110px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.r-bahis .btn{height:92px;min-width:130px;padding:0 20px;font-size:28px}
+#r-sinir{margin-top:18px}
+.r-alt{position:absolute;left:0;right:0;bottom:80px;display:flex;justify-content:center;gap:16px}
+
+/* ---------- bitiş ek ---------- */
+#b-tablo td.x{color:var(--yazi2)}
+</style>
+</head>
+<body>
+<div id="sahne">
+  <div id="skorbord"></div>
+
+  <!-- ANA EKRAN -->
+  <section class="ekran" id="e-ana">
+    <div class="fon"></div><div class="izgara"></div>
+    <div id="ana-pano"></div>
+    <div class="sol-ust et">DİN KÜLTÜRÜ VE AHLAK BİLGİSİ · 9–12. SINIF · 3. OYUN</div>
+    <div class="sag-ust"><button class="btn kucuk" id="b-ses"></button><button class="btn kucuk" id="b-tam">TAM EKRAN</button></div>
+    <div class="ana-baslik risk">
+      <div class="et" style="color:var(--altin);font-size:20px;letter-spacing:.6em;margin-bottom:34px;margin-right:-.6em">KATEGORİYİ SEÇ · RİSKİ AL · PUANI KAP</div>
+      <div class="logo risk"><span class="b">BÜYÜK </span><span class="h">RİSK 3</span></div>
+      <div class="cizgi-isik"></div>
+      <div class="alt-yazi">DİNÎ BİLGİ ARENASI</div>
+    </div>
+    <div class="ana-alt risk">
+      <button class="btn" id="b-panel">ÖĞRETMEN PANELİ</button>
+      <button class="btn ana nabiz" id="b-basla" style="height:108px;padding:0 90px;font-size:34px;letter-spacing:.22em">OYUNA BAŞLA</button>
+      <button class="btn" id="b-nasil">NASIL OYNANIR</button>
+    </div>
+    <div class="ana-bilgi et" id="ana-bilgi"></div>
+  </section>
+
+  <!-- KURULUM -->
+  <section class="ekran" id="e-kurulum">
+    <div class="fon"></div><div class="izgara"></div>
+    <div class="k-ust"><div class="et">OYUN KURULUMU</div><h1>BÜYÜK <em>RİSK 3</em></h1><p>2 tur · takım sayısı kadar kategori × 5 soru; gruplar kategori seçer, puan rastgele ve eşit dağılır. 200–400 puan orta, 500–600 puan zor. Bir soru oyunda yalnızca bir kez çıkar.</p></div>
+    <div class="k-satir" style="top:290px"><div class="k-etiket">TAKIM SAYISI</div><div id="k-sayi"></div></div>
+    <div id="k-takimlar"></div>
+    <div class="k-satir" style="top:630px;align-items:flex-start"><div class="k-etiket" style="padding-top:10px" id="k-kat-et">KATEGORİLER</div><div class="katlar" id="k-katlar" style="flex:1"></div></div>
+    <div class="k-satir" style="top:796px"><div class="k-etiket">KURALLAR</div><div id="k-kurallar" style="display:flex;align-items:center;gap:18px"></div></div>
+    <div class="k-alt"><button class="btn kucuk" id="k-geri">‹ GERİ</button><span class="bos"></span><span class="et" id="k-ozet"></span><button class="btn ana" id="k-basla" style="height:100px;padding:0 70px;font-size:30px">BAŞLAT</button></div>
+  </section>
+
+  <!-- PANO -->
+  <section class="ekran" id="e-pano">
+    <div class="fon"></div><div class="izgara"></div>
+    <div id="pano"></div>
+    <div id="pano-bilgi"></div>
+    <button class="btn gizli" id="pano-tur"></button>
+  </section>
+
+  <!-- SORU -->
+  <section class="ekran" id="e-soru">
+    <div class="fon"></div><div class="izgara"></div>
+    <div id="q-ust"></div>
+    <div id="q-sure" class="gizli"><small>KALAN SÜRE</small><b>60</b><div class="bar"><i></i></div></div>
+    <div id="q-metin"></div>
+    <div id="q-siklar"></div>
+    <div id="q-alt"><div id="q-durum"></div><div id="q-dugmeler"></div><div id="q-takimlar"></div></div>
+  </section>
+
+  <!-- RİSKLİ KUTU -->
+  <section class="ekran" id="e-risk">
+    <div class="zemin"></div><div class="izgara"></div>
+    <div class="r-orta">
+      <div class="et" style="color:var(--altin)" id="r-et"></div>
+      <div class="dev">RİSKLİ KUTU</div>
+      <div id="r-takim"></div>
+      <p>Soruyu görmeden önce puanınızdan bahis yapın. Doğru cevapta bahsi kazanır, yanlış cevapta kaybedersiniz.<br>Bu soru diğer takımlara açılmaz.</p>
+      <div class="r-bahis"><button class="btn" id="r-e5">−500</button><button class="btn" id="r-e1">−100</button><b id="r-deger">0</b><button class="btn" id="r-a1">+100</button><button class="btn" id="r-a5">+500</button></div>
+      <div class="et" id="r-sinir"></div>
+    </div>
+    <div class="r-alt"><button class="btn" id="r-min">EN AZ</button><button class="btn" id="r-max">EN ÇOK</button><button class="btn ana" id="r-onay" style="padding:0 80px">BAHSİ ONAYLA · SORUYU AÇ</button></div>
+  </section>
+
+  <!-- TUR ARASI -->
+  <section class="ekran" id="e-tur">
+    <div class="zemin"></div><div class="izgara"></div>
+    <div class="r-orta" style="top:70px">
+      <div class="et" style="color:var(--altin)" id="tu-et"></div>
+      <div class="dev" id="tu-dev"></div>
+      <p id="tu-p"></p>
+      <div id="tu-sira"></div>
+      <div class="et" id="tu-sec-et"></div>
+      <div id="tu-sec"></div>
+    </div>
+    <div class="r-alt"><button class="btn ana nabiz" id="tu-basla" style="height:104px;padding:0 90px;font-size:30px">YENİ PANOYU AÇ ›</button></div>
+  </section>
+
+  <!-- OYUN SONU -->
+  <section class="ekran" id="e-bitis">
+    <div class="fon"></div><div class="izgara"></div>
+    <div id="b-isik" style="position:absolute;inset:0;pointer-events:none"></div>
+    <div class="b-sol">
+      <div class="et" style="color:var(--altin)" id="b-et"></div>
+      <div class="kim" id="b-kim"></div>
+      <div style="font-family:var(--kalin);font-weight:700;letter-spacing:.4em;font-size:21px;color:var(--yazi2)" id="b-alt"></div>
+      <div class="b-istat" id="b-istat"></div>
+      <div class="cam" style="margin-top:36px;padding:18px 22px;border-left:4px solid var(--altin);font-size:21px;line-height:1.45;color:#dfe4ea" id="b-enIyi"></div>
+    </div>
+    <table id="b-tablo"></table>
+    <div class="b-alt"><button class="btn kucuk" id="b-ana">ANA EKRAN</button><button class="btn kucuk" id="b-anahtar">CEVAP ANAHTARI</button><button class="btn ana kucuk" id="b-yeni" style="padding:0 44px">YENİ OYUN</button></div>
+  </section>
+
+  <!-- ÖĞRETMEN PANELİ -->
+  <section class="ekran" id="e-panel">
+    <div class="p-ust"><h1>ÖĞRETMEN <em>PANELİ</em></h1><span class="bos"></span><span class="et" id="p-kayit"></span><button class="btn kucuk" id="p-kapat">KAYDET VE ÇIK</button></div>
+    <div id="p-sekmeler"></div>
+    <div id="p-icerik"></div>
+    <input type="file" id="p-dosya" accept=".json,application/json" style="display:none">
+  </section>
+
+  <div id="perde"><i></i><i class="s"></i></div>
+  <div id="katman-modal"></div>
+  <div id="toastlar"></div>
+</div>
+<script>
+"use strict";
+var OYUN_NO = 3, OYUN_ADI = "BÜYÜK RİSK 3", DEPO_ON = "buyukrisk3", VERI_SURUM = 2;
+/* ================================================================
+   BÜYÜK RİSK — VERİ
+   ================================================================ */
+var VARSAYILAN_KATEGORILER = [{"id":"namaz","ad":"NAMAZ VE TEMİZLİK"},
+  {"id":"oruczekat","ad":"ORUÇ, ZEKÂT VE HAC"},
+  {"id":"dua","ad":"DUALAR VE ZİKİRLER"},
+  {"id":"kissalar","ad":"KUR'AN'DA KISSALAR"},
+  {"id":"sureler","ad":"KISA SURELER"},
+  {"id":"ahiret","ad":"AHİRET VE KIYAMET"},
+  {"id":"ehlibeyt","ad":"PEYGAMBERİN AİLESİ"},
+  {"id":"kavram","ad":"DİNÎ KAVRAMLAR"},
+  {"id":"mezhep","ad":"MEZHEPLER VE YORUMLAR"},
+  {"id":"toplum","ad":"AİLE VE TOPLUM AHLAKI"},
+  {"id":"turkislam","ad":"TÜRKLER VE İSLAM"},
+  {"id":"camiler","ad":"CAMİLER VE KUTSAL MEKÂNLAR"},
+  {"id":"sahabe","ad":"SAHÂBÎLER"},
+  {"id":"baskentler","ad":"MÜSLÜMAN BAŞKENTLER"},
+  {"id":"cografya","ad":"COĞRAFYA"}];
+var PUANLAR = [200, 300, 400, 500, 600];
+function seviyeAd(p) { return p >= 500 ? "ZOR" : "ORTA"; }
+var HARFLER = ["A", "B", "C", "D"];
+var TAKIM_RENK = [
+  { hex: "#37d6ff", rgb: "55,214,255" }, { hex: "#ff4f7b", rgb: "255,79,123" }, { hex: "#9a8cff", rgb: "154,140,255" }, { hex: "#3ddc97", rgb: "61,220,151" },
+  { hex: "#ffb547", rgb: "255,181,71" }, { hex: "#4d8dff", rgb: "77,141,255" }, { hex: "#dfe3ea", rgb: "223,227,234" }, { hex: "#c6ef4b", rgb: "198,239,75" },
+  { hex: "#ff7a45", rgb: "255,122,69" }, { hex: "#c77dff", rgb: "199,125,255" }, { hex: "#1fc8b4", rgb: "31,200,180" }, { hex: "#ffe066", rgb: "255,224,102" },
+  { hex: "#ff8fcf", rgb: "255,143,207" }, { hex: "#8fbfff", rgb: "143,191,255" }, { hex: "#d4a373", rgb: "212,163,115" }
+];
+var VARSAYILAN_TAKIM_AD = []; for (var _g = 1; _g <= 15; _g++) VARSAYILAN_TAKIM_AD.push(_g + ". GRUP");
+var VARSAYILAN_AYAR = { takimSayi: 4, riskli: 1, joker: true, ceza: true, sure: 60, katlar: ["namaz","kissalar","ahiret","sahabe"], ses: true };
+var TUR_SAYISI = 2;
+/* kategori: inanc */
+var VARSAYILAN_SORULAR = [{"kat":"namaz","puan":200,"soru":"Rekât sayısı üç olan farz namaz hangisidir?","siklar":["Sabah namazı","Öğle namazı","Akşam namazı","Yatsı namazı"],"dogru":2,"id":"t1"},
+{"kat":"namaz","puan":200,"soru":"Cuma namazı hangi namazın vaktinde kılınır?","siklar":["Öğle namazı","Sabah namazı","İkindi namazı","Akşam namazı"],"dogru":0,"id":"t2"},
+{"kat":"namaz","puan":200,"soru":"Güneş doğmadan önce, tan yerinin ağarmasıyla vakti giren farz namaz hangisidir?","siklar":["Yatsı namazı","Akşam namazı","İkindi namazı","Sabah namazı"],"dogru":3,"id":"t3"},
+{"kat":"namaz","puan":200,"soru":"Namazdan, başı önce sağa sonra sola çevirerek çıkılmasına ne ad verilir?","siklar":["Kamet getirmek","Selam vermek","Tekbir almak","Kunut okumak"],"dogru":1,"id":"t4"},
+{"kat":"namaz","puan":300,"soru":"Bedende, elbisede veya namaz kılınan yerde bulunan ve dinen pis sayılan maddi kirlere ne ad verilir?","siklar":["Hades","Necaset","İstibra","Mekruh"],"dogru":1,"id":"t5"},
+{"kat":"namaz","puan":300,"soru":"Bir nimete kavuşan veya bir sıkıntıdan kurtulan kişinin Allah'a hamd için yaptığı secdeye ne ad verilir?","siklar":["Tilavet secdesi","Sehiv secdesi","Namaz secdesi","Şükür secdesi"],"dogru":3,"id":"t6"},
+{"kat":"namaz","puan":300,"soru":"Hanefî mezhebine göre abdestin kaç farzı vardır?","siklar":["4","3","6","7"],"dogru":0,"id":"t7"},
+{"kat":"namaz","puan":300,"soru":"Vaktinde kılınamayan bir farz namazın vakti çıktıktan sonra kılınmasına ne ad verilir?","siklar":["Edâ","İade","Kaza","Kasr"],"dogru":2,"id":"t8"},
+{"kat":"namaz","puan":400,"soru":"Hanefî mezhebine göre tilavet secdesinin hükmü nedir?","siklar":["Farz","Sünnet","Müstehap","Vacip"],"dogru":3,"id":"t9"},
+{"kat":"namaz","puan":400,"soru":"Cenaze namazında toplam kaç tekbir alınır?","siklar":["3","4","5","7"],"dogru":1,"id":"t10"},
+{"kat":"namaz","puan":400,"soru":"Hanefî mezhebine göre teravih namazı kaç rekâttır?","siklar":["8","10","20","12"],"dogru":2,"id":"t11"},
+{"kat":"namaz","puan":400,"soru":"Abdestsizlik veya cünüplük gibi abdest ya da gusül almayı gerektiren manevi kirliliğe ne ad verilir?","siklar":["Hades","Necaset","İstinca","İstibra"],"dogru":0,"id":"t12"},
+{"kat":"namaz","puan":500,"soru":"Hanefî mezhebine göre aşağıdakilerden hangisi namazın vaciplerindendir?","siklar":["Fâtiha suresini okumak","Rükû etmek","Secde etmek","Kıyamda durmak"],"dogru":0,"id":"t13"},
+{"kat":"namaz","puan":500,"soru":"Hanefî mezhebine göre aşağıdakilerden hangisi namazın sünnetlerindendir?","siklar":["Fâtiha suresini okumak","Son oturuşta oturmak","Rükû tesbihlerini söylemek","Secde etmek"],"dogru":2,"id":"t14"},
+{"kat":"namaz","puan":500,"soru":"Hanefî mezhebine göre teyemmümün farzları hangileridir?","siklar":["Niyet ve tertip","Niyet ve iki darp","Besmele ve mesh","Su aramak ve niyet"],"dogru":1,"id":"t15"},
+{"kat":"namaz","puan":500,"soru":"Bayram namazında iftitah ve rükû tekbirleri dışında fazladan alınan tekbirlere ne ad verilir?","siklar":["Teşrik tekbirleri","İntikal tekbirleri","Tahrîme tekbirleri","Zevâid tekbirleri"],"dogru":3,"id":"t16"},
+{"kat":"namaz","puan":600,"soru":"Hanefî mezhebine göre kazaya kalmış namazı altı vakitten az olduğu için kazalar arasında sıraya uyması gereken kişiye ne denir?","siklar":["Mesbûk","Sâhib-i tertip","Lâhık","Ma'zur"],"dogru":1,"id":"t17"},
+{"kat":"namaz","puan":600,"soru":"Cemaatle kılınan namazda imama birinci rekâttan sonra yetişen kişiye ne ad verilir?","siklar":["Lâhık","Müdrik","Münferid","Mesbûk"],"dogru":3,"id":"t18"},
+{"kat":"namaz","puan":600,"soru":"Hanefî mezhebine göre özür sahibi (ma'zur) kişinin aldığı abdest ne zaman bozulmuş sayılır?","siklar":["Namaz vaktinin çıkmasıyla","Bir namaz kılınınca","Yirmi dört saat geçince","Güneş batınca"],"dogru":0,"id":"t19"},
+{"kat":"namaz","puan":600,"soru":"Hanefî mezhebine göre Kur'an-ı Kerim'de tilavet secdesi gerektiren kaç ayet vardır?","siklar":["10","12","14","15"],"dogru":2,"id":"t20"},
+{"kat":"oruczekat","puan":200,"soru":"Ramazan ayında oruç tutmanın dinî hükmü nedir?","siklar":["Vacip","Sünnet","Müstehap","Farz"],"dogru":3,"id":"t21"},
+{"kat":"oruczekat","puan":200,"soru":"Hac, şartlarını taşıyan Müslümana ömründe kaç kez farzdır?","siklar":["İki kez","Bir kez","Üç kez","Her yıl"],"dogru":1,"id":"t22"},
+{"kat":"oruczekat","puan":200,"soru":"Yeme, içme ve orucu bozan şeylerden uzak durmanın başladığı vakte ne ad verilir?","siklar":["İmsak","İftar","Kuşluk","İşrak"],"dogru":0,"id":"t23"},
+{"kat":"oruczekat","puan":200,"soru":"Kur'an'da sıkça geçen, Allah rızası için malı ihtiyaç sahiplerine harcamayı ifade eden kavram hangisidir?","siklar":["İsraf","İhtikâr","İnfak","İktisat"],"dogru":2,"id":"t24"},
+{"kat":"oruczekat","puan":300,"soru":"Toprak ürünlerinden verilen zekâta ne ad verilir?","siklar":["Haraç","Cizye","Öşür","Fitre"],"dogru":2,"id":"t25"},
+{"kat":"oruczekat","puan":300,"soru":"Kadir suresine göre Kadir Gecesi kaç aydan daha hayırlıdır?","siklar":["Bin ay","Yüz ay","Kırk ay","Yetmiş ay"],"dogru":0,"id":"t26"},
+{"kat":"oruczekat","puan":300,"soru":"Çok yaşlılık veya iyileşme ümidi olmayan hastalık yüzünden oruç tutamayanın her gün için ödediği bedele ne ad verilir?","siklar":["Kefaret","Fidye","Fitre","Adak"],"dogru":1,"id":"t27"},
+{"kat":"oruczekat","puan":300,"soru":"Aşağıdakilerden hangisi ihram yasaklarındandır?","siklar":["Telbiye getirmek","Kur'an okumak","Namaz kılmak","Güzel koku sürünmek"],"dogru":3,"id":"t28"},
+{"kat":"oruczekat","puan":400,"soru":"Kişinin 'Şu işim olursa Allah rızası için kurban keseceğim' diyerek kendine vacip kıldığı kurbana ne ad verilir?","siklar":["Adak kurbanı","Akîka kurbanı","Udhiye kurbanı","Şükür kurbanı"],"dogru":0,"id":"t29"},
+{"kat":"oruczekat","puan":400,"soru":"Hanefî mezhebine göre aşağıdakilerden hangisi orucu bozmaz?","siklar":["Bilerek su içmek","Sigara içmek","Misvak kullanmak","Kasten ağız dolusu kusmak"],"dogru":2,"id":"t30"},
+{"kat":"oruczekat","puan":400,"soru":"Hac veya umrede saçları tıraş ederek ya da kısaltarak ihramdan çıkmaya ne ad verilir?","siklar":["Iztıbâ","Remel","İfâza","Tahallül"],"dogru":3,"id":"t31"},
+{"kat":"oruczekat","puan":400,"soru":"Hanefî mezhebine göre sadaka-i fıtrın hükmü nedir?","siklar":["Farz","Vacip","Sünnet","Müstehap"],"dogru":1,"id":"t32"},
+{"kat":"oruczekat","puan":500,"soru":"Hanefî mezhebine göre Ramazan orucunu kasten bozan kişi, kefaret olarak kaç gün ara vermeden oruç tutar?","siklar":["30","60","40","90"],"dogru":1,"id":"t33"},
+{"kat":"oruczekat","puan":500,"soru":"Hanefî mezhebine göre hangisi orucu bozar ve yalnızca kaza gerektirir?","siklar":["Unutarak su içmek","Göze sürme çekmek","Gusül abdesti almak","Abdestte boğaza istemeden su kaçması"],"dogru":3,"id":"t34"},
+{"kat":"oruczekat","puan":500,"soru":"Koyun ve keçide zekât nisabı en az kaç hayvandır?","siklar":["5","20","40","30"],"dogru":2,"id":"t35"},
+{"kat":"oruczekat","puan":500,"soru":"Hac aylarında önce umre yapıp ihramdan çıkan ve aynı yıl ayrıca hac için ihrama giren kişinin haccına ne denir?","siklar":["Temettu haccı","Kırân haccı","İfrad haccı","Bedel haccı"],"dogru":0,"id":"t36"},
+{"kat":"oruczekat","puan":600,"soru":"Tavafın ilk üç şavtında erkeklerin omuzlarını silkerek kısa adımlarla çalımlı yürümesine ne ad verilir?","siklar":["Iztıbâ","Hervele","Remel","İstilâm"],"dogru":2,"id":"t37"},
+{"kat":"oruczekat","puan":600,"soru":"Diyanet İşleri Başkanlığı'nın esas aldığı ölçüye göre altında zekât nisabı ne kadardır?","siklar":["80,18 gram","85 gram","96 gram","200 gram"],"dogru":0,"id":"t38"},
+{"kat":"oruczekat","puan":600,"soru":"Her kamerî ayın 13, 14 ve 15. günlerinde tutulan nafile oruçlara ne ad verilir?","siklar":["Eyyâm-ı teşrîk","Eyyâm-ı bîd","Eyyâm-ı ma'lûmât","Eyyâm-ı nahr"],"dogru":1,"id":"t39"},
+{"kat":"oruczekat","puan":600,"soru":"Hanefî mezhebine göre yağmur veya kaynak suyuyla, masrafsız sulanan topraktan elde edilen ürünün zekât oranı nedir?","siklar":["Yirmide bir","Kırkta bir","Otuzda bir","Onda bir"],"dogru":3,"id":"t40"},
+{"kat":"dua","puan":200,"soru":"'Bismillâhirrahmânirrahîm' demeye ne ad verilir?","siklar":["Besmele","Hamdele","Salvele","Tekbir"],"dogru":0,"id":"t41"},
+{"kat":"dua","puan":200,"soru":"'Elhamdülillah' diyerek Allah'a hamd etmeye ne ad verilir?","siklar":["Besmele","Tesbih","Hamdele","Tekbir"],"dogru":2,"id":"t42"},
+{"kat":"dua","puan":200,"soru":"Allah'tan günahlarının bağışlanmasını dilemek için 'Estağfirullah' demeye ne ad verilir?","siklar":["İstiâze","İstiğfar","İstişare","İstikamet"],"dogru":1,"id":"t43"},
+{"kat":"dua","puan":200,"soru":"Farz namazlardan sonra 'Sübhânallah', 'Elhamdülillah' ve 'Allahu ekber'in otuz üçer kez söylenmesine ne ad verilir?","siklar":["Telbiye","Kunut","Kamet","Tesbihat"],"dogru":3,"id":"t44"},
+{"kat":"dua","puan":300,"soru":"Namazda iftitah tekbirinden sonra ilk okunan dua hangisidir?","siklar":["Ettehiyyâtü","Rabbenâ âtinâ","Allahümme bârik","Sübhâneke"],"dogru":3,"id":"t45"},
+{"kat":"dua","puan":300,"soru":"Namazdaki her oturuşta (ka'dede) okunan dua hangisidir?","siklar":["Sübhâneke","Ettehiyyâtü","Kunut duaları","Rabbenâğfirlî"],"dogru":1,"id":"t46"},
+{"kat":"dua","puan":300,"soru":"Peygamberimize salât ve selam getirmeye ne ad verilir?","siklar":["Hamdele","Hasbele","Salvele","Besmele"],"dogru":2,"id":"t47"},
+{"kat":"dua","puan":300,"soru":"'Eşhedü en lâ ilâhe illallah ve eşhedü enne Muhammeden abdühû ve rasûlüh' cümlesine ne ad verilir?","siklar":["Kelime-i şehadet","Kelime-i tevhid","Kelime-i temcid","Kelime-i istiğfar"],"dogru":0,"id":"t48"},
+{"kat":"dua","puan":400,"soru":"Namazın son oturuşunda Peygamberimiz için okunan salavat duaları hangileridir?","siklar":["Rabbenâ âtinâ ve Rabbenâğfirlî","Allahümme salli ve Allahümme bârik","Sübhâneke ve Ettehiyyâtü","Kunut duaları"],"dogru":1,"id":"t49"},
+{"kat":"dua","puan":400,"soru":"Hanefî mezhebine göre arefe günü sabahından bayramın dördüncü günü ikindisine kadar farzlardan sonra getirilen tekbire ne ad verilir?","siklar":["İftitah tekbiri","Zevâid tekbiri","İntikal tekbiri","Teşrik tekbiri"],"dogru":3,"id":"t50"},
+{"kat":"dua","puan":400,"soru":"'Lâ ilâhe illâ ente sübhâneke innî küntü mine'z-zâlimîn' duası Kur'an'da hangi peygambere aittir?","siklar":["Hz. Yûnus","Hz. Eyyûb","Hz. Nûh","Hz. Lût"],"dogru":0,"id":"t51"},
+{"kat":"dua","puan":400,"soru":"Hadiste 'ibadetin özü' olarak nitelenen amel hangisidir?","siklar":["Oruç","Sadaka","Dua","Tefekkür"],"dogru":2,"id":"t52"},
+{"kat":"dua","puan":500,"soru":"'Rabbenâ âtinâ fi'd-dünyâ haseneten ve fi'l-âhireti haseneten...' duası hangi surede yer alır?","siklar":["Âl-i İmrân","Nisâ","Bakara","A'râf"],"dogru":2,"id":"t53"},
+{"kat":"dua","puan":500,"soru":"'Rabbenağfir lî ve li-vâlideyye ve li'l-mü'minîne yevme yekûmü'l-hisâb' duası Kur'an'da kime aittir?","siklar":["Hz. İbrâhim","Hz. Nûh","Hz. Mûsâ","Hz. Süleyman"],"dogru":0,"id":"t54"},
+{"kat":"dua","puan":500,"soru":"'Rabbi'şrah lî sadrî' (Rabbim, göğsümü genişlet) duası Kur'an'da hangi peygambere aittir?","siklar":["Hz. Hârûn","Hz. Dâvûd","Hz. Yûsuf","Hz. Mûsâ"],"dogru":3,"id":"t55"},
+{"kat":"dua","puan":500,"soru":"'Hasbünallâh ve ni'me'l-vekîl' demeye ne ad verilir?","siklar":["Havkale","Hasbele","Hamdele","Tehlil"],"dogru":1,"id":"t56"},
+{"kat":"dua","puan":600,"soru":"'Rabbenâ zalemnâ enfüsenâ...' (Rabbimiz, biz kendimize zulmettik) duası Kur'an'da kime aittir?","siklar":["Hz. İbrâhim ile Hz. İsmail","Hz. Mûsâ ile Hz. Hârûn","Hz. Zekeriyyâ ile eşi","Hz. Âdem ile Hz. Havva"],"dogru":3,"id":"t57"},
+{"kat":"dua","puan":600,"soru":"'Rabbi lâ tezernî ferden ve ente hayru'l-vârisîn' duası Kur'an'da hangi peygambere aittir?","siklar":["Hz. İbrâhim","Hz. Zekeriyyâ","Hz. Yakûb","Hz. İshak"],"dogru":1,"id":"t58"},
+{"kat":"dua","puan":600,"soru":"Bir musibet veya ölüm haberi karşısında 'İnnâ lillâh ve innâ ileyhi râciûn' demeye ne ad verilir?","siklar":["İstiâze","Havkale","İstircâ","Hasbele"],"dogru":2,"id":"t59"},
+{"kat":"dua","puan":600,"soru":"Hanefî mezhebine göre vitir namazında kunut duaları ne zaman okunur?","siklar":["Üçüncü rekâtta rükûdan önce","Üçüncü rekâtta rükûdan sonra","İkinci rekâtta rükûdan önce","Son oturuşta selamdan önce"],"dogru":0,"id":"t60"},
+{"kat":"kissalar","puan":200,"soru":"Ashâb-ı Kehf kıssasında, inançlarını korumak için zalim yöneticiden kaçan gençler nereye sığınmıştır?","siklar":["Bir mağaraya","Bir gemiye","Bir kaleye","Bir adaya"],"dogru":0,"id":"t61"},
+{"kat":"kissalar","puan":200,"soru":"Hz. Süleyman'a Sebe ülkesinden ve onu yöneten kadın hükümdardan haber getiren kuş hangisidir?","siklar":["Güvercin","Karga","Hüdhüd","Kartal"],"dogru":2,"id":"t62"},
+{"kat":"kissalar","puan":200,"soru":"Neml suresine göre Hz. Süleyman'ın ordusu yaklaşırken türdeşlerini yuvalarına girmeleri için uyaran hayvan hangisidir?","siklar":["Arı","Karınca","Örümcek","Çekirge"],"dogru":1,"id":"t63"},
+{"kat":"kissalar","puan":200,"soru":"Yûsuf suresine göre Hz. Yûsuf'un kardeşleri onu yanlarından uzaklaştırdıktan sonra babalarına onu hangi hayvanın yediğini söylemiştir?","siklar":["Aslan","Yılan","Ayı","Kurt"],"dogru":3,"id":"t64"},
+{"kat":"kissalar","puan":300,"soru":"Mâide suresine göre Hz. Âdem'in oğullarından biri kardeşini öldürünce, cesedi nasıl gömeceğini ona hangi hayvan göstermiştir?","siklar":["Kartal","Güvercin","Karga","Baykuş"],"dogru":2,"id":"t65"},
+{"kat":"kissalar","puan":300,"soru":"Kasas suresine göre Firavun'un, Hz. Mûsâ'nın ilahına çıkmak için kendisine yüksek bir kule yapmasını emrettiği yardımcısı kimdir?","siklar":["Hâmân","Kârûn","Sâmirî","Câlût"],"dogru":0,"id":"t66"},
+{"kat":"kissalar","puan":300,"soru":"Meryem suresine göre doğum sancısı Hz. Meryem'i hangi ağacın gövdesine sevk etmiştir?","siklar":["Zeytin ağacı","Hurma ağacı","İncir ağacı","Sedir ağacı"],"dogru":1,"id":"t67"},
+{"kat":"kissalar","puan":300,"soru":"Kasas suresine göre servetiyle şımarıp kavmine karşı böbürlenen Kârûn'un sonu nasıl olmuştur?","siklar":["Denizde boğuldu","Üzerine taş yağdı","Rüzgârla helak oldu","Sarayıyla yere batırıldı"],"dogru":3,"id":"t68"},
+{"kat":"kissalar","puan":400,"soru":"Hz. Yûsuf çocukken gördüğü rüyada, güneş ve ayla birlikte kaç yıldızın kendisine secde ettiğini görmüştür?","siklar":["On bir","Yedi","On iki","Dokuz"],"dogru":0,"id":"t69"},
+{"kat":"kissalar","puan":400,"soru":"Hz. Yûsuf'un yorumladığı Mısır hükümdarının rüyasında yedi semiz ineği ne yemektedir?","siklar":["Yedi aslan","Yedi kurt","Yedi zayıf inek","Yedi kartal"],"dogru":2,"id":"t70"},
+{"kat":"kissalar","puan":400,"soru":"Lokmân suresine göre Lokman, “büyük bir zulüm” olduğunu söyleyerek oğlunu neden sakındırmıştır?","siklar":["Yalan söylemekten","Allah'a şirk koşmaktan","Cimrilik etmekten","Haset etmekten"],"dogru":1,"id":"t71"},
+{"kat":"kissalar","puan":400,"soru":"Neml suresine göre hüdhüd, Sebe halkını Allah'ı bırakıp neye secde ederken bulduğunu haber vermiştir?","siklar":["Aya","Ateşe","Yıldızlara","Güneşe"],"dogru":3,"id":"t72"},
+{"kat":"kissalar","puan":500,"soru":"Kehf suresine göre Zülkarneyn, Ye'cûc ve Me'cûc'e karşı yaptığı seddi hangi malzemelerle yapmıştır?","siklar":["Demir kütleleri ve erimiş bakır","Taş ve kireç","Ağaç ve çamur","Altın ve gümüş"],"dogru":0,"id":"t73"},
+{"kat":"kissalar","puan":500,"soru":"Kehf suresine göre Hz. Mûsâ'nın yol arkadaşı olan salih kul, yıkılmak üzere olan duvarı neden onarmıştır?","siklar":["Köy halkı ücret verdiği için","Duvar bir mescide ait olduğu için","Altında yetimlere ait hazine olduğu için","Hz. Mûsâ bunu istediği için"],"dogru":2,"id":"t74"},
+{"kat":"kissalar","puan":500,"soru":"Sâd suresine göre ağır sıkıntı içindeki Hz. Eyyûb'a ayağını yere vurması emredilince orada ne bulunmuştur?","siklar":["Bir hazine sandığı","Yıkanıp içeceği serin su","Meyve veren bir ağaç","Kurban edilecek bir koç"],"dogru":1,"id":"t75"},
+{"kat":"kissalar","puan":500,"soru":"Yûnus suresine göre denizde boğulan Firavun'un bedeni hakkında ne bildirilmiştir?","siklar":["Denizin dibinde kalacağı","Göğe kaldırılacağı","Yere batırılacağı","İbret olsun diye kurtarılacağı"],"dogru":3,"id":"t76"},
+{"kat":"kissalar","puan":600,"soru":"Kehf suresine göre Hz. Mûsâ, salih kulla buluşacağı yere geldiğini hangi olayla anlamıştır?","siklar":["Bir kuşun yol göstermesiyle","Azık balığın denize gitmesiyle","Uzakta bir ateş görmesiyle","Gördüğü bir rüyayla"],"dogru":1,"id":"t77"},
+{"kat":"kissalar","puan":600,"soru":"Sebe suresine göre Hz. Süleyman'ın vefat ettiğini cinlere fark ettiren nedir?","siklar":["Hüdhüd'ün haber vermesi","Tahtının sarsılması","Rüzgârın dinmesi","Asasını yiyen bir kurt"],"dogru":3,"id":"t78"},
+{"kat":"kissalar","puan":600,"soru":"Kehf suresi 25. ayette Ashâb-ı Kehf'in mağarada kaldığı süre toplam kaç yıl olarak bildirilir?","siklar":["309","300","319","330"],"dogru":0,"id":"t79"},
+{"kat":"kissalar","puan":600,"soru":"Hâkka suresine göre Âd kavmini helak eden dondurucu ve şiddetli rüzgâr ne kadar sürmüştür?","siklar":["Üç gün","Kırk gün","Yedi gece sekiz gün","Bir gece"],"dogru":2,"id":"t80"},
+{"kat":"sureler","puan":200,"soru":"Nâs suresinin adı ne anlama gelir?","siklar":["Cinler","İnsanlar","Melekler","Sabah vakti"],"dogru":1,"id":"t81"},
+{"kat":"sureler","puan":200,"soru":"“Sizin dininiz size, benim dinim de bana.” ayetiyle biten sure hangisidir?","siklar":["Kâfirûn","Nasr","Kureyş","Mâûn"],"dogru":0,"id":"t82"},
+{"kat":"sureler","puan":200,"soru":"Tebbet suresinde adı geçerek kınanan, Peygamberimizin azılı düşmanı kimdir?","siklar":["Ebû Cehil","Ümeyye b. Halef","Ebû Leheb","Velîd b. Muğîre"],"dogru":2,"id":"t83"},
+{"kat":"sureler","puan":200,"soru":"Fîl suresine göre Ebrehe'nin ordusunun üzerine sürü sürü gönderilen kuşlara ne ad verilir?","siklar":["Hüdhüd","Ankâ","Hümâ","Ebâbîl"],"dogru":3,"id":"t84"},
+{"kat":"sureler","puan":300,"soru":"Kevser suresinde, verilen bol nimete karşılık Peygamberimize ne yapması emredilir?","siklar":["Namaz kılması ve kurban kesmesi","Oruç tutması ve zekât vermesi","Hacca gitmesi ve dua etmesi","Sabretmesi ve affetmesi"],"dogru":0,"id":"t85"},
+{"kat":"sureler","puan":300,"soru":"Kureyş suresinde Kureyşlilere hatırlatılan ticaret yolculukları hangileridir?","siklar":["Hac ve umre yolculukları","Hicret yolculukları","Kış ve yaz yolculukları","Savaş seferleri"],"dogru":2,"id":"t86"},
+{"kat":"sureler","puan":300,"soru":"Tekâsür suresinin adı ne anlama gelir?","siklar":["Kervan","Çoklukla övünme","Kuşluk vakti","Zaman"],"dogru":1,"id":"t87"},
+{"kat":"sureler","puan":300,"soru":"“Şüphesiz güçlükle beraber bir kolaylık vardır.” ayeti hangi surede yer alır?","siklar":["Asr","Duhâ","Tîn","İnşirah"],"dogru":3,"id":"t88"},
+{"kat":"sureler","puan":400,"soru":"Felak suresinin adı ne anlama gelir?","siklar":["Sabahın aydınlığı","Gecenin karanlığı","Yıldızlar","Sığınma"],"dogru":0,"id":"t89"},
+{"kat":"sureler","puan":400,"soru":"Alak suresinin ilk ayetlerine göre Allah insana neyle öğretmiştir?","siklar":["Rüyayla","Kalemle","Sesle","İşaretle"],"dogru":1,"id":"t90"},
+{"kat":"sureler","puan":400,"soru":"Mâûn suresine adını veren “mâûn” kelimesi ne anlama gelir?","siklar":["Gösteriş","Cimrilik","Yalanlama","En küçük yardım"],"dogru":3,"id":"t91"},
+{"kat":"sureler","puan":400,"soru":"“Kim zerre ağırlığınca bir hayır işlerse onu görür.” ayeti hangi surededir?","siklar":["Kâria","Tekâsür","Zilzâl","Âdiyât"],"dogru":2,"id":"t92"},
+{"kat":"sureler","puan":500,"soru":"Tebbet suresinde, kınanan kişinin karısı hangi nitelemeyle anılır?","siklar":["Kıskanç kadın","Odun hamalı","Su taşıyıcısı","Yalancı kadın"],"dogru":1,"id":"t93"},
+{"kat":"sureler","puan":500,"soru":"“Biz insanı en güzel biçimde yarattık.” ayeti hangi surededir?","siklar":["Tîn","Asr","Beled","Kadr"],"dogru":0,"id":"t94"},
+{"kat":"sureler","puan":500,"soru":"“Rabbin seni terk etmedi, sana darılmadı da.” ayeti hangi surededir?","siklar":["İnşirah","Kevser","Alak","Duhâ"],"dogru":3,"id":"t95"},
+{"kat":"sureler","puan":500,"soru":"Kureyş suresine göre Kâbe'nin Rabbi, Kureyşlilere hangi nimetleri vermiştir?","siklar":["Mal ve evlat vermiştir","Su ve gölge vermiştir","Açlıktan doyurup korkudan emin kılmıştır","Zafer ve ganimet vermiştir"],"dogru":2,"id":"t96"},
+{"kat":"sureler","puan":600,"soru":"Kevser suresinde Peygamberimize buğzeden kişi nasıl nitelenir?","siklar":["Soyu kesik (ebter)","Yolunu şaşırmış (dâll)","Kalbi mühürlü","Gösteriş yapan"],"dogru":0,"id":"t97"},
+{"kat":"sureler","puan":600,"soru":"Aşağıdaki surelerden hangisi Medenîdir?","siklar":["Kureyş","Kâfirûn","Fîl","Nasr"],"dogru":3,"id":"t98"},
+{"kat":"sureler","puan":600,"soru":"Kur'an'ın özünü içerdiği için Fâtiha suresine verilen adlardan biri hangisidir?","siklar":["Kalbü'l-Kur'ân","Ümmü'l-Kitâb","Arûsü'l-Kur'ân","Senâmü'l-Kur'ân"],"dogru":1,"id":"t99"},
+{"kat":"sureler","puan":600,"soru":"Nasr suresinde, Allah'ın yardımı ve fetih gelince Peygamberimize ne yapması emredilir?","siklar":["Ganimeti paylaştırması","Yeni bir sefere çıkması","Hamd ile tesbih edip istiğfar etmesi","Hemen hacca gitmesi"],"dogru":2,"id":"t100"},
+{"kat":"ahiret","puan":200,"soru":"Kur'an'a göre kıyametin kopacağı zamanı kim bilir?","siklar":["Melekler","Yalnızca Allah","Peygamberler","Âlimler"],"dogru":1,"id":"t101"},
+{"kat":"ahiret","puan":200,"soru":"Kişinin dünyada yaptığı bütün iyi ve kötü işlerin kaydedildiği kitaba ne ad verilir?","siklar":["Amel defteri","Levh-i mahfûz","Mushaf","Sahife"],"dogru":0,"id":"t102"},
+{"kat":"ahiret","puan":200,"soru":"Allah'ın dilemesiyle evrendeki düzenin bozulup bütün canlıların ölmesine ne ad verilir?","siklar":["Haşir","Ba's","Mîzan","Kıyamet"],"dogru":3,"id":"t103"},
+{"kat":"ahiret","puan":200,"soru":"Kur'an'da geçen cennet isimlerinden biri hangisidir?","siklar":["Sakar","Seîr","Firdevs","Cahîm"],"dogru":2,"id":"t104"},
+{"kat":"ahiret","puan":300,"soru":"Kur'an'a göre amel defteri hangi tarafından verilenler kurtuluşa erenlerdir?","siklar":["Sağ tarafından","Sol tarafından","Arkasından","Başının üstünden"],"dogru":0,"id":"t105"},
+{"kat":"ahiret","puan":300,"soru":"Sahih hadislerde kıyametin büyük alametlerinden sayılan olay hangisidir?","siklar":["Kuyruklu yıldız görülmesi","Ay'ın tutulması","Kutup buzlarının erimesi","Güneşin batıdan doğması"],"dogru":3,"id":"t106"},
+{"kat":"ahiret","puan":300,"soru":"Hesap gününe inanan bir gencin aşağıdaki tutumlardan hangisini göstermesi beklenir?","siklar":["Kimseye hesap vermemeyi","Davranışlarının sorumluluğunu almayı","Yalnızca çıkarını gözetmeyi","Kul hakkını önemsememeyi"],"dogru":1,"id":"t107"},
+{"kat":"ahiret","puan":300,"soru":"Fâtiha suresinde geçen “Yevmü'd-dîn” ifadesi ne anlama gelir?","siklar":["Bayram günü","Cuma günü","Hesap ve ceza günü","Arefe günü"],"dogru":2,"id":"t108"},
+{"kat":"ahiret","puan":400,"soru":"Neml suresine göre kıyamete yakın yerden çıkarılıp insanlara konuşacak olan canlıya ne ad verilir?","siklar":["Burak","Ankâ","Hüdhüd","Dâbbetü'l-arz"],"dogru":3,"id":"t109"},
+{"kat":"ahiret","puan":400,"soru":"Sahih hadislerde ahir zamanda çıkıp büyük fitne çıkaracağı ve tek gözlü olduğu bildirilen kişiye ne ad verilir?","siklar":["Deccal","Mehdî","Sâmirî","Nemrut"],"dogru":0,"id":"t110"},
+{"kat":"ahiret","puan":400,"soru":"Zuhruf suresine göre cehennem ehlinin seslendiği, cehennemin bekçisi olan melek kimdir?","siklar":["Rıdvan","Hârût","Mâlik","Mârût"],"dogru":2,"id":"t111"},
+{"kat":"ahiret","puan":400,"soru":"Sahih hadislere göre kıyametten önce gökten inecek olan peygamber kimdir?","siklar":["Hz. İdris","Hz. İsa","Hz. İlyas","Hz. Yahyâ"],"dogru":1,"id":"t112"},
+{"kat":"ahiret","puan":500,"soru":"Genel kabule göre ahiret aşamalarının doğru sıralaması hangisidir?","siklar":["Ba's – Haşir – Mîzan – Sırat","Haşir – Ba's – Sırat – Mîzan","Mîzan – Ba's – Haşir – Sırat","Ba's – Sırat – Haşir – Mîzan"],"dogru":0,"id":"t113"},
+{"kat":"ahiret","puan":500,"soru":"Zümer suresi 68. ayette sûra kaç kez üfleneceği bildirilir?","siklar":["Bir","Üç","İki","Yedi"],"dogru":2,"id":"t114"},
+{"kat":"ahiret","puan":500,"soru":"Sahih hadise göre cennette yalnızca oruç tutanların gireceği kapının adı nedir?","siklar":["Kevser","Selsebîl","Tesnîm","Reyyân"],"dogru":3,"id":"t115"},
+{"kat":"ahiret","puan":500,"soru":"Hümeze suresine göre mal yığıp sayan ve insanları arkadan çekiştirenler cehennemin hangi bölümüne atılacaktır?","siklar":["Sakar","Hutame","Lezâ","Hâviye"],"dogru":1,"id":"t116"},
+{"kat":"ahiret","puan":600,"soru":"Enbiyâ suresi 47. ayete göre kıyamet günü kurulacak teraziler nasıl nitelenir?","siklar":["Altın teraziler","Nur teraziler","Adalet terazileri","Gizli teraziler"],"dogru":2,"id":"t117"},
+{"kat":"ahiret","puan":600,"soru":"İnşikak suresine göre amel defteri arkasından verilen kişi ne isteyecektir?","siklar":["Yok olup gitmeyi","Defterini okumayı","Sevinçle ailesine dönmeyi","Kolay bir hesabı"],"dogru":0,"id":"t118"},
+{"kat":"ahiret","puan":600,"soru":"Cibrîl hadisinde kıyametin alametlerinden biri olarak hangisi sayılır?","siklar":["Denizlerin kaynaması","Dağların yürütülmesi","Yıldızların dökülmesi","Çobanların yüksek bina yarışı"],"dogru":3,"id":"t119"},
+{"kat":"ahiret","puan":600,"soru":"Kâria suresinde kıyamet günü insanlar neye benzetilir?","siklar":["Dağılmış yünlere","Yayılmış pervanelere","Kırılmış çömleklere","Kuru yapraklara"],"dogru":1,"id":"t120"},
+{"kat":"ehlibeyt","puan":200,"soru":"“Ehl-i beyt” kavramı genel olarak ne anlama gelir?","siklar":["Peygamberimizin ev halkı","Mekke'den hicret eden Müslümanlar","Medine'deki ilk Müslümanlar","Peygamberimizin vahiy kâtipleri"],"dogru":0,"id":"t121"},
+{"kat":"ehlibeyt","puan":200,"soru":"Peygamberimizin süt annesi Hz. Halime hangi kabileye mensuptur?","siklar":["Kureyş","Sakîf","Benî Sa'd","Gatafân"],"dogru":2,"id":"t122"},
+{"kat":"ehlibeyt","puan":200,"soru":"Hz. Ali, Peygamberimizin nesi olur?","siklar":["Dayısının oğlu","Amcasının oğlu","Halasının oğlu","Teyzesinin oğlu"],"dogru":1,"id":"t123"},
+{"kat":"ehlibeyt","puan":200,"soru":"Peygamberimizin eşlerine verilen ve “müminlerin anneleri” anlamına gelen unvan hangisidir?","siklar":["Ashâb-ı Suffe","Hulefâ-i Râşidîn","Aşere-i mübeşşere","Ümmehâtü'l-mü'minîn"],"dogru":3,"id":"t124"},
+{"kat":"ehlibeyt","puan":300,"soru":"Hz. Fâtıma'nın “parlak, nurlu yüzlü” anlamına gelen meşhur lakabı hangisidir?","siklar":["es-Sıddîka","el-Kübrâ","ez-Zehrâ","el-Humeyrâ"],"dogru":2,"id":"t125"},
+{"kat":"ehlibeyt","puan":300,"soru":"Peygamberimiz annesi Hz. Âmine'yi kaybettiğinde kaç yaşındaydı?","siklar":["6","2","10","12"],"dogru":0,"id":"t126"},
+{"kat":"ehlibeyt","puan":300,"soru":"Abbâsî Devleti'ni kuran hanedan, adını Peygamberimizin hangi amcasından alır?","siklar":["Hz. Hamza","Ebû Tâlib","Zübeyr b. Abdulmuttalib","Hz. Abbas"],"dogru":3,"id":"t127"},
+{"kat":"ehlibeyt","puan":300,"soru":"Genel kabule göre Peygamberimiz, Hz. Hatice ile evlendiğinde kaç yaşındaydı?","siklar":["20","25","30","40"],"dogru":1,"id":"t128"},
+{"kat":"ehlibeyt","puan":400,"soru":"Hz. Âmine'nin vefatında yanında bulunan ve küçük Muhammed'i Mekke'ye geri getiren dadısı kimdir?","siklar":["Hz. Halime","Fâtıma bint Esed","Süveybe","Ümmü Eymen"],"dogru":3,"id":"t129"},
+{"kat":"ehlibeyt","puan":400,"soru":"Peygamberimizin abasının altına alıp dua ettiği Hz. Ali, Hz. Fâtıma, Hz. Hasan ve Hz. Hüseyin'e topluca ne ad verilir?","siklar":["Muhâcirûn","Âl-i abâ (Ehl-i kisâ)","Ashâb-ı Bedir","Ensâr"],"dogru":1,"id":"t130"},
+{"kat":"ehlibeyt","puan":400,"soru":"Peygamberimizin dedesi Abdulmuttalib'in babası olan ve soyuna adını veren kişi kimdir?","siklar":["Hâşim","Kusay","Abdümenâf","Ümeyye"],"dogru":0,"id":"t131"},
+{"kat":"ehlibeyt","puan":400,"soru":"Genel kabule göre Peygamberimizin Hz. Hatice'den doğan ilk çocuğu kimdir?","siklar":["Hz. Zeyneb","Hz. Abdullah","Hz. Kāsım","Hz. Rukiye"],"dogru":2,"id":"t132"},
+{"kat":"ehlibeyt","puan":500,"soru":"Hz. Halime'nin kızı olup Peygamberimizin süt kardeşi olan ve ona dadılık eden kimdir?","siklar":["Ümmü Hânî","Şeymâ","Ümmü Fadl","Ümâme"],"dogru":1,"id":"t133"},
+{"kat":"ehlibeyt","puan":500,"soru":"“Ey ehl-i beyt! Allah sizden günahı gidermek ve sizi tertemiz yapmak ister.” anlamındaki tathîr ayeti hangi surededir?","siklar":["Nûr","Hucurât","Tahrîm","Ahzâb"],"dogru":3,"id":"t134"},
+{"kat":"ehlibeyt","puan":500,"soru":"Mekke'nin ileri gelenlerinden Ebû Süfyân'ın kızı olan Peygamberimizin eşi kimdir?","siklar":["Hz. Cüveyriye","Hz. Meymûne","Hz. Ümmü Habîbe","Hz. Sevde"],"dogru":2,"id":"t135"},
+{"kat":"ehlibeyt","puan":500,"soru":"Aşere-i mübeşşereden Hz. Zübeyr b. Avvâm'ın annesi olan Peygamberimizin halası kimdir?","siklar":["Hz. Safiyye","Hz. Ümmü Hânî","Hz. Fâtıma bint Esed","Hz. Ümmü Fadl"],"dogru":0,"id":"t136"},
+{"kat":"ehlibeyt","puan":600,"soru":"Kerbela'dan sağ kurtulan ve Hz. Hüseyin'in soyunu devam ettiren oğlu kimdir?","siklar":["Ali Ekber","Muhammed b. Hanefiyye","Ali Zeynelâbidîn","Kāsım b. Hasan"],"dogru":2,"id":"t137"},
+{"kat":"ehlibeyt","puan":600,"soru":"Yaygın kullanıma göre Hz. Hasan'ın soyundan gelenlere ne ad verilir?","siklar":["Şerif","Seyyid","Şeyh","Emîr"],"dogru":0,"id":"t138"},
+{"kat":"ehlibeyt","puan":600,"soru":"Hudeybiye'de sahabilerin tereddüdü üzerine Peygamberimize kurbanını kesip tıraş olmasını tavsiye eden eşi kimdir?","siklar":["Hz. Aişe","Hz. Ümmü Seleme","Hz. Hafsa","Hz. Zeyneb"],"dogru":1,"id":"t139"},
+{"kat":"ehlibeyt","puan":600,"soru":"Peygamberimizin annesi Hz. Âmine, Kureyş'in hangi koluna mensuptur?","siklar":["Hâşimoğulları","Ümeyyeoğulları","Mahzûmoğulları","Zühreoğulları"],"dogru":3,"id":"t140"},
+{"kat":"kavram","puan":200,"soru":"Allah'ın rızasını kazanmak amacıyla O'nun emirlerine uyarak yapılan söz ve davranışların genel adı nedir?","siklar":["Muâmelât","İbadet","Örf","Âdet"],"dogru":1,"id":"t141"},
+{"kat":"kavram","puan":200,"soru":"Dinin yasaklamadığı, yapılmasına izin verdiği şeylerin genel adı nedir?","siklar":["Haram","Bid'at","Günah","Helal"],"dogru":3,"id":"t142"},
+{"kat":"kavram","puan":200,"soru":"İşlenen günahtan pişmanlık duyup bir daha yapmamaya karar vererek Allah'a yönelmeye ne denir?","siklar":["Tevbe","Tevekkül","Şükür","Kanaat"],"dogru":0,"id":"t143"},
+{"kat":"kavram","puan":200,"soru":"Hz. Muhammed'e inanıp onun getirdiği dine bağlı olan Müslümanların bütününe ne ad verilir?","siklar":["Kabile","Kavim","Ümmet","Aşiret"],"dogru":2,"id":"t144"},
+{"kat":"kavram","puan":300,"soru":"Hak yoldan sapmak, doğru yoldan uzaklaşmak anlamına gelen kavram hangisidir?","siklar":["Hidayet","İstikamet","İnabe","Dalalet"],"dogru":3,"id":"t145"},
+{"kat":"kavram","puan":300,"soru":"Bir imama uyarak topluca namaz kılan Müslüman topluluğuna ne ad verilir?","siklar":["Kafile","Cemaat","Ensar","Heyet"],"dogru":1,"id":"t146"},
+{"kat":"kavram","puan":300,"soru":"Allah'ın evrende koyduğu ve değişmeden işleyen yasalara ne ad verilir?","siklar":["Fıtrat","Nübüvvet","Sünnetullah","Ehl-i sünnet"],"dogru":2,"id":"t147"},
+{"kat":"kavram","puan":300,"soru":"İslam'da cihad kavramının geniş anlamı aşağıdakilerden hangisidir?","siklar":["Allah yolunda her türlü çaba ve gayret","Yalnızca silahlı mücadele","Yalnızca uzak bir yere göç","Yalnızca dünyadan el etek çekme"],"dogru":0,"id":"t148"},
+{"kat":"kavram","puan":400,"soru":"Dinde aslı olmadığı hâlde sonradan ortaya çıkarılıp dinden sayılan inanç ve uygulamalara ne denir?","siklar":["İçtihat","Örf","Bid'at","Sünnet"],"dogru":2,"id":"t149"},
+{"kat":"kavram","puan":400,"soru":"Hükmü açıkça belli olmayan, dinen yasak mı serbest mi olduğu kestirilemeyen şeylere ne ad verilir?","siklar":["Şüpheli şeyler (müştebihât)","Mübah işler","Mendup işler","Zaruri işler"],"dogru":0,"id":"t150"},
+{"kat":"kavram","puan":400,"soru":"Peygamber olmayan bir kulun kalbine Allah tarafından iyi bir bilgi veya duygu doğmasına ne ad verilir?","siklar":["Vahiy","Mucize","Tebliğ","İlham"],"dogru":3,"id":"t151"},
+{"kat":"kavram","puan":400,"soru":"Bir müftünün kendisine sorulan dinî bir soruya delillere dayanarak verdiği cevaba ne ad verilir?","siklar":["Hutbe","Fetva","Vaaz","Berat"],"dogru":1,"id":"t152"},
+{"kat":"kavram","puan":500,"soru":"Peygamberimizden sonra bir dönemdeki İslam âlimlerinin dinî bir meselede görüş birliğine varmasına ne denir?","siklar":["İcma","Kıyas","İstihsan","Örf"],"dogru":0,"id":"t153"},
+{"kat":"kavram","puan":500,"soru":"Fıkıh âlimlerinin, hakkında açık hüküm bulunmayan meselelerde delillerden hüküm çıkarmak için bütün gücünü harcamasına ne denir?","siklar":["Taklit","Telfik","İçtihat","Tefsir"],"dogru":2,"id":"t154"},
+{"kat":"kavram","puan":500,"soru":"Kulun Allah'tan gelen her şeyi gönül hoşnutluğuyla karşılaması hâline tasavvuf ve ahlakta ne ad verilir?","siklar":["Havf","Rıza","Recâ","Kabz"],"dogru":1,"id":"t155"},
+{"kat":"kavram","puan":500,"soru":"Bir hadiste gerçek muhacir nasıl tanımlanmıştır?","siklar":["Yurdunu terk edip başka ülkeye göçen","İlim için uzak diyarlara giden","Sınır boylarında nöbet tutan","Allah'ın yasakladıklarını terk eden"],"dogru":3,"id":"t156"},
+{"kat":"kavram","puan":600,"soru":"Hükmü bildirilmemiş bir meseleye, hüküm sebebi ortak olan başka bir meselenin hükmünün verilmesine ne denir?","siklar":["İstishâb","İstihsan","Kıyas","Sedd-i zerâi"],"dogru":2,"id":"t157"},
+{"kat":"kavram","puan":600,"soru":"Fıkıh usulünde, Kur'an ve sünnette hükmü bildiren metinlere ne ad verilir?","siklar":["Şerh","Nas","Fetva","Hâşiye"],"dogru":1,"id":"t158"},
+{"kat":"kavram","puan":600,"soru":"Peygamberlere vahyin sadık rüya yoluyla gelmesine örnek olarak gösterilen olay hangisidir?","siklar":["Hz. İbrâhim'in oğlunu kurban etme rüyası","Hz. Mûsâ'nın Tûr'da işittiği hitap","Hz. Cebrail'in Hira'daki gelişi","Hz. İsa'nın beşikte konuşması"],"dogru":0,"id":"t159"},
+{"kat":"kavram","puan":600,"soru":"Hanefî mezhebine göre Peygamberimizin çoğunlukla devamlı yapıp nadiren terk ettiği sünnetlere ne ad verilir?","siklar":["Gayr-i müekked sünnet","Vacip","Müstehap","Müekked sünnet"],"dogru":3,"id":"t160"},
+{"kat":"mezhep","puan":200,"soru":"Türkiye'de Müslümanların çoğunluğunun bağlı olduğu fıkhi (amelî) mezhep hangisidir?","siklar":["Mâlikîlik","Hanbelîlik","Hanefîlik","Ca'ferîlik"],"dogru":2,"id":"t161"},
+{"kat":"mezhep","puan":200,"soru":"Alevî-Bektaşî geleneğinde dua, sohbet ve lokma paylaşımının yer aldığı, topluca yapılan ibadet törenine ne ad verilir?","siklar":["Cem","Mevlid","Hatim","İmece"],"dogru":0,"id":"t162"},
+{"kat":"mezhep","puan":200,"soru":"Mevlevîlik hangi mutasavvıfın düşünceleri etrafında şekillenen tarikattır?","siklar":["Hacı Bayram-ı Velî","Ahmed Yesevî","Yûnus Emre","Mevlânâ Celâleddîn-i Rûmî"],"dogru":3,"id":"t163"},
+{"kat":"mezhep","puan":200,"soru":"Alevî-Bektaşî geleneğinde cemleri yöneten ve soyunun ehl-i beyte dayandığı kabul edilen manevi önder kimdir?","siklar":["Müftü","Dede","Kadı","Müezzin"],"dogru":1,"id":"t164"},
+{"kat":"mezhep","puan":300,"soru":"Türkiye'de özellikle Doğu ve Güneydoğu Anadolu'da yaygın olan fıkhi mezhep hangisidir?","siklar":["Şâfiîlik","Mâlikîlik","Hanbelîlik","Zâhirîlik"],"dogru":0,"id":"t165"},
+{"kat":"mezhep","puan":300,"soru":"Alevî-Bektaşî geleneğinde iki ailenin yol kardeşi olarak birbirine ömür boyu bağlanmasına ne ad verilir?","siklar":["Dedelik","Düşkünlük","Musahiplik","Rehberlik"],"dogru":2,"id":"t166"},
+{"kat":"mezhep","puan":300,"soru":"Tasavvufta bir mürşidin rehberliğinde manevi yolda ilerleyen kişiye ne ad verilir?","siklar":["Müftü","Mürid","Müderris","Müezzin"],"dogru":1,"id":"t167"},
+{"kat":"mezhep","puan":300,"soru":"Tarikat mensuplarının toplanıp zikir ve sohbet ettiği mekânlara genel olarak ne ad verilir?","siklar":["Medrese","İmaret","Darüşşifa","Tekke (dergâh)"],"dogru":3,"id":"t168"},
+{"kat":"mezhep","puan":400,"soru":"Alevî-Bektaşî cemlerinde müzik eşliğinde, belirli figürlerle dönülerek yapılan ritüele ne ad verilir?","siklar":["Sema","Semah","Gülbank","Lokma"],"dogru":1,"id":"t169"},
+{"kat":"mezhep","puan":400,"soru":"Mâlikî mezhebi günümüzde en çok hangi bölgede yaygındır?","siklar":["Orta Asya","Balkanlar","Güneydoğu Asya","Kuzey ve Batı Afrika"],"dogru":3,"id":"t170"},
+{"kat":"mezhep","puan":400,"soru":"Sıffîn'den sonraki tahkim olayına karşı çıkarak Hz. Ali'nin saflarından ayrılan gruba ne ad verilir?","siklar":["Mu'tezile","Kaderiyye","Hâricîler","Cebriyye"],"dogru":2,"id":"t171"},
+{"kat":"mezhep","puan":400,"soru":"Aşağıdakilerden hangisi mezheplerin ortaya çıkış sebeplerinden biri DEĞİLDİR?","siklar":["Kur'an'ın farklı metinlerinin olması","Ayetlerin farklı anlaşılması","Siyasi gelişmeler","Farklı kültürlerle karşılaşma"],"dogru":0,"id":"t172"},
+{"kat":"mezhep","puan":500,"soru":"Ameli imandan ayrı tutan ve büyük günah işleyenin durumunu ahirette Allah'ın hükmüne bırakan mezhep hangisidir?","siklar":["Mu'tezile","Kaderiyye","Cebriyye","Mürcie"],"dogru":3,"id":"t173"},
+{"kat":"mezhep","puan":500,"soru":"Şîa'nın en büyük kolu olan İsnâaşeriyye adı neyi ifade eder?","siklar":["On iki kabilenin birliğini","On iki imama bağlılığı","On iki temel ilkeyi","On iki büyük şehri"],"dogru":1,"id":"t174"},
+{"kat":"mezhep","puan":500,"soru":"Dört Sünnî fıkıh mezhebinden, imamı tarihsel olarak en son yaşamış olan hangisidir?","siklar":["Hanbelî mezhebi","Hanefî mezhebi","Mâlikî mezhebi","Şâfiî mezhebi"],"dogru":0,"id":"t175"},
+{"kat":"mezhep","puan":500,"soru":"Kûfe merkezli olup hüküm çıkarmada akıl yürütmeyi (re'y ve kıyası) yoğun kullanan fıkıh ekolüne ne ad verilir?","siklar":["Ehl-i hadis","Ehl-i kitap","Ehl-i re'y","Ehl-i sünnet"],"dogru":2,"id":"t176"},
+{"kat":"mezhep","puan":600,"soru":"Mu'tezile'nin beş ilkesinden, büyük günah işleyenin ne mümin ne kâfir olduğunu ifade eden hangisidir?","siklar":["el-Menzile beyne'l-menzileteyn","et-Tevhîd","el-Adl","el-Emr bi'l-ma'rûf"],"dogru":0,"id":"t177"},
+{"kat":"mezhep","puan":600,"soru":"Şîa'nın Zeydiyye kolu günümüzde en çok hangi ülkede yaşamaktadır?","siklar":["Irak","Lübnan","Azerbaycan","Yemen"],"dogru":3,"id":"t178"},
+{"kat":"mezhep","puan":600,"soru":"Bektaşîlikte “Pîr-i Sânî” (ikinci pir) olarak kabul edilen ve yolun erkânını düzenleyen kişi kimdir?","siklar":["Abdal Mûsâ","Balım Sultan","Kaygusuz Abdal","Sarı Saltuk"],"dogru":1,"id":"t179"},
+{"kat":"mezhep","puan":600,"soru":"Tasavvufta bir kimsenin bir şeyhe bağlanarak tarikata girmesine ne ad verilir?","siklar":["Hilâfet","Halvet","İntisap","Çile"],"dogru":2,"id":"t180"},
+{"kat":"toplum","puan":200,"soru":"Selamlaşma âdabına göre aşağıdakilerden hangisi önce selam vermelidir?","siklar":["Yürüyen kişi, oturana","Oturan kişi, yürüyene","Kalabalık grup, tek kişiye","Yaşça büyük olan, küçüğe"],"dogru":0,"id":"t181"},
+{"kat":"toplum","puan":200,"soru":"“Cennet ... ayakları altındadır.” sözünde boş bırakılan yere hangisi gelir?","siklar":["Babaların","Âlimlerin","Annelerin","Şehitlerin"],"dogru":2,"id":"t182"},
+{"kat":"toplum","puan":200,"soru":"Hadise göre kıyamet kopmak üzereyken bile elinde bulunan neyin dikilmesi tavsiye edilmiştir?","siklar":["Tohum","Fidan","Çadır","Bayrak"],"dogru":1,"id":"t183"},
+{"kat":"toplum","puan":200,"soru":"Bir malın gelirinin, sahibi tarafından sürekli olarak hayır işlerine ayrılmasıyla kurulan kuruma ne ad verilir?","siklar":["Lonca","Divan","Kadılık","Vakıf"],"dogru":3,"id":"t184"},
+{"kat":"toplum","puan":300,"soru":"Hasta ziyaretine İslam kültüründe ne ad verilir?","siklar":["Taziye","Tebrik","İyadet","Hidayet"],"dogru":2,"id":"t185"},
+{"kat":"toplum","puan":300,"soru":"Ahilikte hileli veya kalitesiz mal üreten esnafa uygulanan yaptırım hangi deyime kaynaklık etmiştir?","siklar":["Pabucu dama atılmak","Eli kulağında olmak","Kulağı kesik olmak","Ayağını denk almak"],"dogru":0,"id":"t186"},
+{"kat":"toplum","puan":300,"soru":"Islak buğdayı yığının altına gizleyen satıcıyı gören Peygamberimiz hangi sözü söylemiştir?","siklar":["Malını övmek satıcının hakkıdır","Pazarda pazarlık edilmez","Alıcı kusuru kendi aramalıdır","Bizi aldatan bizden değildir"],"dogru":3,"id":"t187"},
+{"kat":"toplum","puan":300,"soru":"Hadiste, bir hayvanı hapsedip aç bıraktığı için azaba uğradığı bildirilen kadının hapsettiği hayvan hangisidir?","siklar":["Köpek","Kedi","Kuş","Koyun"],"dogru":1,"id":"t188"},
+{"kat":"toplum","puan":400,"soru":"Anne babaya iyilik etmeyi, onlara saygı ve itaati ifade eden kavram hangisidir?","siklar":["Sıla-i rahim","Hüsn-i zan","Hüsn-i hulk","Birrü'l-vâlideyn"],"dogru":3,"id":"t189"},
+{"kat":"toplum","puan":400,"soru":"Osmanlı'da verenle alanın birbirini görmeden yardımlaşmasını sağlayan, cami avlularındaki uygulama hangisidir?","siklar":["Musalla taşı","Sadaka taşı","Binek taşı","Sebil"],"dogru":1,"id":"t190"},
+{"kat":"toplum","puan":400,"soru":"Hadise göre Cebrail komşu hakkını o kadar tavsiye etti ki Peygamberimiz komşunun nereye dahil edileceğini sandı?","siklar":["Mirasçılar arasına","Aile fertleri arasına","Zekât verilenler arasına","Ganimet alanlar arasına"],"dogru":0,"id":"t191"},
+{"kat":"toplum","puan":400,"soru":"İslam hukukunda yetim kime denir?","siklar":["Annesi ölmüş, ergenliğe ermemiş çocuk","Anne babası boşanmış çocuk","Babası ölmüş, ergenliğe ermemiş çocuk","Kimsesi kalmamış yaşlı kişi"],"dogru":2,"id":"t192"},
+{"kat":"toplum","puan":500,"soru":"Hadise göre misafirlik kaç gündür; ondan sonrası sadaka sayılır?","siklar":["Bir gün","Üç gün","Yedi gün","On gün"],"dogru":1,"id":"t193"},
+{"kat":"toplum","puan":500,"soru":"Fiyatı yükselsin diye halkın ihtiyaç duyduğu malı stoklayıp piyasaya sürmemeye ne ad verilir?","siklar":["Tağşiş","Selem","Murabaha","İhtikâr"],"dogru":3,"id":"t194"},
+{"kat":"toplum","puan":500,"soru":"Adı 'ölçü ve tartıda hile yapanlar' anlamına gelen sure hangisidir?","siklar":["Hümeze","Tekâsür","Mutaffifîn","Âdiyât"],"dogru":2,"id":"t195"},
+{"kat":"toplum","puan":500,"soru":"Hadise göre doğru sözlü ve güvenilir tüccar ahirette kimlerle beraber olacaktır?","siklar":["Peygamberler, sıddıklar ve şehitler","Âlimler, zâhidler ve cömertler","Gaziler, hacılar ve hâfızlar","Melekler, veliler ve âbidler"],"dogru":0,"id":"t196"},
+{"kat":"toplum","puan":600,"soru":"Ramazanda hayırseverlerin tanımadıkları kişilerin bakkal borçlarını gizlice ödemesi geleneğinde borçların yazıldığı deftere ne ad verilir?","siklar":["Tahrir defteri","Mühimme defteri","Zimem defteri","Avârız defteri"],"dogru":2,"id":"t197"},
+{"kat":"toplum","puan":600,"soru":"Hadiste, ibadetleriyle gelip başkalarına haksızlık ettiği için iyilikleri hak sahiplerine verilen kişiye ne denmiştir?","siklar":["Müflis","Münafık","Müsrif","Mürted"],"dogru":0,"id":"t198"},
+{"kat":"toplum","puan":600,"soru":"Yolda bulunan ve sahibi belli olmayan eşyaya fıkıhta ne ad verilir?","siklar":["Ganimet","Rikâz","Fey","Lukata"],"dogru":3,"id":"t199"},
+{"kat":"toplum","puan":600,"soru":"Osmanlı çarşılarında ölçü-tartı, fiyat ve mal kalitesini denetleyen görevliye ne ad verilirdi?","siklar":["Subaşı","Muhtesip","Defterdar","Nişancı"],"dogru":1,"id":"t200"},
+{"kat":"turkislam","puan":200,"soru":"Kırşehir'de yaşamış, esnaf ve sanatkârları örgütleyen ahilik teşkilatının kurucusu kabul edilen kişi kimdir?","siklar":["Hacı Bektaş-ı Velî","Ahi Evran","Yunus Emre","Şeyh Edebali"],"dogru":1,"id":"t201"},
+{"kat":"turkislam","puan":200,"soru":"Fuzûlî'nin Peygamberimiz için yazdığı, “Saçma ey göz eşkden gönlümdeki odlara su” mısraıyla başlayan na'tı hangisidir?","siklar":["Bürde Kasidesi","Kaside-i Lâmiyye","Hilye-i Şerîfe","Su Kasidesi"],"dogru":3,"id":"t202"},
+{"kat":"turkislam","puan":200,"soru":"Mevlevîlerin ney ve kudüm eşliğinde dönerek icra ettikleri zikir ayinine ne ad verilir?","siklar":["Devran","Hatim","Semâ","Tekbir"],"dogru":2,"id":"t203"},
+{"kat":"turkislam","puan":200,"soru":"Diyanet İşleri Başkanlığı hangi yılda kurulmuştur?","siklar":["1924","1920","1923","1928"],"dogru":0,"id":"t204"},
+{"kat":"turkislam","puan":300,"soru":"Karahanlılar döneminde yazılan öğüt kitabı Atabetü'l-Hakāyık'ın yazarı kimdir?","siklar":["Yusuf Has Hâcib","Kâşgarlı Mahmud","Ahmed Yesevî","Edib Ahmed Yüknekî"],"dogru":3,"id":"t205"},
+{"kat":"turkislam","puan":300,"soru":"Türkistan'dan Anadolu'ya gelerek bölgenin İslamlaşmasında rol oynayan dervişlere genel olarak ne ad verilir?","siklar":["Akıncılar","Horasan erenleri","Sipahiler","Kapıkulları"],"dogru":1,"id":"t206"},
+{"kat":"turkislam","puan":300,"soru":"Mevlânâ'nın vefat yıl dönümü olan 17 Aralık gecesine ne ad verilir?","siklar":["Şeb-i Arûs","Şeb-i Yeldâ","Leyle-i Kadir","Leyletü'r-Regâib"],"dogru":0,"id":"t207"},
+{"kat":"turkislam","puan":300,"soru":"'Sultan' unvanını kullanan ilk Türk hükümdarı kabul edilen kimdir?","siklar":["Sebük Tegin","Selçuk Bey","Gazneli Mahmud","Satuk Buğra Han"],"dogru":2,"id":"t208"},
+{"kat":"turkislam","puan":400,"soru":"Peygamberimizin hayatını anlatan ve Gelibolu'da yazılan Muhammediye'nin yazarı kimdir?","siklar":["Yazıcıoğlu Mehmed","Süleyman Çelebi","Ahmed Bîcan","Eşrefoğlu Rûmî"],"dogru":0,"id":"t209"},
+{"kat":"turkislam","puan":400,"soru":"Mevlânâ'nın oğlu olup Mevlevîliği bir tarikat olarak teşkilatlandıran kişi kimdir?","siklar":["Bahâeddin Veled","Şems-i Tebrîzî","Sultan Veled","Hüsâmeddin Çelebi"],"dogru":2,"id":"t210"},
+{"kat":"turkislam","puan":400,"soru":"Emevîler döneminde Maveraünnehir'i fethederek Türklerin İslam'la yakından tanışmasını sağlayan komutan kimdir?","siklar":["Târık b. Ziyâd","Kuteybe b. Müslim","Ukbe b. Nâfi","Muhammed b. Kâsım"],"dogru":1,"id":"t211"},
+{"kat":"turkislam","puan":400,"soru":"Tasavvufta dervişin nefsini terbiye için genellikle kırk gün süren inziva ve ibadet dönemine ne ad verilir?","siklar":["Sohbet","Nöbet","Zikir","Çile"],"dogru":3,"id":"t212"},
+{"kat":"turkislam","puan":500,"soru":"1055'te Bağdat'a girerek Abbâsî halifesini Büveyhîlerin baskısından kurtaran Selçuklu sultanı kimdir?","siklar":["Çağrı Bey","Alparslan","Tuğrul Bey","Melikşah"],"dogru":2,"id":"t213"},
+{"kat":"turkislam","puan":500,"soru":"Mısır'da kurulan ilk Türk-İslam devleti hangisidir?","siklar":["Tolunoğulları","İhşîdîler","Memlükler","Eyyûbîler"],"dogru":0,"id":"t214"},
+{"kat":"turkislam","puan":500,"soru":"Diyanet İşleri Başkanlığı'nın ilk başkanı kimdir?","siklar":["Ahmet Hamdi Akseki","Şerafettin Yaltkaya","Eyüp Sabri Hayırlıoğlu","Mehmet Rifat Börekçi"],"dogru":3,"id":"t215"},
+{"kat":"turkislam","puan":500,"soru":"Harezm sahasında Türkçe yazılan ünlü Kısasü'l-Enbiyâ (peygamber kıssaları) adlı eserin yazarı kimdir?","siklar":["Ali Şîr Nevâî","Rabgûzî","Kerderli Mahmud","Kul Ali"],"dogru":1,"id":"t216"},
+{"kat":"turkislam","puan":600,"soru":"Selçuk Bey ve beraberindeki Oğuzların yerleşip İslam'ı kabul ettiği, Seyhun Nehri kıyısındaki şehir hangisidir?","siklar":["Kaşgar","Balasagun","Merv","Cend"],"dogru":3,"id":"t217"},
+{"kat":"turkislam","puan":600,"soru":"922'de İslam'ı resmen kabul eden İdil (Volga) Bulgarlarına gönderilen Abbâsî heyetinde bulunup seyahatnamesini yazan kişi kimdir?","siklar":["İbn Battûta","İbn Fadlan","İbn Cübeyr","Mukaddesî"],"dogru":1,"id":"t218"},
+{"kat":"turkislam","puan":600,"soru":"Ahilik teşkilatının kadınlar kolu olarak Anadolu'da faaliyet gösteren yapıya ne ad verilir?","siklar":["Bacıyân-ı Rûm","Abdalân-ı Rûm","Gaziyân-ı Rûm","Fakihân-ı Rûm"],"dogru":0,"id":"t219"},
+{"kat":"turkislam","puan":600,"soru":"Orhan Bey'in İznik'te kurduğu ilk Osmanlı medresesinin ilk müderrisi kimdir?","siklar":["Molla Gürânî","Molla Hüsrev","Dâvûd-i Kayserî","Kadızâde-i Rûmî"],"dogru":2,"id":"t220"},
+{"kat":"camiler","puan":200,"soru":"2019'da ibadete açılan ve Türkiye'nin en büyük camisi olan, İstanbul'daki cami hangisidir?","siklar":["Yeni Cami","Nusretiye Camii","Büyük Çamlıca Camii","Mihrimah Sultan Camii"],"dogru":2,"id":"t221"},
+{"kat":"camiler","puan":200,"soru":"Abu Dabi'deki büyük Şeyh Zayed Camii hangi ülkededir?","siklar":["Birleşik Arap Emirlikleri","Katar","Kuveyt","Umman"],"dogru":0,"id":"t222"},
+{"kat":"camiler","puan":200,"soru":"Kubbe ve minare tepelerine konan, çoğunlukla hilal biçimli süse ne ad verilir?","siklar":["Külah","Kasnak","Petek","Alem"],"dogru":3,"id":"t223"},
+{"kat":"camiler","puan":200,"soru":"I. Mehmed (Çelebi) tarafından yaptırılan, çinileriyle ünlü Yeşil Cami ve Yeşil Türbe hangi şehirdedir?","siklar":["Edirne","Bursa","İznik","Amasya"],"dogru":1,"id":"t224"},
+{"kat":"camiler","puan":300,"soru":"Konya'da, Anadolu Selçuklu sultanlarının türbesinin de bulunduğu tepe üzerindeki tarihî cami hangisidir?","siklar":["Alâeddin Camii","Sahib Ata Camii","İplikçi Camii","Şerafeddin Camii"],"dogru":0,"id":"t225"},
+{"kat":"camiler","puan":300,"soru":"Bir minaresinin üç şerefeli olmasıyla adını alan, II. Murad'ın yaptırdığı Üç Şerefeli Cami hangi şehirdedir?","siklar":["Bursa","İstanbul","Edirne","Manisa"],"dogru":2,"id":"t226"},
+{"kat":"camiler","puan":300,"soru":"Aşağıdakilerden hangisi, hadiste ziyaret için yolculuk yapılması teşvik edilen üç mescitten biri DEĞİLDİR?","siklar":["Mescid-i Haram","Kuba Mescidi","Mescid-i Nebevî","Mescid-i Aksâ"],"dogru":1,"id":"t227"},
+{"kat":"camiler","puan":300,"soru":"Selçuklu yapılarında girişte yer alan, yüksek ve zengin süslemeli anıtsal kapıya ne ad verilir?","siklar":["Revak","Eyvan","Kemer","Taç kapı"],"dogru":3,"id":"t228"},
+{"kat":"camiler","puan":400,"soru":"Peygamberimizin kabri, Mescid-i Nebevî'de hangi eşinin odasında bulunmaktadır?","siklar":["Hz. Hafsa","Hz. Aişe","Hz. Sevde","Hz. Ümmü Seleme"],"dogru":1,"id":"t229"},
+{"kat":"camiler","puan":400,"soru":"Minaresi dünyanın en yükseklerinden olan, okyanus kıyısındaki II. Hasan Camii hangi şehirdedir?","siklar":["Rabat","Fes","Marakeş","Kazablanka"],"dogru":3,"id":"t230"},
+{"kat":"camiler","puan":400,"soru":"Cami avlusunda veya bitişiğinde bulunan küçük mezarlığa ne ad verilir?","siklar":["Türbe","Kümbet","Hazire","Musalla"],"dogru":2,"id":"t231"},
+{"kat":"camiler","puan":400,"soru":"Açık havada namaz kılmak için yapılan, mihrap taşı bulunan duvarsız alana ne ad verilir?","siklar":["Namazgâh","Mescit","Mahfil","Harim"],"dogru":0,"id":"t232"},
+{"kat":"camiler","puan":500,"soru":"İstanbul'daki Fatih Camii'nin mimarı kimdir?","siklar":["Mimar Sinan","Sedefkâr Mehmed Ağa","Mimar Hayreddin","Atik Sinan"],"dogru":3,"id":"t233"},
+{"kat":"camiler","puan":500,"soru":"Nakş-ı Cihan Meydanı'nda bulunan Şah (İmam) Camii hangi şehirdedir?","siklar":["Tahran","İsfahan","Tebriz","Şiraz"],"dogru":1,"id":"t234"},
+{"kat":"camiler","puan":500,"soru":"Mescid-i Haram'da Kâbe'nin etrafında tavaf yapılan açık alana ne ad verilir?","siklar":["Metaf","Mesa'","Mîkat","Ravza"],"dogru":0,"id":"t235"},
+{"kat":"camiler","puan":500,"soru":"Cami kapılarında ve kubbe geçişlerinde görülen, bal peteğini andıran kademeli süslemeye ne ad verilir?","siklar":["Rumi","Palmet","Mukarnas","Kalem işi"],"dogru":2,"id":"t236"},
+{"kat":"camiler","puan":600,"soru":"Kare planlı mekândan kubbeye geçişi sağlayan, küresel üçgen biçimli mimari elemana ne ad verilir?","siklar":["Pandantif","Tromp","Kasnak","Payanda"],"dogru":0,"id":"t237"},
+{"kat":"camiler","puan":600,"soru":"Minber ve kapılarda, çivi ve tutkal kullanılmadan ahşap parçaların birbirine geçirilmesiyle yapılan tekniğe ne ad verilir?","siklar":["Sedefkârlık","Oyma","Kündekâri","Kakma"],"dogru":2,"id":"t238"},
+{"kat":"camiler","puan":600,"soru":"Ahşap direkli ve ahşap tavanlı Selçuklu camilerinin en önemli örneklerinden Eşrefoğlu Camii hangi ilçededir?","siklar":["Sivrihisar","Beyşehir","Akşehir","Ilgın"],"dogru":1,"id":"t239"},
+{"kat":"camiler","puan":600,"soru":"Hadise göre Mescid-i Nebevî'de kılınan bir namaz, Mescid-i Haram hariç diğer mescitlerde kılınan kaç namazdan hayırlıdır?","siklar":["Yüz","Beş yüz","Yüz bin","Bin"],"dogru":3,"id":"t240"},
+{"kat":"cografya","puan":200,"soru":"Türkiye'nin en yüksek dağı hangisidir?","siklar":["Erciyes Dağı","Süphan Dağı","Ağrı Dağı","Uludağ"],"dogru":2,"id":"t281"},
+{"kat":"cografya","puan":200,"soru":"Türkiye'nin yüz ölçümü en büyük gölü hangisidir?","siklar":["Van Gölü","Tuz Gölü","Beyşehir Gölü","Eğirdir Gölü"],"dogru":0,"id":"t282"},
+{"kat":"cografya","puan":200,"soru":"İstanbul Boğazı hangi iki denizi birbirine bağlar?","siklar":["Karadeniz ile Ege","Marmara ile Akdeniz","Karadeniz ile Azak","Karadeniz ile Marmara"],"dogru":3,"id":"t283"},
+{"kat":"cografya","puan":200,"soru":"Dünyanın en büyük okyanusu hangisidir?","siklar":["Atlas Okyanusu","Büyük Okyanus (Pasifik)","Hint Okyanusu","Arktik Okyanusu"],"dogru":1,"id":"t284"},
+{"kat":"cografya","puan":300,"soru":"Türkiye kaç coğrafi bölgeye ayrılır?","siklar":["5","6","8","7"],"dogru":3,"id":"t285"},
+{"kat":"cografya","puan":300,"soru":"Türkiye'de doğup yine Türkiye'de denize dökülen en uzun akarsu hangisidir?","siklar":["Sakarya","Kızılırmak","Yeşilırmak","Fırat"],"dogru":1,"id":"t286"},
+{"kat":"cografya","puan":300,"soru":"Dünyanın deniz seviyesinden en yüksek dağı hangisidir?","siklar":["Everest","K2","Kilimanjaro","Aconcagua"],"dogru":0,"id":"t287"},
+{"kat":"cografya","puan":300,"soru":"Kanada'nın başkenti hangi şehirdir?","siklar":["Toronto","Montreal","Ottawa","Vancouver"],"dogru":2,"id":"t288"},
+{"kat":"cografya","puan":400,"soru":"Akdeniz'i Atlas Okyanusu'na bağlayan boğaz hangisidir?","siklar":["Bab-ül Mendep Boğazı","Cebelitarık Boğazı","Hürmüz Boğazı","Bering Boğazı"],"dogru":1,"id":"t289"},
+{"kat":"cografya","puan":400,"soru":"Avustralya'nın başkenti hangi şehirdir?","siklar":["Sidney","Melbourne","Perth","Kanberra"],"dogru":3,"id":"t290"},
+{"kat":"cografya","puan":400,"soru":"Aşağıdaki kıtalardan hangisinin üzerinden Ekvator GEÇMEZ?","siklar":["Afrika","Asya","Avrupa","Güney Amerika"],"dogru":2,"id":"t291"},
+{"kat":"cografya","puan":400,"soru":"Türkiye'de her mevsimi yağışlı geçen iklim tipi en çok hangi bölgede görülür?","siklar":["Karadeniz Bölgesi","Akdeniz Bölgesi","İç Anadolu Bölgesi","Güneydoğu Anadolu Bölgesi"],"dogru":0,"id":"t292"},
+{"kat":"cografya","puan":500,"soru":"Fırat ve Dicle birleşip Şattülarap adını aldıktan sonra hangi körfeze dökülür?","siklar":["Aden Körfezi","Umman Körfezi","Basra Körfezi","İskenderun Körfezi"],"dogru":2,"id":"t293"},
+{"kat":"cografya","puan":500,"soru":"Nil Nehri hangi denize dökülür?","siklar":["Kızıldeniz","Akdeniz","Arap Denizi","Ölü Deniz"],"dogru":1,"id":"t294"},
+{"kat":"cografya","puan":500,"soru":"Türkiye anakarasının en batı noktası olan Baba Burnu hangi ildedir?","siklar":["İzmir","Balıkesir","Edirne","Çanakkale"],"dogru":3,"id":"t295"},
+{"kat":"cografya","puan":500,"soru":"Akdeniz'i Kızıldeniz'e bağlayan yapay su yolu hangisidir?","siklar":["Süveyş Kanalı","Panama Kanalı","Kiel Kanalı","Korint Kanalı"],"dogru":0,"id":"t296"},
+{"kat":"cografya","puan":600,"soru":"Karadeniz'i Azak Denizi'ne bağlayan boğaz hangisidir?","siklar":["Hürmüz Boğazı","Kerç Boğazı","Macellan Boğazı","Malakka Boğazı"],"dogru":1,"id":"t297"},
+{"kat":"cografya","puan":600,"soru":"Kızıldeniz'i Aden Körfezi'ne bağlayan boğaz hangisidir?","siklar":["Hürmüz Boğazı","Bering Boğazı","Malakka Boğazı","Bab-ül Mendep Boğazı"],"dogru":3,"id":"t298"},
+{"kat":"cografya","puan":600,"soru":"Ege kıyılarında dağların kıyıya dik uzanmasıyla oluşan kıyı tipine ne ad verilir?","siklar":["Enine kıyı","Boyuna kıyı","Fiyort kıyı","Dalmaçya kıyı"],"dogru":0,"id":"t299"},
+{"kat":"cografya","puan":600,"soru":"21 Haziran'da Güneş ışınları öğle vakti hangi paralele dik açıyla gelir?","siklar":["Oğlak Dönencesi","Ekvator","Yengeç Dönencesi","Kuzey Kutup Dairesi"],"dogru":2,"id":"t300"},
+{"kat":"baskentler","puan":200,"soru":"Irak'ın başkenti hangi şehirdir?","siklar":["Bağdat","Basra","Musul","Erbil"],"dogru":0,"id":"t301"},
+{"kat":"baskentler","puan":200,"soru":"Suriye'nin başkenti hangi şehirdir?","siklar":["Halep","Humus","Şam","Lazkiye"],"dogru":2,"id":"t302"},
+{"kat":"baskentler","puan":200,"soru":"Ürdün'ün başkenti hangi şehirdir?","siklar":["Akabe","Amman","İrbid","Zerka"],"dogru":1,"id":"t303"},
+{"kat":"baskentler","puan":200,"soru":"1453'te fethedildikten sonra Osmanlı Devleti'nin başkenti olan şehir hangisidir?","siklar":["Edirne","Bursa","Selanik","İstanbul"],"dogru":3,"id":"t304"},
+{"kat":"baskentler","puan":300,"soru":"Afganistan'ın başkenti hangi şehirdir?","siklar":["Kandahar","Herat","Kabil","Mezar-ı Şerif"],"dogru":2,"id":"t305"},
+{"kat":"baskentler","puan":300,"soru":"Lübnan'ın başkenti hangi şehirdir?","siklar":["Beyrut","Trablus","Sayda","Sur"],"dogru":0,"id":"t306"},
+{"kat":"baskentler","puan":300,"soru":"Sultan Mahmud döneminde en parlak çağını yaşayan Gaznelilerin başkenti hangi şehirdir?","siklar":["Herat","Buhara","Belh","Gazne"],"dogru":3,"id":"t307"},
+{"kat":"baskentler","puan":300,"soru":"Genel kabule göre Osmanlı Beyliği'nin ilk merkezi olan yer neresidir?","siklar":["Bursa","Söğüt","Edirne","Amasya"],"dogru":1,"id":"t308"},
+{"kat":"baskentler","puan":400,"soru":"Ankara, TBMM kararıyla hangi tarihte Türkiye'nin başkenti ilan edilmiştir?","siklar":["29 Ekim 1923","13 Ekim 1923","23 Nisan 1920","3 Mart 1924"],"dogru":1,"id":"t309"},
+{"kat":"baskentler","puan":400,"soru":"Kırgızistan'ın başkenti hangi şehirdir?","siklar":["Oş","Celalabad","Karakol","Bişkek"],"dogru":3,"id":"t310"},
+{"kat":"baskentler","puan":400,"soru":"Timur'un başkent yaptığı ve büyük yapılarla donattığı şehir hangisidir?","siklar":["Semerkant","Buhara","Herat","Hive"],"dogru":0,"id":"t311"},
+{"kat":"baskentler","puan":400,"soru":"Endülüs Emevî Devleti'nin başkenti hangi şehirdir?","siklar":["Gırnata","İşbiliye","Kurtuba","Tuleytula"],"dogru":2,"id":"t312"},
+{"kat":"baskentler","puan":500,"soru":"Tacikistan'ın başkenti hangi şehirdir?","siklar":["Hucend","Kulob","Horog","Duşanbe"],"dogru":3,"id":"t313"},
+{"kat":"baskentler","puan":500,"soru":"Şah İsmail'in 1501'de kurduğu Safevî Devleti'nin ilk başkenti hangi şehirdir?","siklar":["İsfahan","Tebriz","Kazvin","Meşhed"],"dogru":1,"id":"t314"},
+{"kat":"baskentler","puan":500,"soru":"Sultan Sencer döneminde Büyük Selçuklu Devleti'nin merkezi olan Horasan şehri hangisidir?","siklar":["Rey","İsfahan","Merv","Nişabur"],"dogru":2,"id":"t315"},
+{"kat":"baskentler","puan":500,"soru":"Fâtımîler tarafından 969'da kurulup başkent yapılan şehir hangisidir?","siklar":["Kahire","Fustat","İskenderiye","Kayrevan"],"dogru":0,"id":"t316"},
+{"kat":"baskentler","puan":600,"soru":"Moritanya'nın başkenti hangi şehirdir?","siklar":["Nuakşot","Nuadibu","Kiffa","Atar"],"dogru":0,"id":"t317"},
+{"kat":"baskentler","puan":600,"soru":"Aşağıdaki ülke-başkent eşleştirmelerinden hangisi YANLIŞTIR?","siklar":["Arnavutluk – Tiran","Senegal – Dakar","Somali – Hartum","Kosova – Priştine"],"dogru":2,"id":"t318"},
+{"kat":"baskentler","puan":600,"soru":"Kutadgu Bilig'in yazarı Yûsuf Has Hâcib'in doğduğu, Karahanlıların merkezlerinden olan şehir hangisidir?","siklar":["Kaşgar","Buhara","Otrar","Balasagun"],"dogru":3,"id":"t319"},
+{"kat":"baskentler","puan":600,"soru":"Genel kabule göre Anadolu Selçuklu Devleti'nin ilk başkenti hangi şehirdir?","siklar":["Konya","İznik","Kayseri","Sivas"],"dogru":1,"id":"t320"},
+{"kat":"sahabe","puan":200,"soru":"Müşriklerin işkence ettiği Hz. Bilâl'i satın alarak âzat eden sahabe kimdir?","siklar":["Hz. Ömer","Hz. Osman","Hz. Ebû Bekir","Hz. Abbas"],"dogru":2,"id":"t321"},
+{"kat":"sahabe","puan":200,"soru":"Mecûsî bir ailede doğup hakikati arayarak Medine'de Müslüman olan İran asıllı sahabe kimdir?","siklar":["Hz. Selmân","Hz. Süheyb","Hz. Bilâl","Hz. Ebû Zer"],"dogru":0,"id":"t322"},
+{"kat":"sahabe","puan":200,"soru":"Hz. Ebû Eyyûb el-Ensârî'nin türbesi İstanbul'un hangi ilçesindedir?","siklar":["Fatih","Üsküdar","Beyoğlu","Eyüpsultan"],"dogru":3,"id":"t323"},
+{"kat":"sahabe","puan":200,"soru":"Hz. Ömer döneminde Mısır'ı fetheden ve Fustat şehrini kuran sahabe kimdir?","siklar":["Hz. Hâlid b. Velîd","Hz. Amr b. Âs","Hz. Ebû Ubeyde","Hz. Sa'd b. Ebû Vakkâs"],"dogru":1,"id":"t324"},
+{"kat":"sahabe","puan":300,"soru":"Peygamberimizin “Her peygamberin bir havârîsi vardır, benim havârîm de ...” diyerek övdüğü sahabe kimdir?","siklar":["Hz. Zübeyr b. Avvâm","Hz. Talha","Hz. Sa'd b. Ebû Vakkâs","Hz. Abdurrahman b. Avf"],"dogru":0,"id":"t325"},
+{"kat":"sahabe","puan":300,"soru":"Annesi Hz. Sümeyye ve babası Hz. Yâsir müşriklerin işkencesiyle şehit edilen sahabe kimdir?","siklar":["Hz. Habbâb","Hz. Bilâl","Hz. Mus'ab","Hz. Ammâr"],"dogru":3,"id":"t326"},
+{"kat":"sahabe","puan":300,"soru":"Allah yolunda ilk ok atan Müslüman olarak bilinen sahabe kimdir?","siklar":["Hz. Zübeyr b. Avvâm","Hz. Sa'd b. Ebû Vakkâs","Hz. Hamza","Hz. Ubeyde b. Hâris"],"dogru":1,"id":"t327"},
+{"kat":"sahabe","puan":300,"soru":"Mescid-i Nebevî yanında kurduğu çadırda yaralıları tedavi eden, ilk Müslüman hemşire kabul edilen sahabe kimdir?","siklar":["Hz. Ümmü Eymen","Hz. Esmâ","Hz. Rufeyde","Hz. Şifâ"],"dogru":2,"id":"t328"},
+{"kat":"sahabe","puan":400,"soru":"Medine'de kardeşi Sa'd b. Rebî'in malının yarısını teklif etmesine “Bana çarşının yolunu göster” diyen sahabe kimdir?","siklar":["Hz. Osman","Hz. Talha","Hz. Zübeyr","Hz. Abdurrahman b. Avf"],"dogru":3,"id":"t329"},
+{"kat":"sahabe","puan":400,"soru":"Uhud'da Peygamberimize atılan oklara elini siper ettiği için eli çolak kalan aşere-i mübeşşereden sahabe kimdir?","siklar":["Hz. Zübeyr","Hz. Talha","Hz. Sa'd b. Ebû Vakkâs","Hz. Saîd b. Zeyd"],"dogru":1,"id":"t330"},
+{"kat":"sahabe","puan":400,"soru":"Uhud Savaşı'nda İslam sancağını taşırken şehit düşen sahabe kimdir?","siklar":["Hz. Hamza","Hz. Ali","Hz. Mus'ab b. Umeyr","Hz. Abdullah b. Cahş"],"dogru":2,"id":"t331"},
+{"kat":"sahabe","puan":400,"soru":"Müslüman olunca imanını Kâbe'de açıkça ilan edip dövülen, sade yaşayışıyla bilinen ve Rebeze'de vefat eden sahabe kimdir?","siklar":["Hz. Ebû Zer","Hz. Ebû Derdâ","Hz. Ebû Talha","Hz. Ebû Katâde"],"dogru":0,"id":"t332"},
+{"kat":"sahabe","puan":500,"soru":"Hicret ederken bütün malını müşriklere bırakan, Bizans diyarında büyüdüğü için “Rûmî” denilen sahabe kimdir?","siklar":["Hz. Selmân","Hz. Süheyb","Hz. Habbâb","Hz. Bilâl"],"dogru":1,"id":"t333"},
+{"kat":"sahabe","puan":500,"soru":"Demircilik yapan ve müşriklerin kızgın kömürler üzerine yatırarak işkence ettiği ilk Müslümanlardan sahabe kimdir?","siklar":["Hz. Ammâr b. Yâsir","Hz. Âmir b. Füheyre","Hz. Habbâb b. Eret","Hz. Bilâl-i Habeşî"],"dogru":2,"id":"t334"},
+{"kat":"sahabe","puan":500,"soru":"Ebû Talha'nın evlenme teklifine mehir olarak onun Müslüman olmasını şart koşan kadın sahabe kimdir?","siklar":["Hz. Ümmü Süleym","Hz. Ümmü Eymen","Hz. Ümmü Hakîm","Hz. Ümmü Atiyye"],"dogru":0,"id":"t335"},
+{"kat":"sahabe","puan":500,"soru":"Evs kabilesinin lideri olup Hendek'te aldığı ok yarası sebebiyle vefat eden sahabe kimdir?","siklar":["Hz. Sa'd b. Ubâde","Hz. Üseyd b. Hudayr","Hz. Muâz b. Cebel","Hz. Sa'd b. Muâz"],"dogru":3,"id":"t336"},
+{"kat":"sahabe","puan":600,"soru":"Suriye cephesinin başkomutanıyken Amvâs veba salgınında vefat eden aşere-i mübeşşereden sahabe kimdir?","siklar":["Hz. Hâlid b. Velîd","Hz. Saîd b. Zeyd","Hz. Ebû Ubeyde","Hz. Abdurrahman b. Avf"],"dogru":2,"id":"t337"},
+{"kat":"sahabe","puan":600,"soru":"Sıffîn Savaşı sonrasındaki tahkim olayında Hz. Ali tarafının hakemi olan sahabe kimdir?","siklar":["Hz. Amr b. Âs","Hz. Ammâr b. Yâsir","Hz. Abdullah b. Abbas","Hz. Ebû Mûsâ el-Eş'arî"],"dogru":3,"id":"t338"},
+{"kat":"sahabe","puan":600,"soru":"Peygamberimizin Medine'deki ilk vahiy kâtibi olarak bilinen sahabe kimdir?","siklar":["Hz. Zeyd b. Sâbit","Hz. Übey b. Kâ'b","Hz. Abdullah b. Mes'ûd","Hz. Muâviye"],"dogru":1,"id":"t339"},
+{"kat":"sahabe","puan":600,"soru":"Hz. Ebû Eyyûb el-Ensârî, hangi halifenin döneminde yapılan İstanbul kuşatmasında vefat etmiştir?","siklar":["Hz. Muâviye","Hz. Osman","Abdülmelik b. Mervân","Ömer b. Abdülazîz"],"dogru":0,"id":"t340"}];
+</script>
+<script>
+"use strict";
+/* ================================================================
+   BÜYÜK RİSK — ÇEKİRDEK
+   ================================================================ */
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function el(tag, cls, metin) { var e = document.createElement(tag); if (cls) e.className = cls; if (metin != null) e.textContent = metin; return e; }
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function kopya(o) { return JSON.parse(JSON.stringify(o)); }
+function sayiYaz(n) { n = Math.round(n); var e = n < 0 ? "−" : ""; return e + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function isaretli(n) { return (n > 0 ? "+" : n < 0 ? "−" : "±") + sayiYaz(Math.abs(n)); }
+function trBuyuk(s) { return String(s).toLocaleUpperCase("tr-TR"); }
+function dolu(s) { return typeof s === "string" && s.trim().length > 0; }
+function kisalt(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+function iki(n) { return (n < 10 ? "0" : "") + n; }
+function birlestir(a, b) { var o = kopya(a); for (var k in b) { if (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && o[k] && typeof o[k] === "object") { for (var j in b[k]) o[k][j] = b[k][j]; } else if (b[k] !== undefined) o[k] = b[k]; } return o; }
+
+/* ---------- depolama ---------- */
+var ANAHTAR = { ayar: DEPO_ON + ".ayar.v1", soru: DEPO_ON + ".sorular.v1", kat: DEPO_ON + ".kategoriler.v1", takim: DEPO_ON + ".takimlar.v1", surum: DEPO_ON + ".veriSurum", kullanilan: DEPO_ON + ".kullanilan.v1" };
+var Depo = {
+  oku: function (k) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  yaz: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+var AYAR, SORULAR, KATEGORILER, TAKIM_ADLARI, KULLANILAN;
+function katGecerli(c) { return c && typeof c === "object" && dolu(c.id) && dolu(c.ad); }
+function veriYukle() {
+  var a = Depo.oku(ANAHTAR.ayar);
+  AYAR = (a && typeof a === "object") ? birlestir(VARSAYILAN_AYAR, a) : kopya(VARSAYILAN_AYAR);
+  if (!(AYAR.takimSayi >= 2 && AYAR.takimSayi <= 15)) AYAR.takimSayi = 4;
+  if ([0, 1, 2].indexOf(AYAR.riskli) < 0) AYAR.riskli = 1;
+  if ([0, 60].indexOf(AYAR.sure) < 0) AYAR.sure = 60;
+  if (!Array.isArray(AYAR.katlar)) AYAR.katlar = VARSAYILAN_AYAR.katlar.slice();
+  var k = Depo.oku(ANAHTAR.kat);
+  KATEGORILER = Array.isArray(k) && k.length ? k.filter(katGecerli).map(function (c) { return { id: String(c.id), ad: trBuyuk(String(c.ad)).slice(0, 24) }; }) : kopya(VARSAYILAN_KATEGORILER);
+  if (!KATEGORILER.length) KATEGORILER = kopya(VARSAYILAN_KATEGORILER);
+  var s = Depo.oku(ANAHTAR.soru);
+  SORULAR = Array.isArray(s) ? s.filter(function (x) { return soruDogrula(x).length === 0; }) : null;
+  if (!SORULAR || !SORULAR.length) SORULAR = kopya(VARSAYILAN_SORULAR);
+  else if (Depo.oku(ANAHTAR.surum) !== VERI_SURUM) {
+    /* bu oyuna ait olmayan eski hazır sorular (s… kimlikli) çıkarılır; öğretmenin eklediği sorular korunur */
+    var bizim = {}; VARSAYILAN_SORULAR.forEach(function (x) { bizim[x.id] = true; });
+    SORULAR = SORULAR.filter(function (x) { return !/^[st]\d+$/.test(String(x.id)) || bizim[x.id]; });
+    var varOlan = {}; SORULAR.forEach(function (x) { varOlan[x.id] = true; varOlan["m:" + x.soru] = true; });
+    VARSAYILAN_SORULAR.forEach(function (x) { if (!varOlan[x.id] && !varOlan["m:" + x.soru]) SORULAR.push(kopya(x)); });
+    VARSAYILAN_KATEGORILER.forEach(function (c) { if (!KATEGORILER.some(function (y) { return y.id === c.id; })) KATEGORILER.push(kopya(c)); });
+    /* artık hazır pakette olmayan ve içinde öğretmen sorusu kalmayan eski kategoriler kaldırılır */
+    KATEGORILER = KATEGORILER.filter(function (c) { return VARSAYILAN_KATEGORILER.some(function (y) { return y.id === c.id; }) || SORULAR.some(function (q) { return q.kat === c.id; }); });
+    if (Array.isArray(AYAR.katlar)) { AYAR.katlar = AYAR.katlar.filter(function (id) { return KATEGORILER.some(function (c) { return c.id === id; }); }); ayarKaydet(); }
+    soruKaydet(); katKaydet();
+  }
+  Depo.yaz(ANAHTAR.surum, VERI_SURUM);
+  var t = Depo.oku(ANAHTAR.takim);
+  TAKIM_ADLARI = VARSAYILAN_TAKIM_AD.slice();
+  if (Array.isArray(t)) t.forEach(function (x, i) { if (i < 15 && dolu(x)) TAKIM_ADLARI[i] = trBuyuk(x.trim()).slice(0, 12); });
+  var ku = Depo.oku(ANAHTAR.kullanilan); KULLANILAN = (ku && typeof ku === "object" && !Array.isArray(ku)) ? ku : {};
+}
+function ayarKaydet() { Depo.yaz(ANAHTAR.ayar, AYAR); }
+function soruKaydet() { Depo.yaz(ANAHTAR.soru, SORULAR); }
+function katKaydet() { Depo.yaz(ANAHTAR.kat, KATEGORILER); }
+function takimAdKaydet() { Depo.yaz(ANAHTAR.takim, TAKIM_ADLARI); }
+function kullanilanKaydet() { Depo.yaz(ANAHTAR.kullanilan, KULLANILAN); }
+function katAd(id) { var k = KATEGORILER.filter(function (x) { return x.id === id; })[0]; return k ? k.ad : "GENEL"; }
+function soruDogrula(x) {
+  var h = [];
+  if (!x || typeof x !== "object" || Array.isArray(x)) return ["Kayıt bir nesne olmalı."];
+  if (!dolu(x.soru)) h.push("Soru metni boş.");
+  else if (x.soru.trim().length > 220) h.push("Soru en fazla 220 karakter olabilir.");
+  if (PUANLAR.indexOf(x.puan) < 0) h.push("Puan 200, 300, 400, 500 ya da 600 olmalı.");
+  if (!KATEGORILER || !KATEGORILER.some(function (k) { return k.id === x.kat; })) h.push("Kategori geçersiz.");
+  if (!Array.isArray(x.siklar) || x.siklar.length !== 4 || !x.siklar.every(dolu)) h.push("Dört şıkkın tamamı yazılmalı.");
+  else {
+    if (x.siklar.some(function (s) { return s.trim().length > 60; })) h.push("Bir şık en fazla 60 karakter olabilir.");
+    var t = x.siklar.map(function (s) { return trBuyuk(s.trim()); });
+    if (t.some(function (s, i) { return t.indexOf(s) !== i; })) h.push("Şıklar birbirinden farklı olmalı.");
+  }
+  if ([0, 1, 2, 3].indexOf(x.dogru) < 0) h.push("Doğru şık A, B, C ya da D olmalı.");
+  return h;
+}
+function yeniSoruId() { var n = SORULAR.length + 1; while (SORULAR.some(function (k) { return k.id === "u" + n; })) n++; return "u" + n; }
+function yeniKatId() { var n = 1; while (KATEGORILER.some(function (k) { return k.id === "k" + n; })) n++; return "k" + n; }
+/* kategori oynanabilir mi: üç turda soru tekrarı olmaması için her puan seviyesinde en az TUR_SAYISI soru */
+function katSeviyeSayi(id, p) { return SORULAR.filter(function (s) { return s.kat === id && s.puan === p; }).length; }
+function katEksik(id) { return PUANLAR.filter(function (p) { return katSeviyeSayi(id, p) < TUR_SAYISI; }); }
+function katSayi(id) { return SORULAR.filter(function (s) { return s.kat === id; }).length; }
+
+/* ---------- ses (Web Audio sentezi) ---------- */
+var Ses = {
+  ctx: null, ana: null,
+  hazirla: function () {
+    try {
+      if (this.ctx) { if (this.ctx.state === "suspended") this.ctx.resume(); return; }
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      this.ctx = new AC(); this.ana = this.ctx.createGain(); this.ana.gain.value = 0.7; this.ana.connect(this.ctx.destination);
+    } catch (e) { this.ctx = null; }
+  },
+  acik: function () { return !!(AYAR && AYAR.ses && this.ctx); },
+  ton: function (f, sure, tip, h, gec, f2) {
+    if (!this.acik()) return;
+    try {
+      var c = this.ctx, t = c.currentTime + (gec || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = tip || "sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + sure);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(h || 0.15, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + sure);
+      o.connect(g); g.connect(this.ana); o.start(t); o.stop(t + sure + 0.05);
+    } catch (e) { /* sessiz devam */ }
+  },
+  gurultu: function (sure, frek, h, gec, frek2) {
+    if (!this.acik()) return;
+    try {
+      var c = this.ctx, t = c.currentTime + (gec || 0), n = Math.floor(c.sampleRate * sure), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      var s = c.createBufferSource(); s.buffer = b;
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 1.2; f.frequency.setValueAtTime(frek, t); if (frek2) f.frequency.exponentialRampToValueAtTime(frek2, t + sure);
+      var g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(h, t + sure * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + sure);
+      s.connect(f); f.connect(g); g.connect(this.ana); s.start(t); s.stop(t + sure + 0.05);
+    } catch (e) { /* sessiz devam */ }
+  },
+  cal: function (ad) {
+    if (!this.acik()) return;
+    var s = this;
+    switch (ad) {
+      case "tik": s.ton(1000, 0.04, "sine", 0.05); break;
+      case "harf": s.ton(600, 0.06, "triangle", 0.07); break;
+      case "dogru": s.ton(700, 0.12, "sine", 0.11); s.ton(1050, 0.22, "sine", 0.09, 0.07); break;
+      case "yanlis": s.ton(240, 0.26, "triangle", 0.11, 0, 190); s.gurultu(0.15, 400, 0.05); break;
+      case "cozuldu": [523, 659, 784, 1047].forEach(function (f, i) { s.ton(f, 0.5, "sine", 0.08, i * 0.08); }); break;
+      case "kapandi": s.ton(110, 0.9, "sine", 0.22); s.ton(165, 0.8, "triangle", 0.06, 0.05, 110); s.gurultu(0.5, 200, 0.12); break;
+      case "ipucu": s.ton(392, 0.12, "triangle", 0.08); s.ton(523, 0.2, "triangle", 0.07, 0.08); break;
+      case "sayac": s.ton(1400, 0.05, "square", 0.03); break;
+      case "sira": s.ton(440, 0.14, "sine", 0.08); s.ton(660, 0.2, "sine", 0.07, 0.1); break;
+      case "gecis": s.gurultu(0.7, 300, 0.18, 0, 5000); break;
+      case "bitti": s.ton(440, 0.5, "sawtooth", 0.04); s.ton(220, 0.7, "sine", 0.12); break;
+      case "risk": [196, 247, 294, 392].forEach(function (f, i) { s.ton(f, 0.9, "sawtooth", 0.035, i * 0.12); s.ton(f, 0.9, "sine", 0.09, i * 0.12); }); s.gurultu(0.9, 300, 0.08, 0, 2400); break;
+      case "kilit": s.ton(520, 0.08, "square", 0.04); s.ton(780, 0.14, "sine", 0.07, 0.06); break;
+      case "joker": s.ton(880, 0.1, "triangle", 0.08); s.ton(660, 0.1, "triangle", 0.08, 0.1); s.ton(440, 0.18, "triangle", 0.08, 0.2); break;
+      case "fanfar": [262, 330, 392, 523, 659].forEach(function (f, i) { s.ton(f, 1.3, "sine", 0.07, i * 0.1); s.ton(f * 2, 0.9, "triangle", 0.02, i * 0.1); }); s.ton(60, 0.8, "sine", 0.3); break;
+    }
+  }
+};
+
+/* ---------- sahne ve ekranlar ---------- */
+var Sahne = {
+  olcekle: function () {
+    var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1920, h / 1080);
+    if (!(s > 0)) s = 1;
+    $("#sahne").style.transform = "translate(" + Math.round((w - 1920 * s) / 2) + "px," + Math.round((h - 1080 * s) / 2) + "px) scale(" + s + ")";
+  },
+  tamMi: function () { return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement); },
+  tamEkran: function () {
+    try {
+      if (Sahne.tamMi()) { (document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen).call(document); return; }
+      var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen || d.mozRequestFullScreen;
+      if (!f) { Bildirim.goster("Tam ekran için F11 tuşuna basın."); return; }
+      var p = f.call(d); if (p && p.catch) p.catch(function () { Bildirim.goster("Tam ekran açılamadı. F11 tuşunu deneyin."); });
+    } catch (e) { Bildirim.goster("Tam ekran için F11 tuşuna basın."); }
+  }
+};
+var Ekran = {
+  simdiki: null, gecisVar: false,
+  goster: function (ad) {
+    $$(".ekran").forEach(function (e) { e.classList.remove("aktif"); });
+    $("#e-" + ad).classList.add("aktif"); Ekran.simdiki = ad;
+    $("#skorbord").classList.toggle("acik", ad === "pano" || ad === "soru");
+    var mz = $("#menu-yuzen"); if (mz) mz.classList.toggle("gizli", !(typeof OYUN !== "undefined" && OYUN && (ad === "risk" || ad === "tur")));
+  },
+  gec: function (ad, hazirla) {
+    var p = $("#perde");
+    if (Ekran.gecisVar) { if (hazirla) hazirla(); Ekran.goster(ad); return; }
+    Ekran.gecisVar = true; Ses.cal("gecis");
+    p.classList.remove("oyna"); void p.offsetWidth; p.classList.add("oyna");
+    setTimeout(function () { if (hazirla) hazirla(); Ekran.goster(ad); }, 430);
+    setTimeout(function () { p.classList.remove("oyna"); Ekran.gecisVar = false; }, 920);
+  }
+};
+var Bildirim = {
+  goster: function (m) {
+    var t = el("div", "toast", m), k = $("#toastlar");
+    k.appendChild(t); while (k.children.length > 2) k.removeChild(k.firstChild);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+  }
+};
+var Modal = {
+  acik: false,
+  ac: function (o) {
+    var k = $("#katman-modal"); k.innerHTML = "";
+    var kutu = el("div", "m-kutu");
+    if (o.genislik) kutu.style.width = o.genislik + "px";
+    if (o.renk) kutu.style.borderTopColor = o.renk;
+    if (o.baslik) { var h = el("h2"); h.innerHTML = (o.ust ? "<small>" + esc(o.ust) + "</small>" : "") + esc(o.baslik); kutu.appendChild(h); }
+    var ic = el("div", "m-icerik"); if (o.dugum) ic.appendChild(o.dugum); else if (o.html) ic.innerHTML = o.html; kutu.appendChild(ic);
+    var alt = el("div", "m-butonlar");
+    (o.butonlar || [{ etiket: "TAMAM", sinif: "ana" }]).forEach(function (b) {
+      var x = el("button", "btn kucuk " + (b.sinif || ""), b.etiket);
+      x.addEventListener("click", function () { Ses.cal("tik"); if (b.kapatma !== false) Modal.kapat(); if (b.fn) b.fn(); });
+      alt.appendChild(x);
+    });
+    kutu.appendChild(alt); k.appendChild(kutu); k.classList.add("aktif"); Modal.acik = true; sayacDuraklat();
+    return kutu;
+  },
+  kapat: function () { var k = $("#katman-modal"); k.classList.remove("aktif"); k.innerHTML = ""; Modal.acik = false; setTimeout(function () { if (!Modal.acik) sayacSurdur(); }, 0); },
+  onay: function (baslik, metin, evet, fn, vazgec) { Modal.ac({ baslik: baslik, html: "<p>" + esc(metin) + "</p>", butonlar: [{ etiket: "VAZGEÇ", fn: vazgec }, { etiket: evet, sinif: "ana", fn: fn }] }); }
+};
+/* ---------- sayaç ---------- */
+function Sayac(ms, tik, bitti) { this.toplam = ms; this.kalan = ms; this.tik = tik; this.bitti = bitti; this.id = null; this.sonSn = -1; }
+Sayac.prototype.baslat = function () {
+  var self = this; this.dur(); this.son = Date.now();
+  this.id = setInterval(function () {
+    var n = Date.now(); self.kalan -= (n - self.son); self.son = n;
+    if (self.kalan <= 0) { self.kalan = 0; self.dur(); if (self.tik) self.tik(0, 0); if (self.bitti) self.bitti(); return; }
+    if (self.tik) self.tik(self.kalan, self.kalan / self.toplam);
+    var sn = Math.ceil(self.kalan / 1000); if (sn !== self.sonSn) { self.sonSn = sn; if (sn <= 5) Ses.cal("sayac"); }
+  }, 100);
+  if (this.tik) this.tik(this.kalan, this.kalan / this.toplam);
+  return this;
+};
+Sayac.prototype.dur = function () { if (this.id) { clearInterval(this.id); this.id = null; } };
+var AKTIF_SAYAC = null;
+function sayacKur(ms, tik, bitti) { if (AKTIF_SAYAC) AKTIF_SAYAC.dur(); AKTIF_SAYAC = new Sayac(ms, tik, bitti); return AKTIF_SAYAC.baslat(); }
+function sayacDurdur() { if (AKTIF_SAYAC) { AKTIF_SAYAC.dur(); AKTIF_SAYAC.duraklatildi = false; } }
+function sayacDuraklat() { if (AKTIF_SAYAC && AKTIF_SAYAC.id) { AKTIF_SAYAC.dur(); AKTIF_SAYAC.duraklatildi = true; } }
+function sayacSurdur() { if (AKTIF_SAYAC && AKTIF_SAYAC.duraklatildi) { AKTIF_SAYAC.duraklatildi = false; AKTIF_SAYAC.baslat(); } }
+
+function segler(liste, mevcut, fn, sinif) {
+  var d = el("div", "segler" + (sinif ? " " + sinif : ""));
+  liste.forEach(function (s) {
+    var b = el("button", "seg" + (s[0] === mevcut ? " secili" : ""), s[1]);
+    b.addEventListener("click", function () { Ses.cal("tik"); $$(".seg", d).forEach(function (x) { x.classList.remove("secili"); }); b.classList.add("secili"); fn(s[0]); });
+    d.appendChild(b);
+  });
+  return d;
+}
+function sesDugmeleri() { var b = $("#b-ses"); if (b) b.textContent = AYAR.ses ? "SES · AÇIK" : "SES · KAPALI"; }
+function sesDegistir() { AYAR.ses = !AYAR.ses; ayarKaydet(); Ses.hazirla(); sesDugmeleri(); if (AYAR.ses) Ses.cal("sira"); Bildirim.goster(AYAR.ses ? "Ses açık" : "Ses kapalı"); }
+</script>
+<script>
+"use strict";
+/* ================================================================
+   BÜYÜK RİSK — OYUN AKIŞI
+   ================================================================ */
+var OYUN = null, Q = null;
+var ZAMANLAYICILAR = [];
+function gecikme(fn, ms) { var id = setTimeout(function () { ZAMANLAYICILAR = ZAMANLAYICILAR.filter(function (x) { return x !== id; }); fn(); }, ms); ZAMANLAYICILAR.push(id); return id; }
+function zamanlayicilariTemizle() { ZAMANLAYICILAR.forEach(function (id) { clearTimeout(id); }); ZAMANLAYICILAR = []; sayacDurdur(); }
+function renk(ti) { return TAKIM_RENK[OYUN.takimlar[ti].renk]; }
+function renkVer(e, r) { e.style.setProperty("--c", r.hex); e.style.setProperty("--cr", r.rgb); }
+function tAd(ti) { return OYUN.takimlar[ti].ad; }
+function siralama() { return OYUN.takimlar.map(function (t, i) { return i; }).sort(function (a, b) { return OYUN.takimlar[b].puan - OYUN.takimlar[a].puan || a - b; }); }
+function sayiAnim(span, a, b) {
+  var t0 = Date.now(), d = 700;
+  (function f() { var p = Math.min(1, (Date.now() - t0) / d); p = 1 - Math.pow(1 - p, 3); span.textContent = sayiYaz(a + (b - a) * p); if (p < 1) window.requestAnimationFrame(f); })();
+}
+function puanEkle(ti, delta) {
+  if (!delta || !OYUN) return;
+  var t = OYUN.takimlar[ti], eski = t.puan; t.puan += delta;
+  $$('[data-puan="' + ti + '"]').forEach(function (s) { sayiAnim(s, eski, t.puan); });
+  var sp = $('#skorbord.acik [data-puan="' + ti + '"]');
+  if (sp) {
+    var kap = $("#skorbord"), r = sp.getBoundingClientRect(), s = $("#sahne").getBoundingClientRect(), olc = s.width / 1920;
+    var u = el("div", "ucan", isaretli(delta));
+    u.style.color = delta > 0 ? "var(--yesil)" : "var(--amber)";
+    var x = (r.left - s.left) / olc, ayni = $$(".ucan", kap).length;
+    u.style.left = (x - 10 + ayni * 70) + "px"; u.style.top = ($("#skorbord .sik15") ? 110 : 100) + "px";
+    kap.appendChild(u); setTimeout(function () { if (u.parentNode) u.parentNode.removeChild(u); }, 1600);
+  }
+}
+
+/* ---------- soru seçimi (oturumlar arası tekrarı azaltır) ---------- */
+function soruSec(kat, puan, haric) {
+  var havuz = SORULAR.filter(function (s) { return s.kat === kat && s.puan === puan && (!haric || !haric[s.id]); });
+  if (!havuz.length) return null;
+  var yeni = havuz.filter(function (s) { return !KULLANILAN[s.id]; });
+  if (!yeni.length) { havuz.forEach(function (s) { delete KULLANILAN[s.id]; }); yeni = havuz; }
+  return yeni[Math.floor(Math.random() * yeni.length)];
+}
+
+/* ---------- genel akış ---------- */
+var Oyun = {
+  baslat: function (sayi, katlar, riskli) {
+    Oyun.durdur();
+    OYUN = { takimlar: [], katlar: katlar.slice(), pano: [], sira: 0, aktif: 0, gecmis: [], bitti: false, tur: 0, riskli: riskli, kullanildi: {} };
+    for (var i = 0; i < sayi; i++) OYUN.takimlar.push({ ad: TAKIM_ADLARI[i], renk: i, puan: 0, joker: false, ist: { dogru: 0, yanlis: 0, kazanc: 0, joker: 0 } });
+    Oyun.turKur();
+    Ekran.gec("pano", Pano.ciz);
+  },
+  /* yeni tur panosu: bu oyunda daha önce panoya gelmiş hiçbir soru tekrar seçilmez */
+  turKur: function () {
+    OYUN.tur++; OYUN.pano = []; OYUN.torba = [];
+    OYUN.takimlar.forEach(function (t) { t.joker = false; });
+    OYUN.katlar.forEach(function (kat) {
+      var sut = [];
+      PUANLAR.forEach(function (p) {
+        var s = soruSec(kat, p, OYUN.kullanildi);
+        if (s) OYUN.kullanildi[s.id] = true;
+        sut.push({ kat: kat, puan: p, soru: s, bitti: !s, kim: -1, riskli: false, kazanc: 0 });
+      });
+      OYUN.pano.push(sut);
+    });
+    /* riskli kutular: 200'lük satır dışında, farklı sütunlarda */
+    var sutunlar = karistir(OYUN.pano.map(function (x, i) { return i; }));
+    for (var r = 0; r < OYUN.riskli && r < sutunlar.length; r++) {
+      var k = OYUN.pano[sutunlar[r]][1 + Math.floor(Math.random() * 4)]; if (k.soru) k.riskli = true;
+    }
+  },
+  sonrakiTur: function () {
+    if (!OYUN) return;
+    Oyun.durdur(); Modal.kapat();
+    if (OYUN.tur >= TUR_SAYISI) { Bitis.goster(); return; }
+    TurArasi.goster();
+  },
+  durdur: function () { zamanlayicilariTemizle(); Q = null; },
+  kalan: function () { var n = 0; OYUN.pano.forEach(function (s) { s.forEach(function (k) { if (!k.bitti) n++; }); }); return n; },
+  cik: function () { Oyun.durdur(); Modal.kapat(); OYUN = null; Skor.ciz(); AnaEkran.goster(); }
+};
+
+/* ---------- skorbord ---------- */
+var Skor = {
+  ciz: function () {
+    var k = $("#skorbord");
+    if (!OYUN) { k.innerHTML = ""; return; }
+    var n = OYUN.takimlar.length, kalan = Oyun.kalan(), top = OYUN.pano.length * 5;
+    var h = '<div class="rozet"><b>' + iki(kalan) + '</b><span><small>' + (n > 8 ? "KALAN KUTU" : "KALAN KUTU · " + kalan + " / " + top) + '</small>' + OYUN.tur + ". TUR / " + TUR_SAYISI + '</span></div><button class="btn menu-btn" id="sk-menu">MENÜ</button><span class="bos"></span><div class="plakalar' + (n > 4 ? " sik" : "") + (n > 6 && n <= 8 ? " sik8" : "") + (n > 8 ? " sik15" : "") + '">';
+    OYUN.takimlar.forEach(function (t, ti) {
+      var r = TAKIM_RENK[t.renk], cls = "takim" + (OYUN.aktif === ti ? " aktif" : (OYUN.aktif >= 0 ? " silik" : ""));
+      h += '<div class="' + cls + '" style="--c:' + r.hex + ';--cr:' + r.rgb + '"><b>' + esc(t.ad) + '</b><span data-puan="' + ti + '">' + sayiYaz(t.puan) + '</span></div>';
+    });
+    k.innerHTML = h + "</div>";
+    $("#sk-menu").addEventListener("click", function () { Ses.cal("tik"); Menu.ac(); });
+  }
+};
+
+/* ---------- pano ---------- */
+var Pano = {
+  kilit: false,
+  /* her takımın bu turdaki puan torbası: her puan değerinden birer tane; böylece puanlar takımlara eşit dağılır */
+  torba: function (ti) {
+    if (!OYUN.torba) OYUN.torba = [];
+    if (!OYUN.torba[ti] || !OYUN.torba[ti].length) OYUN.torba[ti] = PUANLAR.slice();
+    return OYUN.torba[ti];
+  },
+  /* sütunda bu takıma verilebilecek açık kutular */
+  adaylar: function (c, ti) {
+    var t = Pano.torba(ti);
+    return OYUN.pano[c].map(function (k, r) { return r; }).filter(function (r) { var k = OYUN.pano[c][r]; return !k.bitti && t.indexOf(k.puan) >= 0; });
+  },
+  uygunlar: function (ti) {
+    var l = OYUN.pano.map(function (s, c) { return c; }).filter(function (c) { return Pano.adaylar(c, ti).length > 0; });
+    if (!l.length) l = OYUN.pano.map(function (s, c) { return c; }).filter(function (c) { return OYUN.pano[c].some(function (k) { return !k.bitti; }); });
+    return l;
+  },
+  ciz: function () {
+    if (!OYUN) return;
+    OYUN.aktif = OYUN.sira; Skor.ciz(); Pano.kilit = false;
+    var p = $("#pano"), n = OYUN.pano.length; p.innerHTML = "";
+    var link = OYUN.tur < TUR_SAYISI; p.classList.add("linkli");
+    var tb = $("#pano-tur"); tb.classList.toggle("gizli", !link); tb.textContent = (OYUN.tur + 1) + ". TURA GEÇ ›";
+    var rs = renk(OYUN.sira);
+    $("#pano-bilgi").innerHTML = '<em style="color:' + rs.hex + '">' + esc(tAd(OYUN.sira)) + "</em> KATEGORİ SEÇİYOR <small>· SORUNUN PUANI KUTU AÇILINCA BELLİ OLUR · HER GRUBA HER TURDA 200–600 ARASI HER PUANDAN BİRER SORU DÜŞER</small>";
+    p.style.gridTemplateColumns = "repeat(" + n + ",minmax(0,400px))";
+    var kf = n <= 6 ? 25 : n <= 8 ? 21 : n <= 11 ? 17 : 14, sf = n <= 6 ? 76 : n <= 8 ? 62 : n <= 11 ? 48 : 38;
+    p.style.setProperty("--kf", kf + "px"); p.style.setProperty("--sf", sf + "px"); p.classList.toggle("dar", n > 8);
+    var gen = Math.min(400, (1832 - (n - 1) * (n > 8 ? 8 : 12)) / n) - (n > 8 ? 12 : 28);
+    var uygun = Pano.uygunlar(OYUN.sira);
+    OYUN.pano.forEach(function (sut) {
+      var ad = katAd(sut[0].kat), d = el("div", "pk", ad);
+      var enUzun = Math.max.apply(null, ad.split(/\s+/).map(function (w) { return w.length; }));
+      var f = Math.min(kf, Math.floor(gen / (enUzun * 0.68))); if (f < kf) d.style.fontSize = f + "px";
+      p.appendChild(d);
+    });
+    /* her sütunda önce açılmış kutular (puan sırasıyla), sonra kapalı “?” kutuları */
+    var duzen = OYUN.pano.map(function (sut) {
+      var acik = sut.map(function (k, r) { return r; }).filter(function (r) { return sut[r].bitti; }).sort(function (a, b) { return sut[a].puan - sut[b].puan; });
+      var kapali = sut.map(function (k, r) { return r; }).filter(function (r) { return !sut[r].bitti; });
+      return acik.concat(kapali);
+    });
+    for (var s0 = 0; s0 < 5; s0++) (function (sira) { OYUN.pano.forEach(function (sut, c) {
+      var r = duzen[c][sira], k = sut[r], b;
+      if (k.bitti) {
+        b = el("button", "kutu bitti" + (k.puan >= 500 ? " zor" : "")); b.disabled = true; b.setAttribute("data-k", c + "-" + r);
+        if (k.kim >= 0) { var rr = renk(k.kim); b.innerHTML = '<span class="kim" style="--c:' + rr.hex + '"><em>' + isaretli(k.kazanc) + "</em>" + esc(tAd(k.kim)) + "</span>"; }
+        else b.innerHTML = '<span class="kim yok"><em>' + k.puan + "</em>" + (!k.soru ? "SORU YOK" : k.riskli ? "RİSKLİ" : n > 8 ? "—" : "BİLEN OLMADI") + "</span>";
+      } else {
+        var ok = uygun.indexOf(c) >= 0;
+        b = el("button", "kutu gizem" + (ok ? "" : " kapali")); b.setAttribute("data-kat", c);
+        b.innerHTML = "?<small>" + (ok ? "SORU" : "UYGUN DEĞİL") + "</small>";
+        if (ok) b.addEventListener("click", function () { Pano.sec(c, b); }); else b.disabled = true;
+      }
+      p.appendChild(b);
+    }); })(s0);
+  },
+  sec: function (c, tus) {
+    if (!OYUN || Modal.acik || Ekran.gecisVar || Pano.kilit) return;
+    var ti = OYUN.sira;
+    if (Pano.uygunlar(ti).indexOf(c) < 0) { Bildirim.goster("Bu kategoride sıradaki gruba uygun puanlı soru kalmadı"); return; }
+    var aday = Pano.adaylar(c, ti);
+    if (!aday.length) aday = OYUN.pano[c].map(function (k, r) { return r; }).filter(function (r) { return !OYUN.pano[c][r].bitti; });
+    if (!aday.length) return;
+    var r = aday[Math.floor(Math.random() * aday.length)], k = OYUN.pano[c][r];
+    var t = Pano.torba(ti), i = t.indexOf(k.puan); if (i >= 0) t.splice(i, 1);
+    Pano.kilit = true; Ses.cal(k.riskli ? "risk" : "kilit");
+    if (tus) { tus.classList.remove("gizem"); tus.classList.add("acilan"); tus.innerHTML = k.puan + "<small>" + (k.riskli ? "RİSKLİ KUTU" : seviyeAd(k.puan)) + "</small>"; }
+    gecikme(function () { if (k.riskli) Risk.ac(c, r); else Soru.ac(c, r, 0); }, 900);
+  }
+};
+
+/* ---------- riskli kutu ---------- */
+var Risk = {
+  R: null,
+  sinir: function (ti) { var p = OYUN.takimlar[ti].puan; return { min: 100, max: Math.max(600, Math.floor(p / 100) * 100) }; },
+  ac: function (c, r) {
+    var ti = OYUN.sira, s = Risk.sinir(ti), k = OYUN.pano[c][r];
+    Risk.R = { c: c, r: r, ti: ti, bahis: Math.min(s.max, k.puan) };
+    Ekran.gec("risk", function () {
+      var rr = renk(ti); renkVer($("#e-risk"), rr);
+      $("#r-et").textContent = katAd(k.kat) + " · " + k.puan + " PUANLIK KUTU";
+      $("#r-takim").textContent = tAd(ti) + " · PUANI " + sayiYaz(OYUN.takimlar[ti].puan);
+      $("#r-sinir").textContent = "BAHİS EN AZ " + s.min + " · EN ÇOK " + sayiYaz(s.max);
+      Risk.ciz();
+    });
+  },
+  degis: function (d) { var R = Risk.R, s = Risk.sinir(R.ti); R.bahis = Math.max(s.min, Math.min(s.max, R.bahis + d)); Ses.cal("tik"); Risk.ciz(); },
+  ata: function (v) { var R = Risk.R, s = Risk.sinir(R.ti); R.bahis = v === "max" ? s.max : s.min; Ses.cal("tik"); Risk.ciz(); },
+  ciz: function () {
+    var R = Risk.R, s = Risk.sinir(R.ti);
+    $("#r-deger").textContent = sayiYaz(R.bahis);
+    $("#r-e5").disabled = $("#r-e1").disabled = R.bahis <= s.min;
+    $("#r-a5").disabled = $("#r-a1").disabled = R.bahis >= s.max;
+  },
+  onay: function () { var R = Risk.R; if (!R) return; Ses.cal("kilit"); Risk.R = null; Soru.ac(R.c, R.r, R.bahis); }
+};
+
+/* ---------- soru ekranı ---------- */
+var Soru = {
+  ac: function (c, r, bahis) {
+    var k = OYUN.pano[c][r], s = k.soru, sira = karistir([0, 1, 2, 3]);
+    Q = { c: c, r: r, k: k, s: s, sira: sira, dogru: sira.indexOf(s.dogru), ti: OYUN.sira, ilk: OYUN.sira, denedi: {}, elenen: {}, joker: {}, secili: -1,
+      asama: "cevap", riskli: !!bahis, puan: bahis || k.puan, sonuc: null, kilitSayi: 0 };
+    OYUN.aktif = Q.ti;
+    $("#q-sure").classList.add("gizli");
+    Ekran.gec("soru", function () { Skor.ciz(); Soru.ciz(); Soru.sureBaslat(); });
+  },
+  /* soru süresi: cevap veren her takıma AYAR.sure saniye */
+  sureBaslat: function () {
+    var k = $("#q-sure");
+    if (!Q || !AYAR.sure || Q.asama !== "cevap") { k.classList.add("gizli"); sayacDurdur(); return; }
+    k.classList.remove("gizli");
+    sayacKur(AYAR.sure * 1000, function (kalan, oran) {
+      $("b", k).textContent = Math.ceil(kalan / 1000); $(".bar i", k).style.width = (oran * 100) + "%";
+      k.classList.toggle("kritik", kalan <= 10000);
+    }, Soru.sureBitti);
+  },
+  sureDur: function () { sayacDurdur(); $("#q-sure").classList.add("gizli"); },
+  sureBitti: function () {
+    if (!Q || Q.asama !== "cevap") return;
+    var ti = Q.ti, t = OYUN.takimlar[ti], tStil = ' style="--c:' + renk(ti).hex + '"';
+    Ses.cal("kapandi"); Q.denedi[ti] = true; Q.secili = -1; Q.kilitSayi++; $("#q-sure").classList.add("gizli");
+    if (Q.riskli) {
+      t.ist.yanlis++; puanEkle(ti, -Q.puan);
+      Soru.durum('<span class="notr">SÜRE DOLDU</span><em' + tStil + ">" + esc(tAd(ti)) + '</em><span class="notr">−' + sayiYaz(Q.puan) + "</span>");
+      Soru.goster(true); return;
+    }
+    Q.sonuc = Q.sonuc || { kim: -1, kazanc: 0 };
+    Soru.durum('<span class="notr">SÜRE DOLDU</span><em' + tStil + ">" + esc(tAd(ti)) + "</em>");
+    var kalanT = OYUN.takimlar.filter(function (x, j) { return !Q.denedi[j]; }).length;
+    if (kalanT === 0) { Soru.goster(true); return; }
+    Q.asama = "hak"; Soru.ciz();
+  },
+  kalanSik: function () { var n = 0; for (var i = 0; i < 4; i++) if (!Q.elenen[i] && !Q.joker[i]) n++; return n; },
+  jokerOlur: function () { return AYAR.joker && Q.asama === "cevap" && Q.ti === Q.ilk && Q.kilitSayi === 0 && !OYUN.takimlar[Q.ti].joker && !Object.keys(Q.joker).length; },
+  ciz: function () {
+    if (!Q) return;
+    var k = Q.k, u = $("#q-ust");
+    u.innerHTML = "";
+    u.appendChild(el("span", "cip cyan", katAd(k.kat)));
+    u.appendChild(el("span", "cip puan", Q.riskli ? "RİSKLİ KUTU · BAHİS " + sayiYaz(Q.puan) : k.puan + " PUAN"));
+    u.appendChild(el("span", "cip" + (k.puan >= 500 ? " amber" : ""), seviyeAd(k.puan)));
+    var m = $("#q-metin"); m.textContent = Q.s.soru;
+    var uz = Q.s.soru.length; m.style.fontSize = (uz > 150 ? 40 : uz > 110 ? 44 : uz > 70 ? 48 : 54) + "px";
+    var sk = $("#q-siklar"); sk.innerHTML = "";
+    Q.sira.forEach(function (orj, i) {
+      var b = el("button", "secenek"), metin = Q.s.siklar[orj];
+      b.innerHTML = "<i>" + HARFLER[i] + "</i><span></span>"; $("span", b).textContent = metin;
+      if (metin.length > 34) b.style.fontSize = "29px";
+      var bitti = Q.asama === "bitti";
+      if (Q.joker[i]) b.classList.add("elendi");
+      else if (Q.elenen[i]) b.classList.add("yanlis");
+      if (bitti && i === Q.dogru) b.classList.add("dogru");
+      else if (bitti && !Q.elenen[i] && !Q.joker[i]) b.classList.add("silik");
+      if (!bitti && Q.secili === i) b.classList.add("secili");
+      b.disabled = bitti || Q.asama !== "cevap" || !!Q.elenen[i] || !!Q.joker[i];
+      b.setAttribute("data-sik", i);
+      b.addEventListener("click", function () { Soru.sec(i); });
+      sk.appendChild(b);
+    });
+    Soru.altCiz();
+  },
+  durum: function (html) { $("#q-durum").innerHTML = html; },
+  altCiz: function () {
+    var d = $("#q-dugmeler"), tk = $("#q-takimlar"); d.innerHTML = ""; tk.innerHTML = "";
+    var tr = renk(Q.ti), tStil = ' style="--c:' + tr.hex + '"';
+    var dug = function (metin, sinif, fn, kapali) { var b = el("button", "btn " + (sinif || ""), metin); if (kapali) b.disabled = true; b.addEventListener("click", function () { if (!b.disabled) fn(); }); d.appendChild(b); return b; };
+    if (Q.asama === "cevap") {
+      if (!Q.sonuc) Soru.durum("<small>CEVAP VEREN</small><em" + tStil + ">" + esc(tAd(Q.ti)) + "</em><small>" + (Q.riskli ? "· YANLIŞTA BAHİS KAYBEDİLİR" : AYAR.ceza ? "· YANLIŞTA −" + Q.puan : "") + "</small>");
+      if (AYAR.joker) {
+        var jk = OYUN.takimlar[Q.ti].joker;
+        dug(jk ? "%50 JOKER KULLANILDI" : "%50 JOKER", "cyan", Soru.jokerKullan, !Soru.jokerOlur());
+      }
+      if (!Q.riskli) dug("PAS · SORUYU AÇ", "", Soru.pas);
+      d.appendChild(el("span", "bos"));
+      var kb = dug("CEVABI KİLİTLE", "ana", Soru.kilitle, Q.secili < 0); kb.id = "q-kilit"; kb.style.padding = "0 70px";
+    } else if (Q.asama === "hak") {
+      var kalanT = OYUN.takimlar.map(function (t, i) { return i; }).filter(function (i) { return !Q.denedi[i]; });
+      tk.style.gridTemplateColumns = "repeat(" + (OYUN.takimlar.length > 8 ? 9 : 8) + ",1fr)";
+      $("#q-durum").insertAdjacentHTML("beforeend", "<small>· HAK İSTEYEN TAKIMI SEÇİN</small>");
+      kalanT.forEach(function (i) {
+        var r = renk(i), b = el("button", "hak-t", tAd(i)); renkVer(b, r);
+        b.addEventListener("click", function () { Soru.hakVer(i); });
+        tk.appendChild(b);
+      });
+      var ks = el("button", "hak-t kimse", "KİMSE İSTEMİYOR · CEVABI GÖSTER"); ks.addEventListener("click", function () { Ses.cal("tik"); Soru.goster(); });
+      tk.appendChild(ks);
+    } else {
+      d.appendChild(el("span", "bos"));
+      var son = Oyun.kalan() <= 1;
+      dug(!son ? "PANOYA DÖN ›" : OYUN.tur >= TUR_SAYISI ? "SONUÇLARI GÖSTER ›" : OYUN.tur + ". TURU BİTİR ›", "ana", Soru.don).style.padding = "0 70px";
+    }
+  },
+  sec: function (i) {
+    if (!Q || Q.asama !== "cevap" || Q.elenen[i] || Q.joker[i] || Modal.acik) return;
+    Ses.cal("tik"); Q.secili = i; Soru.ciz();
+  },
+  jokerKullan: function () {
+    if (!Q || !Soru.jokerOlur()) return;
+    var yanlislar = karistir([0, 1, 2, 3].filter(function (i) { return i !== Q.dogru && !Q.elenen[i]; })).slice(0, 2);
+    yanlislar.forEach(function (i) { Q.joker[i] = true; });
+    if (Q.joker[Q.secili]) Q.secili = -1;
+    OYUN.takimlar[Q.ti].joker = true; OYUN.takimlar[Q.ti].ist.joker++; Ses.cal("joker"); Bildirim.goster(tAd(Q.ti) + " · %50 joker kullandı");
+    Soru.ciz();
+  },
+  kilitle: function () {
+    if (!Q || Q.asama !== "cevap" || Q.secili < 0 || Modal.acik) return;
+    var ti = Q.ti, t = OYUN.takimlar[ti], i = Q.secili, tStil = ' style="--c:' + renk(ti).hex + '"';
+    Soru.sureDur(); Q.kilitSayi++; Q.denedi[ti] = true; Q.secili = -1;
+    if (i === Q.dogru) {
+      Q.asama = "bitti"; Q.sonuc = { kim: ti, kazanc: Q.puan };
+      t.ist.dogru++; t.ist.kazanc = Math.max(t.ist.kazanc, Q.puan);
+      Ses.cal("dogru"); gecikme(function () { Ses.cal("cozuldu"); }, 250);
+      puanEkle(ti, Q.puan);
+      Soru.durum('<span class="iyi">DOĞRU CEVAP</span><em' + tStil + ">" + esc(tAd(ti)) + '</em><span class="iyi">' + isaretli(Q.puan) + "</span>");
+      Soru.ciz(); return;
+    }
+    Q.elenen[i] = true; t.ist.yanlis++;
+    var ceza = Q.riskli || AYAR.ceza ? Q.puan : 0;
+    Ses.cal("yanlis"); if (ceza) puanEkle(ti, -ceza);
+    Q.sonuc = { kim: -1, kazanc: 0, yanlis: (Q.sonuc && Q.sonuc.yanlis || 0) + 1 };
+    Soru.durum('<span class="notr">YANLIŞ CEVAP</span><em' + tStil + ">" + esc(tAd(ti)) + "</em>" + (ceza ? '<span class="notr">−' + sayiYaz(ceza) + "</span>" : ""));
+    var kalanT = OYUN.takimlar.filter(function (x, j) { return !Q.denedi[j]; }).length;
+    if (Q.riskli || kalanT === 0 || Soru.kalanSik() <= 1) { Soru.goster(true); return; }
+    Q.asama = "hak"; Soru.ciz();
+  },
+  pas: function () {
+    if (!Q || Q.asama !== "cevap" || Q.riskli) return;
+    Ses.cal("tik"); Soru.sureDur(); Q.denedi[Q.ti] = true; Q.secili = -1;
+    Q.sonuc = Q.sonuc || { kim: -1, kazanc: 0 };
+    Soru.durum('<span class="notr">PAS</span><em style="--c:' + renk(Q.ti).hex + '">' + esc(tAd(Q.ti)) + "</em>");
+    var kalanT = OYUN.takimlar.filter(function (x, j) { return !Q.denedi[j]; }).length;
+    if (kalanT === 0) { Soru.goster(true); return; }
+    Q.asama = "hak"; Soru.ciz();
+  },
+  hakVer: function (ti) {
+    if (!Q || Q.asama !== "hak" || Q.denedi[ti]) return;
+    Ses.cal("sira"); Q.ti = ti; Q.asama = "cevap"; Q.sonuc = null; Q.secili = -1; OYUN.aktif = ti; Skor.ciz(); Soru.ciz(); Soru.sureBaslat();
+  },
+  goster: function (sessizDurum) {
+    if (!Q) return;
+    Soru.sureDur(); Q.asama = "bitti"; Q.sonuc = { kim: -1, kazanc: 0 };
+    var h = '<small>DOĞRU CEVAP</small><span class="iyi">' + HARFLER[Q.dogru] + ") " + esc(Q.s.siklar[Q.s.dogru]) + "</span>";
+    if (sessizDurum) $("#q-durum").insertAdjacentHTML("beforeend", "<small>·</small>" + h); else Soru.durum(h);
+    Ses.cal("kilit"); OYUN.aktif = -1; Skor.ciz(); Soru.ciz();
+  },
+  don: function () {
+    if (!Q || Q.asama !== "bitti") return;
+    Soru.sureDur(); var k = Q.k; k.bitti = true; k.kim = Q.sonuc ? Q.sonuc.kim : -1; k.kazanc = Q.sonuc ? Q.sonuc.kazanc : 0;
+    KULLANILAN[Q.s.id] = true; kullanilanKaydet();
+    OYUN.gecmis.push({ soru: Q.s, kat: k.kat, puan: Q.puan, riskli: Q.riskli, kim: k.kim, tur: OYUN.tur });
+    OYUN.sira = (OYUN.sira + 1) % OYUN.takimlar.length; Q = null;
+    if (Oyun.kalan() === 0) { Oyun.sonrakiTur(); return; }
+    Ekran.gec("pano", Pano.ciz);
+  },
+  degistir: function () {
+    if (!Q || Q.kilitSayi > 0 || Q.asama !== "cevap") return false;
+    var y = soruSec(Q.k.kat, Q.k.puan, OYUN.kullanildi);
+    if (!y) { Bildirim.goster("Bu kutu için başka soru yok"); return false; }
+    if (Object.keys(Q.joker).length) { OYUN.takimlar[Q.ti].joker = false; OYUN.takimlar[Q.ti].ist.joker--; } /* bu soruda harcanan joker iade edilir */
+    KULLANILAN[Q.s.id] = true; OYUN.kullanildi[y.id] = true; Q.k.soru = y; Q.s = y; Q.sira = karistir([0, 1, 2, 3]); Q.dogru = Q.sira.indexOf(y.dogru); Q.joker = {}; Q.secili = -1;
+    Soru.ciz(); Soru.sureBaslat(); Bildirim.goster("Soru değiştirildi"); return true;
+  }
+};
+
+/* ---------- tur arası ---------- */
+var TurArasi = {
+  goster: function () {
+    var s = siralama();
+    OYUN.aktif = -1;
+    Ekran.gec("tur", function () {
+      var r = renk(s[0]); renkVer($("#e-tur"), r);
+      $("#tu-et").textContent = OYUN.tur + ". TUR TAMAMLANDI · PUANLAR KORUNDU";
+      $("#tu-dev").textContent = (OYUN.tur + 1) + ". TUR";
+      $("#tu-p").innerHTML = (OYUN.tur + 1 === TUR_SAYISI ? "Son tur. " : "") + "Yeni pano, yeni sorular: önceki turlarda çıkan hiçbir soru tekrar gelmez." + (AYAR.joker ? "<br>Her takımın %50 jokeri yenilendi." : "");
+      var h = "";
+      s.slice(0, Math.min(5, s.length)).forEach(function (ti, i) {
+        var rr = renk(ti);
+        h += '<div style="--c:' + rr.hex + '"><small>' + (i + 1) + ". SIRA</small><b>" + sayiYaz(OYUN.takimlar[ti].puan) + "</b><span>" + esc(tAd(ti)) + "</span></div>";
+      });
+      $("#tu-sira").innerHTML = h;
+      TurArasi.secilen = OYUN.sira;
+      $("#tu-sec-et").textContent = (OYUN.tur + 1) + ". TURDA İLK KUTUYU SEÇECEK GRUBU SEÇİN";
+      var g = $("#tu-sec"); g.innerHTML = "";
+      g.style.gridTemplateColumns = "repeat(" + Math.min(8, OYUN.takimlar.length) + ",180px)";
+      OYUN.takimlar.forEach(function (t, ti) {
+        var b = el("button", "hak-t" + (ti === TurArasi.secilen ? " secili" : ""), t.ad); renkVer(b, renk(ti)); b.setAttribute("data-ti", ti);
+        b.addEventListener("click", function () { Ses.cal("tik"); TurArasi.secilen = ti; $$("#tu-sec .hak-t").forEach(function (x) { x.classList.toggle("secili", x === b); }); });
+        g.appendChild(b);
+      });
+      Ses.cal("fanfar");
+    });
+  },
+  secilen: 0,
+  basla: function () { if (!OYUN) return; OYUN.sira = TurArasi.secilen; Oyun.turKur(); Ekran.gec("pano", Pano.ciz); }
+};
+
+/* ---------- oyun sonu ---------- */
+var Bitis = {
+  goster: function () {
+    Oyun.durdur(); Modal.kapat();
+    var s = siralama(), n = s.length, ust = OYUN.takimlar[s[0]].puan, lider = s.filter(function (ti) { return OYUN.takimlar[ti].puan === ust; });
+    Ekran.gec("bitis", function () {
+      OYUN.aktif = -1; OYUN.bitti = true;
+      var r = renk(lider[0]); renkVer($("#e-bitis"), r);
+      $("#b-isik").style.background = "radial-gradient(ellipse 45% 60% at 22% 30%,rgba(" + r.rgb + ",.16),transparent 70%)";
+      $("#b-et").textContent = "SONUÇ · " + n + " TAKIM · " + OYUN.tur + " TUR · " + OYUN.gecmis.length + " SORU";
+      var kim = $("#b-kim"); kim.textContent = lider.length > 4 ? lider.length + " TAKIM" : lider.map(tAd).join(" · ");
+      var u = kim.textContent.length; kim.style.fontSize = (u <= 9 ? 120 : u <= 14 ? 84 : u <= 24 ? 58 : 44) + "px"; kim.style.whiteSpace = u > 14 ? "normal" : "nowrap";
+      $("#b-alt").textContent = lider.length > 1 ? "ORTAK ŞAMPİYONLAR" : "BÜYÜK RİSK ŞAMPİYONU";
+      var t = OYUN.takimlar[lider[0]];
+      $("#b-istat").innerHTML = '<div><div>' + sayiYaz(t.puan) + '</div><div class="et" style="font-size:13px">PUAN</div></div><div><div>' + t.ist.dogru + '</div><div class="et" style="font-size:13px">DOĞRU</div></div><div><div>' + t.ist.yanlis + '</div><div class="et" style="font-size:13px">YANLIŞ</div></div>';
+      var en = null; OYUN.gecmis.forEach(function (g) { if (g.kim >= 0 && (!en || g.puan > en.puan)) en = g; });
+      $("#b-enIyi").innerHTML = en ? '<div class="et" style="font-size:13px;color:var(--altin);margin-bottom:6px">EN DEĞERLİ CEVAP · ' + esc(tAd(en.kim)) + " · +" + sayiYaz(en.puan) + "</div>" + esc(en.soru.soru) + ' <b style="color:var(--yesil)">' + esc(en.soru.siklar[en.soru.dogru]) + "</b>" : "Bu oyunda doğru cevap verilmedi.";
+      var sik = n > 8, h = '<tr><th>#</th><th>TAKIM</th><th>DOĞRU</th><th>YANLIŞ</th>' + (AYAR.joker ? "<th>JOKER</th>" : "") + '<th>PUAN</th></tr>';
+      $("#b-tablo").classList.toggle("sik", sik);
+      s.forEach(function (ti, i) {
+        var tt = OYUN.takimlar[ti], rr = renk(ti);
+        h += '<tr class="' + (i === 0 ? "ilk" : "") + '" style="--c:' + rr.hex + ';' + (i === 0 ? "background:linear-gradient(90deg,rgba(" + rr.rgb + ",.18),transparent 75%)" : "") + '"><td class="no" style="' + (i < 3 ? "color:var(--altin)" : "") + '">' + (i + 1) + '</td><td class="ad">' + esc(tt.ad) + "</td><td>" + tt.ist.dogru + "</td><td class=\"x\">" + tt.ist.yanlis + "</td>" + (AYAR.joker ? '<td class="x">' + tt.ist.joker + "</td>" : "") + '<td class="p">' + sayiYaz(tt.puan) + "</td></tr>";
+      });
+      $("#b-tablo").innerHTML = h;
+      gecikme(function () { Ses.cal("fanfar"); }, 500);
+    });
+  },
+  anahtar: function () {
+    if (!OYUN) return;
+    var d = el("div", "liste-k"); d.style.gridTemplateColumns = "1fr";
+    if (!OYUN.gecmis.length) d.innerHTML = "<p>Henüz soru açılmadı.</p>";
+    OYUN.gecmis.forEach(function (g, i) {
+      var r = el("div"); r.style.cssText = "padding:10px 0;border-bottom:1px solid var(--cizgi)";
+      r.innerHTML = '<div class="et" style="font-size:13px;color:var(--altin)">' + (i + 1) + ". " + g.tur + ". TUR · " + esc(katAd(g.kat)) + " · " + (g.riskli ? "RİSKLİ · " : "") + sayiYaz(g.puan) + " · " + (g.kim >= 0 ? esc(tAd(g.kim)) : "BİLEN OLMADI") + '</div><div style="margin-top:4px">' + esc(g.soru.soru) + ' <b style="color:var(--yesil)">' + esc(g.soru.siklar[g.soru.dogru]) + "</b></div>";
+      d.appendChild(r);
+    });
+    var m = Modal.ac({ genislik: 1500, ust: "OYUNDA SORULANLAR", baslik: "CEVAP ANAHTARI", dugum: d });
+    $(".m-icerik", m).style.maxHeight = "760px";
+  }
+};
+
+/* ---------- oyun menüsü ---------- */
+var Menu = {
+  ac: function () {
+    if (!OYUN || Modal.acik) return;
+    var d = el("div"), g = el("div", "buyuk-secim");
+    var soruda = Ekran.simdiki === "soru" && Q, pano = Ekran.simdiki === "pano";
+    [["PUAN DÜZELT", "Manuel puanlama", Menu.puan, true],
+     ["SIRAYI DEĞİŞTİR", "Kutu seçecek takım", Menu.sira, pano],
+     ["SORUYU DEĞİŞTİR", "Aynı kutuya yeni soru", function () { Soru.degistir(); }, !!(soruda && Q.kilitSayi === 0 && Q.asama === "cevap")],
+     [AYAR.ses ? "SESİ KAPAT" : "SESİ AÇ", "Efektler", sesDegistir, true],
+     ["TAM EKRAN", "Aç / kapat", Sahne.tamEkran, true],
+     ["NASIL OYNANIR", "Kurallar", function () { Nasil.ac(); }, true],
+     ["CEVAP ANAHTARI", "Sorulan sorular", Bitis.anahtar, OYUN.gecmis.length > 0],
+     ["SONRAKİ TUR", OYUN.tur < TUR_SAYISI ? (OYUN.tur + 1) + ". tura geç" : "Son turdasınız", Menu.tur, Ekran.simdiki === "pano" && OYUN.tur < TUR_SAYISI],
+     ["SONUÇLARI GÖSTER", "Oyunu şimdi bitir", Menu.bitir, true],
+     ["ANA EKRAN", "Oyundan çık", Menu.cikis, true]].forEach(function (x) {
+      var b = el("button", "bs"); b.innerHTML = esc(x[0]) + "<small>" + esc(x[1]) + "</small>";
+      if (!x[3]) { b.disabled = true; b.style.opacity = ".3"; }
+      b.addEventListener("click", function () { if (b.disabled) return; Ses.cal("tik"); Modal.kapat(); x[2](); });
+      g.appendChild(b);
+    });
+    d.appendChild(g);
+    Modal.ac({ ust: OYUN_ADI, baslik: "OYUN MENÜSÜ", dugum: d, butonlar: [{ etiket: "DEVAM ET", sinif: "ana" }] });
+  },
+  puan: function () {
+    var d = el("div");
+    d.innerHTML = '<p style="margin-bottom:16px">Değişiklikler anında uygulanır.</p>';
+    var cok = OYUN.takimlar.length > 8, kap = d;
+    if (cok) { kap = el("div", "puan-izgara"); d.appendChild(kap); }
+    OYUN.takimlar.forEach(function (t, ti) {
+      var s = el("div", "puan-satir"); renkVer(s, renk(ti));
+      s.innerHTML = '<div class="ad">' + esc(t.ad) + '</div><button class="btn mini">−100</button><button class="btn mini">−50</button><div class="p" data-puan="' + ti + '">' + sayiYaz(t.puan) + '</div><button class="btn mini">+50</button><button class="btn mini">+100</button>';
+      var dg = [-100, -50, 50, 100];
+      $$(".btn", s).forEach(function (b, i) { b.addEventListener("click", function () { Ses.cal("tik"); puanEkle(ti, dg[i]); }); });
+      kap.appendChild(s);
+    });
+    Modal.ac({ genislik: cok ? 1760 : 1100, ust: "ÖĞRETMEN", baslik: "PUAN DÜZELT", dugum: d, butonlar: [{ etiket: "TAMAM", sinif: "ana", fn: function () { Skor.ciz(); } }] });
+  },
+  sira: function () {
+    var d = el("div"), g = el("div", "buyuk-secim"); g.style.gridTemplateColumns = "repeat(" + (OYUN.takimlar.length > 8 ? 5 : 4) + ",1fr)";
+    OYUN.takimlar.forEach(function (t, ti) {
+      var b = el("button", "bs", t.ad); b.style.color = renk(ti).hex; b.style.borderLeft = "6px solid " + renk(ti).hex; if (ti === OYUN.sira) b.style.background = "rgba(" + renk(ti).rgb + ",.2)";
+      b.addEventListener("click", function () { Ses.cal("sira"); Modal.kapat(); OYUN.sira = ti; Pano.ciz(); });
+      g.appendChild(b);
+    });
+    d.appendChild(g);
+    Modal.ac({ genislik: 1300, ust: "PANO", baslik: "KUTUYU SEÇECEK TAKIM", dugum: d, butonlar: [{ etiket: "VAZGEÇ" }] });
+  },
+  tur: function () { Modal.onay((OYUN.tur + 1) + ". tura geçilsin mi?", "Bu turda açılmamış kutular oynanmayacak. Puanlar korunur; yeni panoda bu oyunda çıkmış hiçbir soru yer almaz.", "TURA GEÇ", Oyun.sonrakiTur); },
+  bitir: function () { Modal.onay("Oyun bitirilsin mi?", "Açılmamış kutular oynanmayacak; mevcut puanlarla sonuç ekranı açılacak.", "SONUÇLARI GÖSTER", Bitis.goster); },
+  cikis: function () { Modal.onay("Oyundan çıkılsın mı?", "Ana ekrana dönülecek ve bu oyunun puanları silinecek.", "ANA EKRANA DÖN", Oyun.cik); }
+};
+</script>
+<script>
+"use strict";
+/* ================================================================
+   BÜYÜK RİSK — EKRANLAR, PANEL, BAŞLANGIÇ
+   ================================================================ */
+
+/* ---------- ana ekran ---------- */
+var AnaEkran = {
+  goster: function (ilk) {
+    var hazirla = function () {
+      var p = $("#ana-pano"); if (!p.children.length) { for (var r = 0; r < 5; r++) for (var c = 0; c < 6; c++) p.appendChild(el("i", null, String(PUANLAR[r]))); }
+      sesDugmeleri();
+      var oyn = KATEGORILER.filter(function (c) { return !katEksik(c.id).length; }).length;
+      $("#ana-bilgi").textContent = SORULAR.length + " SORU · " + oyn + " KATEGORİ · " + TUR_SAYISI + " TUR · 2–15 TAKIM";
+    };
+    if (ilk) { hazirla(); Ekran.goster("ana"); } else Ekran.gec("ana", hazirla);
+  }
+};
+
+/* ---------- kurulum ---------- */
+function oynanabilirKatlar() { return KATEGORILER.filter(function (c) { return !katEksik(c.id).length; }); }
+var Kurulum = {
+  K: null,
+  uygun: function () { return oynanabilirKatlar().map(function (c) { return c.id; }); },
+  /* kategori sayısı = takım sayısı */
+  katUydur: function () {
+    var K = Kurulum.K, uygun = Kurulum.uygun();
+    K.katlar = K.katlar.filter(function (id, i) { return uygun.indexOf(id) >= 0 && K.katlar.indexOf(id) === i; });
+    karistir(uygun).forEach(function (id) { if (K.katlar.length < K.sayi && K.katlar.indexOf(id) < 0) K.katlar.push(id); });
+    K.katlar = K.katlar.slice(0, K.sayi);
+  },
+  ac: function () {
+    var uygun = Kurulum.uygun();
+    if (uygun.length < 2) {
+      Modal.ac({ ust: "SORU BANKASI", baslik: "Yeterli kategori yok", html: "<p>Oyun için her puan seviyesinde (200–600) en az " + TUR_SAYISI + " sorusu olan en az 2 kategori gerekir. Şu anda " + uygun.length + " kategori hazır.</p><p>Öğretmen panelinden soru ekleyebilir veya varsayılan soruları geri yükleyebilirsiniz.</p>", butonlar: [{ etiket: "KAPAT" }, { etiket: "ÖĞRETMEN PANELİ", sinif: "ana", fn: Panel.ac }] });
+      return;
+    }
+    Kurulum.K = { sayi: Math.min(AYAR.takimSayi, uygun.length), katlar: AYAR.katlar.slice(), riskli: AYAR.riskli, joker: AYAR.joker, sure: AYAR.sure };
+    Kurulum.katUydur();
+    Ekran.gec("kurulum", Kurulum.ciz);
+  },
+  ciz: function () {
+    var K = Kurulum.K, azami = Kurulum.uygun().length;
+    var ks = $("#k-sayi"); ks.innerHTML = "";
+    var l = []; for (var i = 2; i <= 15; i++) l.push([i, String(i)]);
+    var sg = segler(l, K.sayi, function (v) {
+      if (v > azami) { Bildirim.goster(v + " takım için " + v + " hazır kategori gerekir (şu an " + azami + ")"); Kurulum.ciz(); return; }
+      K.sayi = v; Kurulum.katUydur(); Kurulum.ciz();
+    });
+    $$(".seg", sg).forEach(function (b, j) { if (j + 2 > azami) b.style.opacity = ".3"; });
+    ks.appendChild(sg);
+    var kt = $("#k-takimlar"); kt.innerHTML = ""; kt.classList.toggle("sik", K.sayi > 8);
+    for (var t = 0; t < K.sayi; t++) (function (t) {
+      var b = el("button", "k-takim"); b.style.setProperty("--c", TAKIM_RENK[t].hex); b.style.setProperty("--cr", TAKIM_RENK[t].rgb);
+      b.innerHTML = "<small>TAKIM " + (t + 1) + "</small><b></b><span>ADI DEĞİŞTİR</span>"; $("b", b).textContent = TAKIM_ADLARI[t];
+      b.addEventListener("click", function () { Ses.cal("tik"); Kurulum.adDegistir(t); });
+      kt.appendChild(b);
+    })(t);
+    $("#k-kat-et").textContent = K.katlar.length + " KATEGORİ";
+    var kk = $("#k-katlar"); kk.innerHTML = "";
+    K.katlar.forEach(function (id) { kk.appendChild(el("span", "cip cyan", katAd(id))); });
+    var d1 = el("button", "btn mini", "KATEGORİ SEÇ"); d1.style.height = "40px"; d1.addEventListener("click", function () { Ses.cal("tik"); Kurulum.katSec(); }); kk.appendChild(d1);
+    var d2 = el("button", "btn mini", "RASTGELE"); d2.style.height = "40px"; d2.addEventListener("click", function () { Ses.cal("tik"); K.katlar = []; Kurulum.katUydur(); Kurulum.ciz(); }); kk.appendChild(d2);
+    var kr = $("#k-kurallar"); kr.innerHTML = "";
+    kr.appendChild(el("span", "et", "RİSKLİ KUTU"));
+    kr.appendChild(segler([[0, "YOK"], [1, "1"], [2, "2"]], K.riskli, function (v) { K.riskli = v; Kurulum.ozet(); }, "orta"));
+    var j = el("span", "et", "%50 JOKER"); j.style.marginLeft = "28px"; kr.appendChild(j);
+    kr.appendChild(segler([[true, "AÇIK"], [false, "KAPALI"]], K.joker, function (v) { K.joker = v; Kurulum.ozet(); }, "orta"));
+    var su = el("span", "et", "SORU SÜRESİ"); su.style.marginLeft = "28px"; kr.appendChild(su);
+    kr.appendChild(segler([[60, "60 SN"], [0, "KAPALI"]], K.sure, function (v) { K.sure = v; Kurulum.ozet(); }, "orta"));
+    Kurulum.ozet();
+  },
+  ozet: function () {
+    var K = Kurulum.K;
+    $("#k-ozet").textContent = K.sayi + " TAKIM · " + K.katlar.length + " KATEGORİ · " + TUR_SAYISI + " TUR · " + (K.katlar.length * 5 * TUR_SAYISI) + " SORU · " + (K.sure ? K.sure + " SN" : "SÜRESİZ") + " · " + (K.riskli ? K.riskli + " RİSKLİ/TUR" : "RİSKLİ YOK");
+  },
+  katSec: function () {
+    var K = Kurulum.K, hedef = K.sayi, sec = K.katlar.slice(), d = el("div"), bilgi = el("p"), g = el("div", "kat-izgara");
+    bilgi.style.marginBottom = "14px";
+    var ciz = function () {
+      bilgi.innerHTML = "Takım sayısı kadar, yani <b>" + hedef + " kategori</b> seçin. Seçilen: <b style=\"color:var(--cyan)\">" + sec.length + " / " + hedef + "</b>";
+      g.innerHTML = "";
+      KATEGORILER.forEach(function (c) {
+        var eksik = katEksik(c.id), acik = sec.indexOf(c.id) >= 0;
+        var b = el("button", "kat-t" + (acik ? " acik" : ""));
+        b.innerHTML = "<i></i>" + esc(c.ad) + "<small>" + (eksik.length ? "EKSİK: " + eksik.join(", ") : katSayi(c.id) + " SORU") + "</small>";
+        if (eksik.length) { b.disabled = true; b.style.opacity = ".4"; }
+        b.addEventListener("click", function () {
+          if (b.disabled) return; Ses.cal("tik");
+          if (acik) sec.splice(sec.indexOf(c.id), 1); else if (sec.length < hedef) sec.push(c.id); else { Bildirim.goster("En fazla " + hedef + " kategori seçilebilir"); return; }
+          ciz();
+        });
+        g.appendChild(b);
+      });
+    };
+    d.appendChild(bilgi); d.appendChild(g);
+    var m = Modal.ac({ genislik: 1600, ust: "PANO", baslik: "KATEGORİ SEÇ", dugum: d, butonlar: [
+      { etiket: "TEMİZLE", kapatma: false, fn: function () { sec = []; ciz(); } },
+      { etiket: "VAZGEÇ" },
+      { etiket: "TAMAM", sinif: "ana", kapatma: false, fn: function () { if (sec.length !== hedef) { Bildirim.goster(hedef + " kategori seçmelisiniz"); return; } K.katlar = sec.slice(); Modal.kapat(); Kurulum.ciz(); } }] });
+    $(".m-icerik", m).style.maxHeight = "720px";
+    ciz();
+  },
+  adDegistir: function (i) {
+    var d = el("div");
+    d.innerHTML = '<div class="alan"><label>TAKIM ADI (EN FAZLA 12 KARAKTER)</label><input id="m-ad" maxlength="12" autocomplete="off"></div>';
+    $("#m-ad", d).value = TAKIM_ADLARI[i];
+    Modal.ac({ ust: "TAKIM " + (i + 1), baslik: "TAKIM ADI", dugum: d, renk: TAKIM_RENK[i].hex, butonlar: [
+      { etiket: "VARSAYILAN", fn: function () { TAKIM_ADLARI[i] = VARSAYILAN_TAKIM_AD[i]; takimAdKaydet(); Kurulum.ciz(); } },
+      { etiket: "VAZGEÇ" },
+      { etiket: "KAYDET", sinif: "ana", kapatma: false, fn: function () {
+        var v = ($("#m-ad") ? $("#m-ad").value : "").trim();
+        if (!v) { Bildirim.goster("Takım adı boş olamaz"); return; }
+        Modal.kapat(); TAKIM_ADLARI[i] = trBuyuk(v).slice(0, 12); takimAdKaydet(); Kurulum.ciz();
+      } }] });
+    setTimeout(function () { var x = $("#m-ad"); if (x) x.focus(); }, 50);
+  },
+  basla: function () {
+    var K = Kurulum.K;
+    if (K.katlar.length !== K.sayi || K.katlar.some(function (id) { return katEksik(id).length; })) { Bildirim.goster(K.sayi + " hazır kategori seçin"); return; }
+    AYAR.takimSayi = K.sayi; AYAR.katlar = K.katlar.slice(); AYAR.riskli = K.riskli; AYAR.joker = K.joker; AYAR.sure = K.sure; ayarKaydet();
+    Ses.hazirla(); Ses.cal("sira");
+    Oyun.baslat(K.sayi, K.katlar, K.riskli);
+  }
+};
+
+/* ---------- nasıl oynanır ---------- */
+var Nasil = {
+  ac: function () {
+    var d = el("div", "nasil");
+    d.innerHTML = '<h3>TURLAR VE PANO</h3><p>Oyun ' + TUR_SAYISI + ' turdur. Panoda takım sayısı kadar kategori, her kategoride 200, 300, 400, 500, 600 puanlık 5 kutu vardır. 200–400 puanlık sorular orta, 500–600 puanlık sorular zor seviyededir. Her turda yeni bir pano açılır; bir turda çıkan soru aynı oyunda bir daha kesinlikle çıkmaz. Puanlar turlar boyunca birikir.</p>' +
+      '<h3>CEVAPLAMA</h3><p>Takımlar sırayla bir <b>kategori</b> seçer; sorunun kaç puanlık olduğu kutu açılınca rastgele belli olur. Puanlar gruplara eşit dağıtılır: her grup her turda 200, 300, 400, 500 ve 600 puanlık birer soru alır. Bu yüzden bir grubun alamayacağı puan kalmamış kategoriler o grup için soluk görünür. Kategoriyi seçen takım dört şıktan birine dokunur ve <b>CEVABI KİLİTLE</b> düğmesine basar. Doğru cevap kutunun puanını kazandırır.' + (AYAR.ceza ? " Yanlış cevapta kutunun puanı kadar puan düşülür." : " Yanlış cevapta puan düşülmez.") + ' Takım emin değilse cezasız <b>PAS</b> diyebilir.</p>' +
+      (AYAR.sure ? '<h3>SÜRE</h3><p>Cevap veren her takımın ' + AYAR.sure + ' saniyesi vardır; menü açıkken süre durur. Süre dolarsa takım cezasız pas geçmiş sayılır ve soru diğer takımlara açılır; hak alan takımın süresi yeniden başlar. Riskli kutuda süre dolarsa bahis kaybedilir.</p>' : '') +
+      '<h3>HAK İSTEME</h3><p>Yanlış cevap ya da pastan sonra soru diğer takımlara açılır. Öğretmen hak isteyen takımı seçer; o takım kalan şıklardan birini kilitler. Her takım bir soruda yalnızca bir kez cevap verebilir. Kimse istemezse doğru cevap gösterilir.</p>' +
+      '<h3>RİSKLİ KUTU</h3><p>Her turun panosunda gizli riskli kutular olabilir. Riskli kutuyu açan takım soruyu görmeden bahis yapar (en az 100, en çok puanı kadar; puanı 600\'ün altındaysa 600\'e kadar). Doğruysa bahsi kazanır, yanlışsa kaybeder. Riskli kutu diğer takımlara açılmaz.</p>' +
+      '<h3>%50 JOKERİ</h3><p>Her takımın her turda bir jokeri vardır. Soruyu ilk cevaplayan takım, cevap kilitlemeden önce kullanabilir; iki yanlış şık elenir.</p>' +
+      '<h3>SIRA VE BİTİŞ</h3><p>Her sorudan sonra kutu seçme sırası bir sonraki takıma geçer. Son turun panosu bitince en yüksek puanlı takım kazanır. Öğretmen menüden puan düzeltebilir, sırayı değiştirebilir, uygunsuz bulduğu soruyu değiştirebilir, sonraki tura geçebilir ya da oyunu erken bitirebilir. Klavyede A–D (veya 1–4) şık seçer, Enter kilitler.</p>';
+    var m = Modal.ac({ genislik: 1400, ust: "KURALLAR", baslik: "NASIL OYNANIR", dugum: d, butonlar: [{ etiket: "ANLADIM", sinif: "ana" }] });
+    $(".m-icerik", m).style.maxHeight = "780px";
+  }
+};
+
+/* ---------- öğretmen paneli ---------- */
+var Panel = {
+  sekme: "ayar", filtre: "hepsi", puanFiltre: 0,
+  ac: function () { Panel.sekme = "ayar"; Ekran.gec("panel", Panel.ciz); },
+  kaydedildi: function () { var k = $("#p-kayit"); k.textContent = "KAYDEDİLDİ"; clearTimeout(Panel._t); Panel._t = setTimeout(function () { k.textContent = ""; }, 1500); },
+  ciz: function () {
+    var s = $("#p-sekmeler"); s.innerHTML = "";
+    [["ayar", "AYARLAR"], ["soru", "SORULAR"], ["kat", "KATEGORİLER"], ["veri", "JSON / VERİ"]].forEach(function (x) {
+      var b = el("button", "p-sekme" + (Panel.sekme === x[0] ? " secili" : ""), x[1]);
+      b.addEventListener("click", function () { Ses.cal("tik"); Panel.sekme = x[0]; Panel.ciz(); });
+      s.appendChild(b);
+    });
+    var ic = $("#p-icerik"); ic.innerHTML = ""; ic.scrollTop = 0;
+    ({ ayar: Panel.ayarlar, soru: Panel.sorular, kat: Panel.katlar, veri: Panel.veri })[Panel.sekme](ic);
+  },
+  satir: function (kap, ad, alt, dugum) {
+    var r = el("div", "p-satir"); r.innerHTML = '<div class="ad">' + esc(ad) + (alt ? "<small>" + esc(alt) + "</small>" : "") + "</div>";
+    r.appendChild(dugum); kap.appendChild(r);
+  },
+  secim: function (kap, ad, alt, liste, anahtar) {
+    Panel.satir(kap, ad, alt, segler(liste, AYAR[anahtar], function (v) { AYAR[anahtar] = v; ayarKaydet(); Panel.kaydedildi(); }, "orta"));
+  },
+  ayarlar: function (ic) {
+    ic.appendChild(el("div", "p-baslik", "OYUN KURALLARI"));
+    Panel.secim(ic, "Yanlış cevap cezası", "Açıkken yanlış cevap veren takım kutunun puanı kadar kaybeder.", [[true, "AÇIK"], [false, "KAPALI"]], "ceza");
+    Panel.secim(ic, "Riskli kutu sayısı", "Her turun panosunda gizli bahisli kutu (200'lük satırda çıkmaz).", [[0, "YOK"], [1, "1"], [2, "2"]], "riskli");
+    Panel.secim(ic, "Soru süresi", "Cevap veren her takıma 60 saniye. Süre dolarsa takım cezasız pas geçmiş sayılır ve soru diğer takımlara açılır; riskli kutuda bahis kaybedilir.", [[60, "60 SN"], [0, "KAPALI"]], "sure");
+    Panel.secim(ic, "%50 jokeri", "Her takıma oyun başına bir joker.", [[true, "AÇIK"], [false, "KAPALI"]], "joker");
+    var l = []; for (var i = 2; i <= 15; i++) l.push([i, String(i)]);
+    Panel.secim(ic, "Varsayılan takım sayısı", null, l, "takimSayi");
+    ic.appendChild(el("div", "p-baslik", "SES"));
+    Panel.satir(ic, "Ses efektleri", null, segler([[true, "AÇIK"], [false, "KAPALI"]], AYAR.ses, function (v) { AYAR.ses = v; ayarKaydet(); Ses.hazirla(); sesDugmeleri(); Panel.kaydedildi(); }, "orta"));
+    ic.appendChild(el("div", "p-baslik", "SORU TEKRARI"));
+    var sb = el("button", "btn kucuk", "SORULAN SORULARI UNUT");
+    Panel.satir(ic, "Tekrar önleme", "Oyun, önceki oyunlarda sorulan soruları mümkün olduğunca tekrar getirmez. Şu an " + Object.keys(KULLANILAN).length + " soru sorulmuş olarak işaretli.", sb);
+    sb.addEventListener("click", function () { KULLANILAN = {}; kullanilanKaydet(); Bildirim.goster("Sorulan sorular listesi temizlendi"); Panel.ciz(); });
+    var sf = el("button", "btn kucuk tehlike", "AYARLARI VARSAYILANA DÖNDÜR"); sf.style.marginTop = "30px";
+    sf.addEventListener("click", function () { Modal.onay("Ayarlar sıfırlansın mı?", "Tüm ayarlar varsayılan değerlere döner. Sorular etkilenmez.", "SIFIRLA", function () { AYAR = kopya(VARSAYILAN_AYAR); ayarKaydet(); Panel.ciz(); Bildirim.goster("Ayarlar sıfırlandı"); }); });
+    ic.appendChild(sf);
+  },
+  sorular: function (ic) {
+    if (Panel.filtre !== "hepsi" && !KATEGORILER.some(function (c) { return c.id === Panel.filtre; })) Panel.filtre = "hepsi";
+    var f = el("div", "p-filtre");
+    var liste = [["hepsi", "TÜMÜ · " + SORULAR.length]].concat(KATEGORILER.map(function (c) { return [c.id, c.ad + " · " + katSayi(c.id)]; }));
+    f.appendChild(segler(liste, Panel.filtre, function (v) { Panel.filtre = v; Panel.ciz(); }, "orta"));
+    ic.appendChild(f);
+    var f2 = el("div", "p-filtre");
+    f2.appendChild(segler([[0, "TÜM PUANLAR"]].concat(PUANLAR.map(function (p) { return [p, String(p)]; })), Panel.puanFiltre, function (v) { Panel.puanFiltre = v; Panel.ciz(); }, "orta"));
+    var y = el("button", "btn ana kucuk", "+ YENİ SORU"); y.addEventListener("click", function () { Panel.form(null); }); f2.appendChild(y);
+    ic.appendChild(f2);
+    var l = el("div", "p-liste"), n = 0;
+    SORULAR.forEach(function (q, idx) {
+      if (Panel.filtre !== "hepsi" && q.kat !== Panel.filtre) return;
+      if (Panel.puanFiltre && q.puan !== Panel.puanFiltre) return;
+      n++;
+      var r = el("div", "p-kelime");
+      r.innerHTML = '<div class="w" style="width:210px"></div><div class="m"></div>';
+      $(".w", r).innerHTML = q.puan + "<small>" + esc(katAd(q.kat)) + " · " + seviyeAd(q.puan) + "</small>";
+      $(".m", r).innerHTML = esc(q.soru) + '<br><span style="color:var(--yesil);font-weight:700">' + HARFLER[q.dogru] + ") " + esc(q.siklar[q.dogru]) + "</span>";
+      var d = el("button", "btn mini", "DÜZENLE"); d.addEventListener("click", function () { Panel.form(idx); });
+      var s = el("button", "btn mini tehlike", "SİL"); s.addEventListener("click", function () {
+        Modal.onay("Soru silinsin mi?", kisalt(q.soru, 120), "SİL", function () { SORULAR.splice(idx, 1); soruKaydet(); Panel.ciz(); Bildirim.goster("Soru silindi"); });
+      });
+      r.appendChild(d); r.appendChild(s); l.appendChild(r);
+    });
+    if (!n) l.appendChild(el("p", "p-bilgi", "Bu filtrede soru yok."));
+    ic.appendChild(l);
+  },
+  form: function (idx) {
+    var q = idx === null ? { soru: "", kat: Panel.filtre !== "hepsi" ? Panel.filtre : KATEGORILER[0].id, puan: Panel.puanFiltre || 200, siklar: ["", "", "", ""], dogru: 0 } : kopya(SORULAR[idx]);
+    var d = el("div");
+    var sec = function (id, liste, v) { return '<select id="' + id + '">' + liste.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (String(x[0]) === String(v) ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("") + "</select>"; };
+    d.innerHTML = '<div class="uc-sutun"><div class="alan"><label>KATEGORİ</label>' + sec("pf-kat", KATEGORILER.map(function (c) { return [c.id, c.ad]; }), q.kat) + '</div>' +
+      '<div class="alan"><label>PUAN</label>' + sec("pf-puan", PUANLAR.map(function (p) { return [p, p + " · " + seviyeAd(p)]; }), q.puan) + '</div>' +
+      '<div class="alan"><label>DOĞRU ŞIK</label>' + sec("pf-dogru", HARFLER.map(function (h, i) { return [i, h]; }), q.dogru) + '</div></div>' +
+      '<div class="alan"><label>SORU (EN FAZLA 220 KARAKTER)</label><textarea id="pf-soru" rows="2" maxlength="220"></textarea></div>' +
+      '<div class="puan-izgara">' + HARFLER.map(function (h, i) { return '<div class="alan"><label>' + h + ' ŞIKKI</label><input id="pf-s' + i + '" maxlength="60" autocomplete="off"></div>'; }).join("") + '</div><div class="hata-metin" id="pf-hata"></div>';
+    $("#pf-soru", d).value = q.soru; [0, 1, 2, 3].forEach(function (i) { $("#pf-s" + i, d).value = q.siklar[i] || ""; });
+    var m = Modal.ac({ genislik: 1500, ust: idx === null ? "YENİ SORU" : "SORU DÜZENLE", baslik: idx === null ? "Soru ekle" : "Soruyu düzenle", dugum: d, butonlar: [{ etiket: "VAZGEÇ" }, { etiket: "KAYDET", sinif: "ana", kapatma: false, fn: function () {
+      var y = { id: q.id || null, kat: $("#pf-kat").value, puan: parseInt($("#pf-puan").value, 10), soru: $("#pf-soru").value.trim().replace(/\s+/g, " "), siklar: [0, 1, 2, 3].map(function (i) { return $("#pf-s" + i).value.trim().replace(/\s+/g, " "); }), dogru: parseInt($("#pf-dogru").value, 10) };
+      var h = soruDogrula(y);
+      if (y.soru && SORULAR.some(function (x, j) { return j !== idx && trBuyuk(x.soru) === trBuyuk(y.soru); })) h.push("Bu soru listede zaten var.");
+      if (h.length) { $("#pf-hata").innerHTML = h.map(esc).join("<br>"); return; }
+      if (!y.id) y.id = yeniSoruId();
+      if (idx === null) SORULAR.push(y); else SORULAR[idx] = y;
+      soruKaydet(); Modal.kapat(); Panel.ciz(); Bildirim.goster("Soru kaydedildi");
+    } }] });
+    $(".m-icerik", m).style.maxHeight = "820px";
+  },
+  katlar: function (ic) {
+    ic.appendChild(el("p", "p-bilgi", "Oyun " + TUR_SAYISI + " turdur ve bir soru aynı oyunda iki kez çıkmaz. Bu yüzden bir kategorinin panoya gelebilmesi için her puan seviyesinde (200, 300, 400, 500, 600) en az " + TUR_SAYISI + " sorusu olmalıdır. Takım sayısı kadar hazır kategori gerekir. Yeni kategori ekleyip sorularını SORULAR sekmesinden girebilirsiniz."));
+    var y = el("button", "btn ana kucuk", "+ YENİ KATEGORİ"); y.style.margin = "18px 0"; y.addEventListener("click", function () { Panel.katForm(null); }); ic.appendChild(y);
+    var l = el("div", "p-liste");
+    KATEGORILER.forEach(function (c, idx) {
+      var eksik = katEksik(c.id), r = el("div", "p-kelime");
+      r.innerHTML = '<div class="w" style="width:420px"></div><div class="m"></div>';
+      $(".w", r).innerHTML = esc(c.ad) + "<small>" + katSayi(c.id) + " SORU</small>";
+      $(".m", r).innerHTML = eksik.length ? '<span style="color:var(--amber)">Panoya gelemez · eksik seviye: ' + eksik.join(", ") + "</span>" : '<span style="color:var(--yesil)">Panoya hazır</span> · ' + PUANLAR.map(function (p) { return p + ": " + katSeviyeSayi(c.id, p); }).join(" · ");
+      var d = el("button", "btn mini", "ADINI DEĞİŞTİR"); d.addEventListener("click", function () { Panel.katForm(idx); });
+      var s = el("button", "btn mini tehlike", "SİL"); s.addEventListener("click", function () {
+        if (KATEGORILER.length <= 1) { Bildirim.goster("En az bir kategori kalmalı"); return; }
+        var n = katSayi(c.id);
+        Modal.onay("Kategori silinsin mi?", c.ad + (n ? " ve bu kategorideki " + n + " soru" : "") + " silinecek.", "SİL", function () {
+          SORULAR = SORULAR.filter(function (q) { return q.kat !== c.id; }); KATEGORILER.splice(idx, 1);
+          AYAR.katlar = AYAR.katlar.filter(function (x) { return x !== c.id; }); ayarKaydet(); soruKaydet(); katKaydet(); Panel.ciz(); Bildirim.goster("Kategori silindi");
+        });
+      });
+      r.appendChild(d); r.appendChild(s); l.appendChild(r);
+    });
+    ic.appendChild(l);
+  },
+  katForm: function (idx) {
+    var d = el("div");
+    d.innerHTML = '<div class="alan"><label>KATEGORİ ADI (EN FAZLA 24 KARAKTER)</label><input id="pk-ad" maxlength="24" autocomplete="off"></div><div class="hata-metin" id="pk-hata"></div>';
+    $("#pk-ad", d).value = idx === null ? "" : KATEGORILER[idx].ad;
+    Modal.ac({ ust: "KATEGORİ", baslik: idx === null ? "Yeni kategori" : "Kategori adı", dugum: d, butonlar: [{ etiket: "VAZGEÇ" }, { etiket: "KAYDET", sinif: "ana", kapatma: false, fn: function () {
+      var v = trBuyuk($("#pk-ad").value.trim().replace(/\s+/g, " "));
+      if (!v) { $("#pk-hata").textContent = "Ad boş olamaz."; return; }
+      if (KATEGORILER.some(function (c, j) { return j !== idx && c.ad === v; })) { $("#pk-hata").textContent = "Bu adda bir kategori var."; return; }
+      if (idx === null) KATEGORILER.push({ id: yeniKatId(), ad: v }); else KATEGORILER[idx].ad = v;
+      katKaydet(); Modal.kapat(); Panel.ciz(); Bildirim.goster("Kategori kaydedildi");
+    } }] });
+    setTimeout(function () { var x = $("#pk-ad"); if (x) x.focus(); }, 50);
+  },
+  veri: function (ic) {
+    ic.appendChild(el("div", "p-baslik", "DIŞA AKTAR"));
+    ic.appendChild(el("p", "p-bilgi", "Tüm soruları, kategorileri ve ayarları tek bir JSON dosyasına kaydeder. Bu dosyayı başka bir tahtaya taşıyabilir veya paylaşabilirsiniz."));
+    var dx = el("button", "btn ana kucuk", "JSON DOSYASI İNDİR"); dx.style.marginTop = "16px"; dx.addEventListener("click", Panel.disaAktar); ic.appendChild(dx);
+    ic.appendChild(el("div", "p-baslik", "İÇE AKTAR"));
+    ic.appendChild(el("p", "p-bilgi", "Daha önce dışa aktarılmış bir JSON dosyası seçin. Soruları mevcut listeye ekleyebilir ya da listeyi tamamen değiştirebilirsiniz. Dosyadaki yeni kategoriler eklenir, hatalı kayıtlar atlanır."));
+    var ix = el("button", "btn kucuk", "JSON DOSYASI SEÇ"); ix.style.marginTop = "16px"; ix.addEventListener("click", function () { var f = $("#p-dosya"); f.value = ""; f.click(); }); ic.appendChild(ix);
+    ic.appendChild(el("div", "p-baslik", "SIFIRLAMA"));
+    var vs = el("button", "btn kucuk tehlike", "VARSAYILAN SORULARA DÖN");
+    vs.addEventListener("click", function () { Modal.onay("Varsayılan sorular yüklensin mi?", "Eklediğiniz ve düzenlediğiniz tüm sorular ve kategoriler silinir; hazır " + VARSAYILAN_SORULAR.length + " soru yüklenir.", "YÜKLE", function () { KATEGORILER = kopya(VARSAYILAN_KATEGORILER); SORULAR = kopya(VARSAYILAN_SORULAR); katKaydet(); soruKaydet(); Bildirim.goster("Varsayılan sorular yüklendi"); Panel.ciz(); }); });
+    ic.appendChild(vs);
+    ic.appendChild(el("div", "p-baslik", "JSON BİÇİMİ"));
+    var pre = el("pre"); pre.style.cssText = "margin-top:10px;padding:20px 24px;background:#0b0f16;border:1px solid var(--cizgi);font-family:'DejaVu Sans Mono',monospace;font-size:16px;line-height:1.5;color:#cfd5de;white-space:pre-wrap;-webkit-user-select:text;user-select:text";
+    pre.textContent = '{\n  "kategoriler": [ { "id": "inanc", "ad": "İNANÇ" } ],\n  "sorular": [\n    { "kat": "inanc", "puan": 300, "soru": "Soru metni?",\n      "siklar": ["A şıkkı", "B şıkkı", "C şıkkı", "D şıkkı"], "dogru": 2 }\n  ]\n}\n\npuan: 200 · 300 · 400 (orta) · 500 · 600 (zor)\ndogru: 0 = A · 1 = B · 2 = C · 3 = D\nkategori kimlikleri: ' + KATEGORILER.map(function (c) { return c.id; }).join(" · ");
+    ic.appendChild(pre);
+  },
+  disaAktar: function () {
+    var veri = { uygulama: OYUN_ADI, surum: 1, tarih: new Date().toISOString().slice(0, 10), ayarlar: AYAR, kategoriler: KATEGORILER, sorular: SORULAR };
+    try {
+      var blob = new Blob([JSON.stringify(veri, null, 2)], { type: "application/json" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = DEPO_ON + "-sorular.json"; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+      Bildirim.goster("JSON dosyası indirildi");
+    } catch (e) { Bildirim.goster("Dosya oluşturulamadı"); }
+  },
+  iceAktarVeri: function (veri) {
+    var liste = Array.isArray(veri) ? veri : (veri && Array.isArray(veri.sorular) ? veri.sorular : null);
+    if (!liste) { Modal.ac({ baslik: "Soru bulunamadı", html: "<p>Dosyada “sorular” listesi yok.</p>" }); return; }
+    var yeniKat = [];
+    if (veri && Array.isArray(veri.kategoriler)) veri.kategoriler.forEach(function (c) {
+      if (katGecerli(c) && !KATEGORILER.some(function (x) { return x.id === String(c.id); }) && !yeniKat.some(function (x) { return x.id === String(c.id); })) yeniKat.push({ id: String(c.id), ad: trBuyuk(String(c.ad)).slice(0, 24) });
+    });
+    var eskiKat = KATEGORILER; KATEGORILER = KATEGORILER.concat(yeniKat);
+    var gecerli = [], hatalar = [];
+    liste.forEach(function (x, i) {
+      var y = x && typeof x === "object" ? { id: x.id, kat: x.kat, puan: typeof x.puan === "string" ? parseInt(x.puan, 10) : x.puan, soru: typeof x.soru === "string" ? x.soru.trim() : x.soru, siklar: Array.isArray(x.siklar) ? x.siklar.map(function (s) { return typeof s === "string" ? s.trim() : s; }) : x.siklar, dogru: typeof x.dogru === "string" ? parseInt(x.dogru, 10) : x.dogru } : x;
+      var h = soruDogrula(y); if (h.length) hatalar.push((i + 1) + ". kayıt: " + h[0]); else gecerli.push(y);
+    });
+    KATEGORILER = eskiKat;
+    if (!gecerli.length) { Modal.ac({ baslik: "Geçerli soru yok", html: "<p>" + hatalar.slice(0, 8).map(esc).join("<br>") + "</p>" }); return; }
+    var uygula = function (degistir) {
+      KATEGORILER = KATEGORILER.concat(yeniKat);
+      if (degistir) SORULAR = [];
+      gecerli.forEach(function (y) { if (!dolu(y.id) || SORULAR.some(function (x) { return x.id === y.id; })) y.id = yeniSoruId(); SORULAR.push(y); });
+      katKaydet(); soruKaydet(); Panel.filtre = "hepsi"; Panel.puanFiltre = 0; Panel.sekme = "soru"; Panel.ciz(); Bildirim.goster(gecerli.length + " soru içe aktarıldı");
+    };
+    var h = "<p><b>" + gecerli.length + "</b> geçerli soru bulundu." + (yeniKat.length ? " <b>" + yeniKat.length + "</b> yeni kategori eklenecek." : "") + (hatalar.length ? " <b>" + hatalar.length + "</b> kayıt hatalı olduğu için atlanacak:</p><p style=\"font-size:17px;color:#ffc8a0\">" + hatalar.slice(0, 6).map(esc).join("<br>") + (hatalar.length > 6 ? "<br>…" : "") : "") + "</p><p>Mevcut " + SORULAR.length + " soruya eklensin mi, yoksa liste tamamen değiştirilsin mi?</p>";
+    Modal.ac({ ust: "İÇE AKTAR", baslik: "Sorular nasıl eklensin?", html: h, butonlar: [{ etiket: "VAZGEÇ" }, { etiket: "LİSTEYİ DEĞİŞTİR", fn: function () { uygula(true); } }, { etiket: "MEVCUDA EKLE", sinif: "ana", fn: function () { uygula(false); } }] });
+  },
+  iceAktar: function (dosya) {
+    if (!dosya) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var veri;
+      try { veri = JSON.parse(String(r.result).replace(/^﻿/, "")); } catch (e) { Modal.ac({ baslik: "Dosya okunamadı", html: "<p>Seçilen dosya geçerli bir JSON değil.</p>" }); return; }
+      Panel.iceAktarVeri(veri);
+    };
+    r.onerror = function () { Bildirim.goster("Dosya okunamadı"); };
+    r.readAsText(dosya, "utf-8");
+  }
+};
+
+/* ---------- başlangıç ---------- */
+function baslangic() {
+  veriYukle();
+  var mz = el("button", "btn menu-btn gizli", "MENÜ"); mz.id = "menu-yuzen"; mz.style.cssText = "position:absolute;left:24px;top:22px;z-index:25";
+  mz.addEventListener("click", function () { Ses.cal("tik"); Menu.ac(); }); $("#sahne").appendChild(mz);
+  var tik = function (id, fn) { $(id).addEventListener("click", function (e) { Ses.hazirla(); Ses.cal("tik"); fn(e); }); };
+  tik("#b-basla", Kurulum.ac);
+  tik("#b-panel", Panel.ac);
+  tik("#b-nasil", function () { Nasil.ac(); });
+  $("#b-ses").addEventListener("click", sesDegistir);
+  tik("#b-tam", Sahne.tamEkran);
+  tik("#k-geri", function () { AnaEkran.goster(); });
+  $("#k-basla").addEventListener("click", Kurulum.basla);
+  $("#r-e5").addEventListener("click", function () { Risk.degis(-500); });
+  $("#r-e1").addEventListener("click", function () { Risk.degis(-100); });
+  $("#r-a1").addEventListener("click", function () { Risk.degis(100); });
+  $("#r-a5").addEventListener("click", function () { Risk.degis(500); });
+  $("#r-min").addEventListener("click", function () { Risk.ata("min"); });
+  $("#r-max").addEventListener("click", function () { Risk.ata("max"); });
+  $("#r-onay").addEventListener("click", Risk.onay);
+  tik("#tu-basla", TurArasi.basla);
+  tik("#pano-tur", function () { if (OYUN && OYUN.tur < TUR_SAYISI && !Modal.acik) Menu.tur(); });
+  tik("#b-ana", function () { Oyun.cik(); });
+  tik("#b-anahtar", Bitis.anahtar);
+  tik("#b-yeni", Kurulum.ac);
+  tik("#p-kapat", function () { AnaEkran.goster(); });
+  $("#p-dosya").addEventListener("change", function (e) { Panel.iceAktar(e.target.files && e.target.files[0]); });
+  document.addEventListener("keydown", function (e) {
+    var hedef = e.target && e.target.tagName;
+    if (hedef === "INPUT" || hedef === "TEXTAREA" || hedef === "SELECT") return;
+    if (Modal.acik) { if (e.key === "Escape") Modal.kapat(); return; }
+    var k = e.key || "";
+    if (Ekran.simdiki === "soru" && Q) {
+      var i = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 }[k.toLocaleLowerCase("tr-TR")];
+      if (i !== undefined) { Soru.sec(i); return; }
+      if (k === "Enter") { if (Q.asama === "cevap") Soru.kilitle(); else if (Q.asama === "bitti") Soru.don(); return; }
+    }
+    if (k === "Escape" && OYUN && ["pano", "soru", "risk", "tur"].indexOf(Ekran.simdiki) >= 0) Menu.ac();
+  });
+  document.addEventListener("pointerdown", function () { Ses.hazirla(); }, true);
+  document.addEventListener("contextmenu", function (e) { if (!(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) e.preventDefault(); });
+  document.addEventListener("scroll", function (e) { var t = e.target; if (t && (t.id === "sahne" || (t.classList && t.classList.contains("ekran")))) { t.scrollTop = 0; t.scrollLeft = 0; } }, true);
+  window.addEventListener("scroll", function () { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); });
+  window.addEventListener("resize", Sahne.olcekle);
+  ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange"].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(Sahne.olcekle, 60); }); });
+  Sahne.olcekle();
+  AnaEkran.goster(true);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", baslangic); else baslangic();
+</script>
+</body>
+</html>

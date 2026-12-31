@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Kelime Kâşifleri — Harf tablosundan 4. sınıf din kültürü kavramlarını bul. Yasin Ayaz, İlimsaray Oyunlar.">
+<link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/kelime-kasifleri/">
+<meta property="og:title" content="Kelime Kâşifleri — İlimsaray Oyunlar">
+<meta property="og:description" content="Harf tablosundan 4. sınıf din kültürü kavramlarını bul.">
+<meta property="og:url" content="https://lehrer.ilimsaray.com/oyunlar/kelime-kasifleri/">
+<meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/kelime-kasifleri.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<script defer src="../ortak.js?v=20261231"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DKAB360 | Kelime Kâşifleri</title>
+<link rel="stylesheet" href="css/stil.css?v=20261231">
+</head>
+<body>
+<div id="uygulama">
+
+  <!-- ÜST ŞERİT -->
+  <header class="ust">
+    <button class="marka" id="btnAnaMenuLogo" type="button" aria-label="Ana menüye dön">
+      <span class="marka-rozet" aria-hidden="true">360</span>
+      <span class="marka-yazi"><b>DKAB360</b><span>Kelime Kâşifleri</span></span>
+    </button>
+    <nav class="ust-araclar" aria-label="Araçlar">
+      <button type="button" class="arac" id="btnDua"><span class="ikon" aria-hidden="true">📜</span><span class="etiket">Dua Kartı</span></button>
+      <button type="button" class="arac" id="btnYardim"><span class="ikon" aria-hidden="true">?</span><span class="etiket">Yardım</span></button>
+      <button type="button" class="arac" id="btnSes" aria-pressed="false"><span class="ikon" aria-hidden="true" id="sesIkon">🔇</span><span class="etiket" id="sesEtiket">Ses Kapalı</span></button>
+      <button type="button" class="arac" id="btnTamEkran"><span class="ikon" aria-hidden="true">⛶</span><span class="etiket">Tam Ekran</span></button>
+    </nav>
+  </header>
+
+  <!-- BAŞLANGIÇ -->
+  <main id="ekranBaslangic" class="ekran aktif">
+    <section class="karsilama">
+      <p class="ust-baslik">4. Sınıf · Din Kültürü ve Ahlak Bilgisi · 2. Ünite</p>
+      <h1>İslam’ı Tanıyalım</h1>
+      <p class="alt-baslik">Tanımı oku, kelimeyi tahmin et, harfleri tablodan bul!</p>
+    </section>
+
+    <section class="kutu" aria-labelledby="modBaslik">
+      <h2 id="modBaslik">1. Oyun modunu seç</h2>
+      <div class="mod-secim" role="radiogroup" aria-labelledby="modBaslik">
+        <label class="mod-kart">
+          <input type="radio" name="mod" value="sinif" checked>
+          <span class="mod-ic">
+            <span class="mod-ikon" aria-hidden="true">🏫</span>
+            <b>Sınıf Modu</b>
+            <small>Süre ve can yok. Rahatça düşün, birlikte çöz.</small>
+          </span>
+        </label>
+        <label class="mod-kart">
+          <input type="radio" name="mod" value="meydan">
+          <span class="mod-ic">
+            <span class="mod-ikon" aria-hidden="true">⚡</span>
+            <b>Meydan Okuma</b>
+            <small>Kelime başına 45 saniye, tur başına 3 can.</small>
+          </span>
+        </label>
+        <label class="mod-kart">
+          <input type="radio" name="mod" value="yaris">
+          <span class="mod-ic">
+            <b>İki Kişilik Tahta Yarışı</b>
+            <small>Sırayla çöz, puanları karşılaştır.</small>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="kutu" id="oyuncuAyarlari" hidden>
+      <h2>Oyuncular</h2>
+      <div class="oyuncu-adlari">
+        <label>1. oyuncu <input id="oyuncu1" maxlength="22" placeholder="1. Oyuncu"></label>
+        <label>2. oyuncu <input id="oyuncu2" maxlength="22" placeholder="2. Oyuncu"></label>
+      </div>
+      <p>İpucusuz kelime 2 puan, harf ipucuyla 1 puan. Süre sınırı yok.</p>
+    </section>
+    <section class="kutu" aria-labelledby="konuBaslik">
+      <h2 id="konuBaslik">2. Konuyu seç ve başla</h2>
+      <div class="konu-listesi" id="konuListesi"></div>
+      <p class="uyari" id="bankaUyari" hidden></p>
+    </section>
+  </main>
+
+  <!-- OYUN -->
+  <main id="ekranOyun" class="ekran" aria-label="Oyun" hidden>
+    <div class="oyun-ust">
+      <div class="oyun-bilgi">
+        <span class="rozet" id="konuRozet">Konu</span>
+        <span class="ilerleme" id="ilerlemeYazi">1 / 8</span>
+      </div>
+      <div class="meydan-bilgi" id="meydanBilgi" hidden>
+        <div class="sure" id="sureKutu" role="timer" aria-live="off">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="sure-iz"/><circle cx="18" cy="18" r="15.5" class="sure-dolu" id="sureHalka"/></svg>
+          <span id="sureYazi">45</span>
+        </div>
+        <div class="canlar" id="canlar" aria-label="3 can"></div>
+      </div>
+      <div class="oyun-dugmeler">
+        <button type="button" class="kucuk" id="btnYenidenBaslat" aria-label="Yeniden Başlat"><span aria-hidden="true">↻</span> <span class="etiket">Yeniden Başlat</span></button>
+        <button type="button" class="kucuk" id="btnMenuyeDon" aria-label="Ana Menü"><span aria-hidden="true">⌂</span> <span class="etiket">Menü</span></button>
+      </div>
+    </div>
+
+    <div id="skorTablosu" class="skor-tablosu" hidden></div>
+    <p id="siraYazi" class="sira-yazi" aria-live="polite" hidden></p>
+    <div class="oyun-govde">
+      <section class="soru-alani">
+        <div class="ilerleme-cubuk" aria-hidden="true"><span id="ilerlemeCubuk"></span></div>
+        <p class="tanim-etiket">Tanım</p>
+        <p class="tanim" id="tanim" aria-live="polite">…</p>
+        <div class="cevap" id="cevapKutulari" aria-label="Cevap kutuları"></div>
+        <p class="geri-bildirim" id="geriBildirim" role="status" aria-live="assertive"></p>
+        <p class="ipucu-yazi" id="ipucuYazi" aria-live="polite"></p>
+        <div class="eylemler">
+          <button type="button" class="buyuk altin" id="btnIpucu">💡 Harf İpucu</button>
+          <button type="button" class="buyuk hayalet" id="btnPas">⏭ Pas Geç</button>
+        </div>
+      </section>
+
+      <section class="tablo-alani" aria-label="Harf tablosu">
+        <div class="tablo" id="tablo" role="grid" aria-label="Harf tablosu: satırlar simgeli, sütunlar numaralı"></div>
+      </section>
+    </div>
+
+    <!-- Kelime sonucu -->
+    <div class="sonuc-perde" id="kelimePerde" hidden>
+      <div class="sonuc-kart" role="dialog" aria-modal="true" aria-labelledby="kelimeBaslik">
+        <p class="sonuc-durum" id="kelimeDurum">Tebrikler!</p>
+        <h2 id="kelimeBaslik" class="sonuc-kelime">ORUÇ</h2>
+        <p class="sonuc-aciklama" id="kelimeAciklama"></p>
+        <button type="button" class="buyuk turkuaz" id="btnSonraki">Sonraki Kelime ➜</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SONUÇ -->
+  <main id="ekranSonuc" class="ekran" aria-labelledby="sonucBaslik" hidden>
+    <section class="karsilama dar">
+      <p class="ust-baslik" id="sonucAltBaslik">Tur bitti</p>
+      <h1 id="sonucBaslik">Sonuçlar</h1>
+      <div class="ozet" id="sonucOzet"></div>
+    </section>
+    <div class="sonuc-dugmeler">
+      <button type="button" class="buyuk altin" id="btnTekrarEt">🔁 Tekrar Et</button>
+      <button type="button" class="buyuk turkuaz" id="btnYeniTur">↻ Turu Yeniden Başlat</button>
+      <button type="button" class="buyuk hayalet" id="btnSonucMenu">⌂ Ana Menü</button>
+    </div>
+    <div class="sonuc-konular" id="sonucKonular"></div>
+  </main>
+</div>
+
+<!-- YARDIM / EĞİTİM -->
+<div class="modal" id="modalYardim" hidden>
+  <div class="modal-kart genis" role="dialog" aria-modal="true" aria-labelledby="yardimBaslik">
+    <button type="button" class="kapat" data-kapat aria-label="Kapat">✕</button>
+    <h2 id="yardimBaslik">Nasıl Oynanır?</h2>
+    <div class="egitim">
+      <div class="egitim-metin">
+        <ol class="adimlar">
+          <li>Üstteki <b>tanımı</b> oku ve kelimeyi tahmin et.</li>
+          <li>Harfleri sırayla <b>tablodan</b> seç. Doğru harf kutuya yerleşir.</li>
+          <li>Takılırsan <b>💡 Harf İpucu</b>na bas: sıradaki harfin <b>satır simgesi</b> ve <b>sütun numarası</b> görünür.</li>
+          <li>Satırı simgesinden, sütunu üstteki numaradan bul. Kesiştikleri yerdeki harf aradığın harftir.</li>
+        </ol>
+        <div class="deneme" id="denemeKutu">
+          <p class="deneme-baslik">Haydi deneyelim!</p>
+          <p class="deneme-soru" id="denemeSoru"></p>
+          <p class="deneme-sonuc" id="denemeSonuc" role="status" aria-live="polite"></p>
+        </div>
+        <details class="klavye">
+          <summary>Klavye ve dokunmatik ipuçları</summary>
+          <ul>
+            <li><b>Harf tuşları:</b> tablodan o harfi seçer (I ve İ ayrı tuşlardır).</li>
+            <li><b>Ok tuşları + Enter/Boşluk:</b> tabloda gezip harf seçer.</li>
+            <li><b>?</b> tuşu: Harf İpucu · <b>Enter:</b> Sonraki Kelime · <b>Esc:</b> pencereyi kapatır.</li>
+            <li>Â harfi için A, Î için İ hücresine basın; kutuda doğru yazım görünür.</li>
+          </ul>
+        </details>
+        <p>Tahta Yarışı’nda iki öğrenci sırayla birer kelime çözer. İpucusuz 2, ipucuyla 1 puan kazanılır.</p>
+      </div>
+      <div class="egitim-tablo">
+        <div class="tablo kucuk-tablo" id="denemeTablo" role="grid" aria-label="Deneme tablosu"></div>
+      </div>
+    </div>
+    <div class="modal-alt">
+      <button type="button" class="buyuk turkuaz" data-kapat id="btnEgitimTamam">Anladım, oyuna geç</button>
+    </div>
+  </div>
+</div>
+
+<!-- DUA KARTI -->
+<div class="modal" id="modalDua" hidden>
+  <div class="modal-kart" role="dialog" aria-modal="true" aria-labelledby="duaBaslik">
+    <button type="button" class="kapat" data-kapat aria-label="Kapat">✕</button>
+    <p class="ust-baslik">Dua Kartı</p>
+    <h2 id="duaBaslik">Amentü Duası ve Anlamı</h2>
+    <p class="dua-giris" id="duaGiris"></p>
+    <div class="dua-arapca" id="duaArapca" lang="ar" dir="rtl"></div>
+    <div class="dua-iki">
+      <div><h3>Okunuşu</h3><ol id="duaOkunus"></ol></div>
+      <div><h3>Anlamı</h3><ol id="duaAnlam"></ol></div>
+    </div>
+    <p class="dua-kaynak" id="duaKaynak"></p>
+  </div>
+</div>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite" hidden></div>
+
+<script src="sorular.js?v=20261231"></script>
+<script src="js/oyun.js?v=20261231"></script>
+</body>
+</html>

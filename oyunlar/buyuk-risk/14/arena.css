@@ -1,0 +1,32 @@
+#arena{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 30%,#143e62,#030b1c 75%);pointer-events:none}
+#ana-pano,.uc :is(#e-ana,#e-pano) :is(.fon,.izgara){display:none}
+.uc #e-ana{background:linear-gradient(#020919dc,transparent 15%,transparent 72%,#020817ce),radial-gradient(ellipse 52% 27% at 50% 47%,#020a1cea 52%,transparent 100%)}
+.uc[data-mode=pano] #skorbord .takim.aktif{box-shadow:0 0 22px var(--c);border:2px solid var(--c);border-radius:9px}
+.uc[data-mode=pano] #skorbord .takim.aktif b{color:var(--c)}
+.uc[data-mode=pano] #skorbord .plakalar.sik15 .takim b{font-size:16px}
+.uc[data-mode=pano] #pano.dar .pk{font-size:19px;padding:0 12px}
+.uc #pano-bilgi small,.uc #skorbord .rozet small{color:#b3cbe2}
+#e-ana .ana-baslik{top:322px}
+.logo.risk{font-family:"Arial Black",Arial,sans-serif;font-size:162px;letter-spacing:-.045em;filter:drop-shadow(0 6px #623f1d) drop-shadow(0 13px 12px #000)}
+.logo .h{background:linear-gradient(#fff4b6 10%,#ffcd70 52%,#df8930 54%,#ffdf77);background-clip:text}
+.ana-alt.risk{bottom:178px}
+#e-ana .btn{border-radius:14px;background:#061932f5;border:2px solid #5894ae;box-shadow:0 6px 0 #031123,0 14px 24px #0009}
+#e-ana .btn.ana{background:linear-gradient(#ffe59d,#f9b34a);border-color:#ffeda8;color:#251804;animation:none;box-shadow:0 7px 0 #8c5020,0 15px 25px #0009}
+#e-ana .btn:active{transform:translateY(5px)}
+#e-ana .et,#e-ana .alt-yazi{color:#e3f5ff;text-shadow:0 2px 6px black,0 0 16px #001}
+#ana-bilgi{bottom:95px;font-size:20px;letter-spacing:.21em}
+.uc[data-mode=pano] #arena{background:#05152f}
+.uc[data-mode=pano] #skorbord{background:none}
+.uc[data-mode=pano] :is(#pano .kutu,#pano .pk,#skorbord .takim){background:none;border-color:transparent;box-shadow:none;text-shadow:0 3px 5px #031121}
+.uc[data-mode=pano] #skorbord .takim{padding-left:34px}
+.uc[data-mode=pano] .takim:before{display:none}
+.uc #pano .pk{padding:0 26px;letter-spacing:.035em}
+.uc #pano .kutu small{top:15px;right:10%;color:#bef2ff;letter-spacing:.14em}
+.uc #pano .kutu.gizem{color:#fff1b3}
+.uc #pano .kutu.acilan{background:#653608;box-shadow:inset 0 0 0 4px #ffcb58}
+.uc #pano .kutu:not(:disabled):hover{background:#58fbff21}
+.uc #pano-bilgi{background:#020c1ff2;padding:0 16px;border-radius:10px}
+.uc #pano-tur{background:#051731}
+.rapor>div{display:grid;grid-template-columns:1.3fr 1fr .75fr;gap:22px;align-items:center;font:22px Arial;padding:12px 0}
+.rapor progress{width:100%;accent-color:#29d7c5}
+.rapor p{font-size:21px;color:#aad9ff;margin-bottom:16px}
