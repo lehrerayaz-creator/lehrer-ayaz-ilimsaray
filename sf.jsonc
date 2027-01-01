@@ -1,0 +1,4 @@
+{
+  // Gizlilik bildirimi: cevap siklarini ve oyun dugmelerini en az kapatan kose
+  "privacyBanner": { "position": "top-left" }
+}
