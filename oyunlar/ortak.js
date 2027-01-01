@@ -18,7 +18,7 @@
 (function(){
   var ad = 'ilimsaray-yenile:' + location.pathname, son = Date.now() + 10000;
   function bak(){
-    var eksik = performance.getEntriesByType('resource').some(function(k){ return (k.responseStatus === 429 || k.responseStatus === 503) && k.name.indexOf('/oyun/veri/') < 0; }); /* /oyun/veri/: İstanbul Kartalları kendisi yeniden dener */
+    var eksik = performance.getEntriesByType('resource').some(function(k){ return (k.responseStatus === 429 || k.responseStatus === 503) && k.name.indexOf('/oyun/veri/') < 0 && !/yengec-istilasi-3d\/.*\.bin$/.test(k.name); }); /* İstanbul Kartalları ve Yengeç İstilası veri dosyalarını kendisi yeniden dener */
     try {
       var n = +sessionStorage.getItem(ad) || 0;
       if (eksik && n < 4) { sessionStorage.setItem(ad, n + 1); setTimeout(function(){ location.reload(); }, 1000 * (n + 1)); return; }

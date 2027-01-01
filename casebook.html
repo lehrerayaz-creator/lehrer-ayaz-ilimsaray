@@ -1428,5 +1428,12 @@ function intro(){
 (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => requestAnimationFrame(intro));
 })();
 </script>
+<script>
+/* Uzun süre açık kalan sekme (ör. akıllı tahta) geri gelince site yenilenmişse sayfa kendiliğinden tazelenir */
+(function(){var e=null,g=0;function s(){return fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){return r.ok?r.headers.get("etag"):null}).catch(function(){return null})}
+addEventListener("load",function(){s().then(function(x){e=x})});
+document.addEventListener("visibilitychange",function(){if(document.hidden){g=Date.now();return}if(e&&Date.now()-g>6e5)s().then(function(x){if(x&&x!==e)location.reload()})});
+addEventListener("pageshow",function(o){if(o.persisted&&e)s().then(function(x){if(x&&x!==e)location.reload()})})})();
+</script>
 </body>
 </html>

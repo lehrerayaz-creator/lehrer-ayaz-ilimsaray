@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
+<html lang="tr">
+<head>
+<meta charset="utf-8">
 <meta name="description" content="Yengeç İstilası 3D — Sahilden dağa uzanan 3B hayatta kalma oyunu. Yasin Ayaz, İlimsaray Oyunlar.">
 <link rel="canonical" href="https://lehrer.ilimsaray.com/oyunlar/yengec-istilasi-3d/">
 <meta property="og:title" content="Yengeç İstilası 3D — İlimsaray Oyunlar">
@@ -10,253 +10,30 @@
 <meta property="og:image" content="https://lehrer.ilimsaray.com/oyunlar/kapaklar/yengec-istilasi-3d.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
 <script defer src="../ortak.js?v=20261231"></script>
-
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Yengeç İstilası 3D</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #0a0d0f;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script>
-/* index.pck, 45 MB'lık gzip parçalarından sırayla akıtılır */
-(function(){
-  var parca=["oyun.pck.gz.0.bin","oyun.pck.gz.1.bin","oyun.pck.gz.2.bin","oyun.pck.gz.3.bin","oyun.pck.gz.4.bin","oyun.pck.gz.5.bin"], asil=window.fetch;
-  window.fetch=function(u,o){
-    if(!/index\.pck$/.test(String(u&&u.url||u)))return asil.call(this,u,o);
-    var i=0,ok=null;
-    var akis=new ReadableStream({pull:async function(c){
-      for(;;){
-        if(!ok){
-          if(i>=parca.length){c.close();return;}
-          var r;for(var d=0;d<4;d++){r=await asil(parca[i]+'?v=20261231').catch(function(){return null;});if(r&&r.ok)break;await new Promise(function(t){setTimeout(t,2000*(d+1));});}
-          if(!r||!r.ok){c.error(new Error('Parça indirilemedi: '+parca[i]));return;}
-          i++;ok=r.body.getReader();
-        }
-        var x=await ok.read();if(x.done){ok=null;continue;}
-        c.enqueue(x.value);return;
-      }
-    }});
-    return Promise.resolve(new Response(akis.pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'Content-Type':'application/octet-stream'}}));
-  };
-  /* İlk açılış uyarısı: oyun 2 sn kesintisiz kare üretince kalkar */
-  addEventListener('DOMContentLoaded',function(){
-    var n=document.createElement('div');n.id='ilk-acilis';
-    n.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:50;width:min(640px,92vw);box-sizing:border-box;padding:14px 18px;border-radius:12px;background:rgba(28,15,7,.92);border:1px solid #c9a46a;color:#f7efe4;font:600 15px/1.5 system-ui,sans-serif;text-align:center;pointer-events:none';
-    n.textContent='Oyun yaklaşık 317 MB indirilir. İndirme bitince görüntüler hazırlanır; ekran 2–3 dakika donuk kalabilir. “Sayfa yanıt vermiyor” uyarısı çıkarsa “Bekle”ye bas. Bilgisayar veya akıllı tahta gerekir.';
-    document.body.appendChild(n);
-    var bas=0,son=0;requestAnimationFrame(function f(t){
-      var st=document.getElementById('status'),acik=!st||getComputedStyle(st).visibility==='hidden'||getComputedStyle(st).display==='none';
-      if(!acik||t-son>250)bas=t;son=t;
-      if(acik&&t-bas>2000){n.remove();return;}
-      requestAnimationFrame(f);
-    });
-  });
-})();
-</script>
-<script src="index.js?v=20261231"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":398228228,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<title>Yengeç İstilası 3D</title>
+<style>
+html,body,#canvas{margin:0;padding:0;border:0}
+body{color:#fff;background:#000;overflow:hidden;touch-action:none}
+#canvas{display:block}#canvas:focus{outline:none}
+#yk{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 6vw 9vh;box-sizing:border-box;background:#0a0d0f url("kapak.27b7925b07db63a0.jpg") center/cover;transition:opacity .35s;font-family:system-ui,"Segoe UI",sans-serif;text-align:center}
+#yk::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(6,9,11,.92) 85%)}
+#yk>*{position:relative}
+#yk h1{margin:0;font-size:clamp(28px,5vw,56px);font-weight:800}
+#yk-cubuk{width:min(680px,88vw);height:16px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
+#yk-dolu{height:100%;width:0;background:#ffb52e}
+#yk-yuzde{font-size:28px;font-weight:800;color:#ffb52e;font-variant-numeric:tabular-nums}
+#yk-yazi{font-size:18px;min-height:1.4em;font-variant-numeric:tabular-nums}
+#yk-tekrar{font:700 18px system-ui,sans-serif;padding:12px 26px;border:0;border-radius:10px;background:#ffb52e;color:#1b1204;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Tarayıcın oyun ekranını desteklemiyor.</canvas>
+<div id="yk" role="progressbar" aria-label="Oyun yükleniyor" aria-valuemin="0" aria-valuemax="100">
+<h1>Yengeç İstilası 3D</h1><div id="yk-yuzde">%0</div><div id="yk-cubuk"><div id="yk-dolu"></div></div><div id="yk-yazi">Başlatılıyor</div><button id="yk-tekrar" hidden>Yeniden dene</button>
+</div>
+<script>window.YENGEC_BILGI={"eklenti":["ANGLE_instanced_arrays","EXT_blend_minmax","EXT_disjoint_timer_query","EXT_frag_depth","EXT_shader_texture_lod","EXT_sRGB","OES_element_index_uint","OES_fbo_render_mipmap","OES_standard_derivatives","OES_texture_float","OES_texture_half_float","OES_texture_half_float_linear","OES_vertex_array_object","WEBGL_color_buffer_float","WEBGL_depth_texture","WEBGL_draw_buffers","EXT_color_buffer_float","EXT_conservative_depth","EXT_disjoint_timer_query_webgl2","EXT_texture_norm16","NV_shader_noperspective_interpolation","WEBGL_clip_cull_distance","EXT_clip_control","EXT_color_buffer_half_float","EXT_depth_clamp","EXT_float_blend","EXT_polygon_offset_clamp","EXT_texture_compression_bptc","EXT_texture_compression_rgtc","EXT_texture_filter_anisotropic","KHR_parallel_shader_compile","OES_texture_float_linear","WEBGL_blend_func_extended","WEBGL_compressed_texture_astc","WEBGL_compressed_texture_etc","WEBGL_compressed_texture_etc1","WEBGL_compressed_texture_s3tc","WEBGL_compressed_texture_s3tc_srgb","WEBGL_debug_renderer_info","WEBGL_debug_shaders","WEBGL_lose_context","WEBGL_multi_draw","WEBGL_polygon_mode","OVR_multiview2"],"paket":{"motor":{"boy":10153810,"dosya":["motor.9ed85643181ce4cb.bin"],"parca":[10153810]},"bolum_2":{"boy":8596640,"dosya":["bolum_2.33295c0b72d53c87.bin"],"parca":[8596640]},"bolum_27":{"boy":6522577,"dosya":["bolum_27.5d97bc5bb9b38620.bin"],"parca":[6522577]},"bolum_3":{"boy":770350,"dosya":["bolum_3.bed3b4e814477ba7.bin"],"parca":[770350]},"bolum_34567":{"boy":2613564,"dosya":["bolum_34567.7db2901ae30ee724.bin"],"parca":[2613564]},"bolum_3457":{"boy":14255938,"dosya":["bolum_3457.8706ddbe4091cc05.bin"],"parca":[14255938]},"bolum_4":{"boy":858603,"dosya":["bolum_4.157ed46ebe2818f3.bin"],"parca":[858603]},"bolum_6":{"boy":9491131,"dosya":["bolum_6.ad9474e7d83bf5af.bin"],"parca":[9491131]},"bolum_67":{"boy":5263198,"dosya":["bolum_67.33fac1864da94db2.bin"],"parca":[5263198]},"kiyafet":{"boy":5744432,"dosya":["kiyafet.90d5e2f4e63f449b.bin"],"parca":[5744432]},"savasci_agir":{"boy":9714632,"dosya":["savasci_agir.e5ec8ce302417f29.bin"],"parca":[9714632]},"savasci_izci":{"boy":10352420,"dosya":["savasci_izci.dc3b5ae39266a114.bin"],"parca":[10352420]},"savasci_koruyucu":{"boy":9586707,"dosya":["savasci_koruyucu.4d656f9ffbe9ba84.bin"],"parca":[9586707]},"temel":{"boy":74098217,"dosya":["temel-0.ed71c1895c441f00.bin","temel-1.ce6b142898fd0722.bin"],"parca":[47185920,26912297]},"golge":{"boy":121464,"dosya":["golge.936cc1753bdd6882.bin"],"parca":[121464]}},"liste":{"bolum_1":[],"bolum_2":["bolum_2","bolum_27"],"bolum_3":["bolum_3","bolum_34567","bolum_3457"],"bolum_4":["bolum_34567","bolum_3457","bolum_4"],"bolum_5":["bolum_34567","bolum_3457"],"bolum_6":["bolum_34567","bolum_6","bolum_67"],"bolum_7":["bolum_27","bolum_34567","bolum_3457","bolum_67"],"savasci_agir":["savasci_agir"],"savasci_izci":["savasci_izci"],"savasci_koruyucu":["savasci_koruyucu"],"kiyafet_col":["kiyafet"],"kiyafet_orman":["kiyafet"],"kiyafet_kar":["kiyafet"],"kiyafet_agir_zirh":["kiyafet"],"kiyafet_efsane":["kiyafet"]},"deneme":5,"godot":{"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":90454704,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"emscriptenPoolSize":8,"godotPoolSize":4}};</script>
+<script src="motor.33c94cb3175f3333.js"></script>
+<script src="yukleyici.1724efdaf2d2c586.js"></script>
+</body>
 </html>
-

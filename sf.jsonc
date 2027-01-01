@@ -1,4 +1,13 @@
 {
   // Gizlilik bildirimi: cevap siklarini ve oyun dugmelerini en az kapatan kose
-  "privacyBanner": { "position": "top-left" }
+  "privacyBanner": { "position": "top-left" },
+  // Her yayinda arac/yayin.mjs calisir ve siteyi yayin/ klasorune hazirlar
+  "build": { "installCommand": "true", "buildCommand": "node arac/yayin.mjs", "outputDirectory": "yayin" },
+  // Adinda icerik ozeti olmayan APK'lar 1 yil onbellekte kalmasin: her indirmede surum sorulur
+  "headers": [
+    { "source": "/oyunlar/bilgi-ekspresi-3d/Bilgi-Ekspresi-3D.apk", "headers": [{ "key": "Cache-Control", "value": "public, s-maxage=82800, max-age=0, must-revalidate" }] },
+    { "source": "/oyunlar/bilgi-futbolu/DKAB360-Bilgi-Futbolu.apk", "headers": [{ "key": "Cache-Control", "value": "public, s-maxage=82800, max-age=0, must-revalidate" }] },
+    { "source": "/oyunlar/bilgi-kulesi/Bilgi-Kulesi-v12.apk", "headers": [{ "key": "Cache-Control", "value": "public, s-maxage=82800, max-age=0, must-revalidate" }] },
+    { "source": "/oyunlar/can-dostum-3d/CanDostum3D-v1.3.apk", "headers": [{ "key": "Cache-Control", "value": "public, s-maxage=82800, max-age=0, must-revalidate" }] }
+  ]
 }
