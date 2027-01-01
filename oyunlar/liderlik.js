@@ -48,7 +48,7 @@
   }
 
   /* ---------- Veri ---------- */
-  function adres(adet){ return API + 'siralama?oyun=' + encodeURIComponent(d.oyun) + '&donem=' + d.donem + '&adet=' + adet; }
+  function adres(adet){ return API + 'siralama?oyun=' + encodeURIComponent(d.oyun) + '&donem=' + d.donem + '&adet=' + adet + '&z=' + Math.floor(Date.now() / 12000); }
   function al(u){ return fetch(u).then(function(r){ if (!r.ok) throw 0; return r.json(); }); }
   function yenile(){
     var no = ++istek, p = benim(), anahtar = d.oyun + d.donem;

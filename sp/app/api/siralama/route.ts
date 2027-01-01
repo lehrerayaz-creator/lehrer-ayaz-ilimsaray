@@ -24,6 +24,7 @@ export async function GET(request: RouteRequest, ctx: RouteCtx) {
   }
   return Response.json(
     { oyun, donem: ist, kural: OYUNLAR[ana]?.kural ?? "Her oyundaki en iyi puanların (en çok 1000) toplamı.", toplam: await ctx.db.system.zirve.count({ where }), satirlar },
-    { headers: { "Cache-Control": "public, max-age=0, s-maxage=12" } },
+    // Ara sunucu suresi dolmus kopyayi bir kez daha verebiliyor (silinen ad gorunur); yalniz zaman damgali (z) adres saklanir.
+    { headers: { "Cache-Control": request.query.get("z") ? "public, max-age=0, s-maxage=12" : "private, no-store" } },
   );
 }
