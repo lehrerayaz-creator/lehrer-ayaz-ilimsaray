@@ -4,7 +4,7 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
 const K=path.resolve(path.dirname(process.argv[1]),'..'),H=path.join(K,'yayin');
 const OYUNLAR=['bilgi-futbolu','bilgi-ekspresi-3d'],BUYUK=1e6;
-const ATLA=new Set(['.git','.github','arac','yayin','sunucu','node_modules','README.md','CLAUDE.md','PROJECT_STATUS.md']);
+const ATLA=new Set(['.git','.github','arac','yayin','sunucu','node_modules','README.md','CLAUDE.md','PROJECT_STATUS.md','sp','spacepress.config.ts']);
 
 fs.rmSync(H,{recursive:true,force:true});
 (function kop(a,b){
