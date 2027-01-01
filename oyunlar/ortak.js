@@ -27,3 +27,10 @@
   }
   if (document.readyState === 'complete') bak(); else addEventListener('load', bak);
 })();
+/* Şampiyonlar: oyuncu girişi ve puan kaydı (bütün oyunlarda ortak modül) */
+(function(){
+  if (window.top !== window) return;
+  var s = document.createElement('script');
+  s.src = new URL('sampiyon.js', document.currentScript ? document.currentScript.src : location.origin + '/oyunlar/ortak.js').href;
+  document.head.appendChild(s);
+})();

@@ -23,7 +23,7 @@ export async function GET(request: RouteRequest, ctx: RouteCtx) {
     }
   }
   return Response.json(
-    { oyun, donem: ist, toplam: await ctx.db.system.zirve.count({ where }), satirlar },
+    { oyun, donem: ist, kural: OYUNLAR[ana]?.kural ?? "Her oyundaki en iyi puanların (en çok 1000) toplamı.", toplam: await ctx.db.system.zirve.count({ where }), satirlar },
     { headers: { "Cache-Control": "public, max-age=0, s-maxage=12" } },
   );
 }

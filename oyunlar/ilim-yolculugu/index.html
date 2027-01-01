@@ -243,6 +243,7 @@ body{
   .screen{padding:20px 16px 24px}
 }
 </style>
+<script defer src="../sampiyon.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -720,7 +721,7 @@ function selectMatch(kind, btn){
 /* ---------- Sonuç Ekranı ---------- */
 function finishGame(){
   clearInterval(timerId); clearInterval(mTimer);
-  updateBest(score);
+  if (window.Sampiyon) Sampiyon.bitir({ ham: score, dogru: correctCnt });  updateBest(score);
   sfxWin();
   let rank = "İlim Yolcusu", icon = "📜";
   if (score >= 1500){ rank = "İlimsaray Bilgesi"; icon = "👑"; }

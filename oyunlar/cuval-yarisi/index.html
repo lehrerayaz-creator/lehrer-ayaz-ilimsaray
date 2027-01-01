@@ -2906,6 +2906,10 @@ window.VARSAYILAN_SORULAR = [
   function sonucGoster() {
     const sirali = siralamaHesapla();
     sahne.kursuKur(sirali); sahne.konfeti(160);
+    if (window.Sampiyon) {
+      const sn = sirali.filter(r => !r.ai).sort((a, b) => a.no - b.no).map(r => ({ ad: r.ad, ham: 600 * r.dogru / Math.max(3, r.dogru + r.yanlis) + ([400, 250, 150][r.yer - 1] || 0), dogru: r.dogru, yanlis: r.yanlis }));
+      if (G.mod === 'tek' || G.mod === 'ikili') Sampiyon.bitir(sn.length > 1 ? sn : sn[0]); else Sampiyon.grup(sn.map(s => ({ ad: s.ad, puan: s.ham, dogru: s.dogru, yanlis: s.yanlis })));
+    }
     ekranGoster('ekranSonuc'); G.ekran = 'sonuc';
     const k = G.yaris.kazanan;
     $('sonucBaslik').textContent = `${k.ad} kazandı!`;

@@ -208,6 +208,7 @@
     el.sonucEmoji.textContent = yildizSayisi >= 2 ? "🏆" : "🌟";
     el.sonucBaslik.textContent = "Kelime Bulma Tamamlandı!";
     el.sonucMetni.textContent = "Skorun: " + durum.skor + " / " + TOPLAM_KELIME;
+    if (window.Sampiyon) Sampiyon.bitir({ ham: 1000 * durum.skor / TOPLAM_KELIME, dogru: durum.skor, yanlis: TOPLAM_KELIME - durum.skor });
 
     var yildizlar = "";
     for (var i = 0; i < 3; i++) yildizlar += (i < yildizSayisi) ? "⭐" : "☆";

@@ -15,6 +15,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1c2433;touch-action:n
 #cubuk{width:min(60vw,900px);height:22px;margin-top:36px;background:#ffffff30;border-radius:11px;overflow:hidden}
 #dolu{width:0;height:100%;background:#f58a1f}
 </style>
+<script>
+/* Görev bitince oyunun kaydındaki deneyim artışı görevin puanıdır (günlük görev ödülü 300 ayrı düşülür). */
+addEventListener("load",function(){if(window.Sampiyon)Sampiyon.dosyaIzle("/idbfs",/surus_kayit\.json$/,function(y,e){
+  if(e&&(y.BitenGorev||0)>(e.BitenGorev||0))Sampiyon.bitir({ham:(y.Deneyim||0)-(e.Deneyim||0)-300*((y.GunlukToplam||0)-(e.GunlukToplam||0))});});});
+</script>
 </head>
 <body>
 <canvas id="oyun" tabindex="-1"></canvas>

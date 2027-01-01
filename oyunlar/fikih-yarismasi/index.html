@@ -1278,6 +1278,7 @@ function finalGoster(){
   var oncekiPuan = null, sira = 0;
   sirali.forEach(function(g, i){ if (g.puan !== oncekiPuan){ sira = i + 1; oncekiPuan = g.puan; } g.sira = sira; });
   $("kupa").innerHTML = KUPA_SVG;
+  if (window.Sampiyon) Sampiyon.grup(Y.gruplar.map(function(g, i){ var c = Y.gecmis.filter(function(x){ return x.grup === i; }); return { ad: g.ad, puan: g.puan, dogru: c.filter(function(x){ return x.puan > 0; }).length, yanlis: c.filter(function(x){ return x.puan <= 0; }).length }; }));
   // Kürsü: en yüksek üç farklı puan basamağı; eşit puanlılar aynı basamakta, sıralamadaki numarasıyla
   var seviyeler = [];
   sirali.forEach(function(g){ var s = seviyeler[seviyeler.length-1]; if (s && s.puan === g.puan) s.gruplar.push(g); else seviyeler.push({ puan:g.puan, sira:g.sira, gruplar:[g] }); });

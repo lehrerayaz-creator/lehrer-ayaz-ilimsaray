@@ -241,6 +241,7 @@
     }
     $('sonucBaslik').textContent = baslik; $('sonucAlt').textContent = alt; $('sonucYildiz').innerHTML = yildiz(n);
     $('ekranSonuc').hidden = false;
+    if (window.Sampiyon) tek ? Sampiyon.bitir({ ham: 1000 * t0.dogru / Math.max(10, G.soruNo), dogru: t0.dogru, yanlis: t0.yanlis }) : Sampiyon.grup(tak.map(t => ({ ad: t.ad, puan: t.puan, dogru: t.dogru, yanlis: t.yanlis })));
     dunya.konfetiYagdir(260);
     if (n >= 2) Ses.kazanan(); else Ses.bitti();
     if (sureBitti) Ses.sureBitti();

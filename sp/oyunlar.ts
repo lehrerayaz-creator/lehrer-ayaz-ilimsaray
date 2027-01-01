@@ -9,8 +9,8 @@ export const OYUNLAR: Record<string, Oyun> = {
   "bilge-balikci": o("Bilge Balıkçı", 1000, 1000, 15, "10 soruda oyun puanı; hatasız av tam sayılır."),
   "bilge-kurbaga": o("Bilge Kurbağa", 1000, 1000, 15, "Bitişe yaklaşma 600 + doğru cevap oranı 400."),
   "bilgi-arenasi": o("Bilgi Arenası", 200, 1000, 60, "Arena ve soru puanı toplamı; 200 puan tam sayılır."),
-  "bilgi-carkifelegi": o("Bilgi Çarkıfeleği", 1000, 1000, 20, "Cevabı açmadan önce bilinen sorular; 10 doğru tam sayılır."),
-  "bilgi-ekspresi-3d": o("Bilgi Ekspresi 3D", 1000, 1000, 20, "Doğru eşleştirilen istasyon; en az 10 istasyon üzerinden oranlanır."),
+  "bilgi-carkifelegi": o("Bilgi Çarkıfeleği", 1000, 1000, 20, "Seçeneklerden doğru işaretlenen sorular; en az 10 soru üzerinden oranlanır."),
+  "bilgi-ekspresi-3d": o("Bilgi Ekspresi 3D", 1000, 1000, 20, "Doğru cevap oranı; tek kişilikte en az 10, iki kişilikte kişi başı en az 5 soru üzerinden."),
   "bilgi-futbolu": o("Bilgi Futbolu", 1000, 1000, 40, "Bilgi sorularındaki başarı 600 + maç sonucu 400 (beraberlik 200)."),
   "bilgi-kulesi": o("Bilgi Kulesi", 1000, 1000, 30, "Bölümdeki ilk denemede doğrular 600 + bölümü bitirme 400."),
   "bilgi-zuma": o("Bilgi Zuma 3D", 1000, 1000, 20, "Bölümü bitirme 500 + hiç can kaybetmeme 200 + soru başarısı 300."),
@@ -29,5 +29,5 @@ export const OYUNLAR: Record<string, Oyun> = {
   "kelime-kasifleri": o("Kelime Kâşifleri", 1000, 1000, 15, "Çözülen kelime oranı; yarışta ipucusuz çözüm daha değerlidir."),
   "pervane-son-hat": o("Pervane: Son Hat", 1500, 30000, 30, "Oyundaki puan; 1500 puan tam sayılır."),
   "sehri-kurtar-3d": o("Şehri Kurtar 3D", 1000, 1000, 20, "Bir görevden alınan puan (süre, hasar, sağlık ve trafik kuralları)."),
-  "yengec-istilasi-3d": o("Yengeç İstilası 3D", 2000, 200000, 15, "Bir oyunda kazanılan puan; 2000 puan tam sayılır."),
+  "yengec-istilasi-3d": o("Yengeç İstilası 3D", 2000, 200000, 15, "Bir oyunda (en az bir dalga temizlenince) kazanılan puan; 2000 puan tam sayılır."),
 };

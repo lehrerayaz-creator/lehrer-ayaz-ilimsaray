@@ -26,6 +26,16 @@ body{color:#fff;background:#000;overflow:hidden;touch-action:none}
 #yk-yazi{font-size:18px;min-height:1.4em;font-variant-numeric:tabular-nums}
 #yk-tekrar{font:700 18px system-ui,sans-serif;padding:12px 26px;border:0;border-radius:10px;background:#ffb52e;color:#1b1204;cursor:pointer}
 </style>
+<script>
+/* Bölüm veya yarışma bitince oyun puanı toplam_puan alanına eklenir: artış o oyunun puanıdır.
+   Bölüm bitmeden de her dalga sonunda puan "devam" kaydına yazılır; sayfadan çıkınca son değer gönderilir. */
+addEventListener("load",function(){if(!window.Sampiyon)return;var yaris=[],t=0,ara=0;
+  Sampiyon.dosyaIzle("/userfs",/\/(kayit|yarismaci[12])\.json$/,function(y,e,yol){
+    var p=e?(y.toplam_puan||0)-(e.toplam_puan||0):0,no=yol.match(/yarismaci([12])\.json$/),d=!no&&e&&y.devam&&y.devam.puan||0;
+    if(p<=0){if(d&&d!==(e.devam&&e.devam.puan||0)){if(d<ara)Sampiyon.araBitir();ara=d;Sampiyon.ara({ham:d});}return;}ara=0;
+    if(!no){Sampiyon.bitir({ham:p});return;}
+    yaris[no[1]-1]={ham:p};clearTimeout(t);t=setTimeout(function(){Sampiyon.bitir([yaris[0]||{ham:0},yaris[1]||{ham:0}]);yaris=[];},4000);});});
+</script>
 </head>
 <body>
 <canvas id="canvas" tabindex="0">Tarayıcın oyun ekranını desteklemiyor.</canvas>

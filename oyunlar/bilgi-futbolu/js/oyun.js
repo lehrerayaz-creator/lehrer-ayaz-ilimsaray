@@ -782,6 +782,10 @@
     Store.addHistory({ date: r.date, mode: r.mode, teams: r.names, score: r.score, pens: r.mode === 'pens' ? null : r.pens, knowledge: r.knowledge, asked: r.asked, winner: r.winner });
   }
   function showResults(app, r) {
+    if (window.Sampiyon) {
+      var sn = [0, 1].map(function (t) { return { ad: r.names[t], ham: 600 * r.knowledge[t] / Math.max(3, r.asked[t]) + (r.winner === t ? 400 : r.winner < 0 ? 200 : 0), dogru: r.knowledge[t], yanlis: r.asked[t] - r.knowledge[t] }; });
+      if (r.mode === 'class') Sampiyon.grup(sn.map(function (s) { return { ad: s.ad, puan: s.ham, dogru: s.dogru, yanlis: s.yanlis }; })); else Sampiyon.bitir(r.mode === 'cpu' ? sn[0] : sn);
+    }
     Sound.play('whistle', { len: 'final' });
     UI.showResults(r, {
       onRematch: function () { app.click(); var c = app.lastCfg; app.startGame(c.mode, { turns: c.turns, swap: !c.swap }); },

@@ -335,6 +335,7 @@ document.addEventListener('keydown',e=>{
 })
 function finish(){
  phase='end';show('final');sound([392,523,659,784])
+ window.Sampiyon&&Sampiyon.grup(current().game.names.map((ad,i)=>({ad,puan:current().game.points[i]})))
  const g=current().game,levels=[...new Set(g.points)].sort((a,b)=>b-a)
  txt('winner',current().name+' · Final sıralaması')
  $('podium').replaceChildren();$('ranks').replaceChildren()

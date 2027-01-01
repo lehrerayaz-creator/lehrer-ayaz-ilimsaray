@@ -387,6 +387,7 @@ function bitir(canBitti) {
   G.gecen = performance.now() - G.baslangic;
   $('ekranOyun').hidden = true; $('ekranSonuc').hidden = false;
   const toplam = G.sorular.length, oran = G.dogru / toplam;
+  if (window.Sampiyon) Sampiyon.bitir({ ham: 1000 * G.dogru / Math.max(10, toplam), dogru: G.dogru, yanlis: G.yanlislar.length, sure: G.gecen / 1000 });
   const n = canBitti ? (oran >= .5 ? 1 : 0) : oran >= .9 ? 3 : oran >= .7 ? 2 : oran >= .4 ? 1 : 0;
   $('sonucBaslik').textContent = canBitti ? 'Canların bitti!' : n === 3 ? 'Harika iş çıkardın!' : n === 2 ? 'Çok iyi!' : n === 1 ? 'Güzel deneme!' : 'Biraz daha çalışalım!';
   $('yildizlar').innerHTML = [0, 1, 2].map(i => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z" fill="${i < n ? '#f2b632' : '#e3ebe8'}" stroke="${i < n ? '#c48c12' : '#c9d8d2'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`).join('');

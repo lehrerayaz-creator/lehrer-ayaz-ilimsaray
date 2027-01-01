@@ -150,7 +150,8 @@
  function results(){
    phase='results'
    const [p,b]=players
-   const title=b?(p.score===b.score?'Berabere!':e(p.score>b.score?p.name:b.name)+' kazandı!'):'Yolculuk tamamlandı'
+   if(window.Sampiyon){const n=deck.length/players.length;Sampiyon.bitir(players.map(t=>({ham:1000*t.hits/Math.max(b?5:10,n),dogru:t.hits,yanlis:Math.round(n)-t.hits})))}
+  const title=b?(p.score===b.score?'Berabere!':e(p.score>b.score?p.name:b.name)+' kazandı!'):'Yolculuk tamamlandı'
    S.kazanan()
    dialog(title,players.map(t=>'<p><b>'+e(t.name)+' · '+t.score+' puan</b><br>'+t.hits+' doğru &nbsp; / &nbsp; '+t.stars+' görev &nbsp; / &nbsp; '+Math.floor(t.hits/5)+' altın vagon</p>').join(''),[['Tekrar oyna',()=>start(mode)],['Ana menü',home]])
  }

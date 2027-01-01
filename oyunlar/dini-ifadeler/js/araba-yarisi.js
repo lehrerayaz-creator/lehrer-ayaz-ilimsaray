@@ -142,6 +142,7 @@
     el.sonucEmoji.textContent = basarili ? "🏆" : "🚧";
     el.sonucBaslik.textContent = basarili ? "Yarışı Tamamladın!" : "Yarış Bitti!";
     el.sonucMetni.textContent = "Skorun: " + durum.skor + " / " + TOPLAM_SORU;
+    if (window.Sampiyon) Sampiyon.bitir({ ham: 1000 * durum.skor / TOPLAM_SORU, dogru: durum.skor, yanlis: TOPLAM_SORU - durum.skor });
 
     var oran = durum.skor / TOPLAM_SORU;
     var yildizSayisi = oran >= 0.9 ? 3 : (oran >= 0.6 ? 2 : (oran > 0 ? 1 : 0));

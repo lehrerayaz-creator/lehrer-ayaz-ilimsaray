@@ -1335,6 +1335,7 @@ function endGame(){
 
   const tot=gScores.reduce((a,b)=>a+b,0);
   document.getElementById('finTotal').textContent=tot;
+  if(window.Sampiyon) Sampiyon.grup(gScores.map((p,i)=>({ad:gNames[i],puan:p})));
   document.getElementById('eShown').textContent=shown;
   document.getElementById('eSkip').textContent=skipped;
   document.getElementById('ePct').textContent=Math.round((shown/HD.length)*100)+'%';

@@ -599,6 +599,8 @@ body{font-family:"Open Sans",system-ui,-apple-system,sans-serif;color:var(--crea
   </div>
 </div>
 
+<script src="./oyunlar/sampiyon.js"></script>
+<script src="./oyunlar/liderlik.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1009,6 +1011,17 @@ for (let i = 0; i < OYUNLAR.length; i += KART){
 }
 $('#rafListe').innerHTML = OYUNLAR.map(oyunKarti).join('');
 
+/* ---------- Şampiyonlar Bölümü (içeriği oyunlar/liderlik.js üretir) ---------- */
+Liderlik.oyunlar = OYUNLAR;
+SPREADS.push({
+  id: 'sampiyonlar', navLabel: 'Şampiyonlar', banner: '— Şampiyonlar —', pins: [], items: [],
+  get left(){ return Liderlik.sol(); }, get right(){ return Liderlik.sag(); },
+  copy: [
+    '<strong>İlimsaray Şampiyonları</strong> — bütün oyunlardaki en iyi puanların canlı sıralaması.',
+    'Her oyun 1000 puan üzerinden değerlendirilir; tablo <strong>15 saniyede bir</strong> yenilenir.'
+  ]
+});
+
 /* ---------- Build Per-Spread 3D Floating Layers ---------- */
 const casesEl = $('#cases');
 function makeSpriteItem(cls, key, p, z){
@@ -1052,6 +1065,7 @@ SPREADS.forEach((sp, i) => {
   b.className = 'qpill' + (i === 0 ? ' active' : '');
   b.textContent = sp.navLabel;
   b.addEventListener('click', () => jumpTo(i));
+  if (sp.id === 'sampiyonlar'){ b.classList.add('smp-pil'); b.innerHTML = Liderlik.PIL; b.addEventListener('click', () => { if (stacked) Liderlik.pencere('tam'); }); }
   quicknav.appendChild(b);
 });
 
@@ -1203,7 +1217,8 @@ function setBanner(i){
 }
 
 function updateNav(){
-  document.body.classList.toggle('oyun-sayfasi', SPREADS[cur].id.startsWith('oyunlar-'));
+  document.body.classList.toggle('oyun-sayfasi', /^(oyunlar-|sampiyonlar)/.test(SPREADS[cur].id));
+  if (SPREADS[cur].id === 'sampiyonlar') Liderlik.yenile();
   $('#lb').disabled = cur === 0;
   $('#rb').disabled = cur === SPREADS.length - 1;
   [...quicknav.children].forEach((btn, idx) => btn.classList.toggle('active', idx === cur));
@@ -1426,6 +1441,8 @@ function intro(){
   setTimeout(finishIntro, 5500);
 }
 (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => requestAnimationFrame(intro));
+/* Oyunlardaki "Sıralamayı Gör" bağlantısı: açılış bitince Şampiyonlar bölümüne geçer */
+if (location.hash === '#sampiyonlar') setTimeout(() => stacked ? Liderlik.pencere('tam') : jumpTo(SPREADS.length - 1), RM ? 300 : 3200);
 })();
 </script>
 <script>

@@ -287,6 +287,11 @@ function sonuclariGoster() {
   el("btnDua").disabled = false;
   const yaris = tur.mod === "yaris";
   const [bir, iki] = tur.puanlar;
+  if (window.Sampiyon) {
+    const dogru = o => tur.kayitlar.filter((k, i) => k.dogru && (o < 0 || i % 2 === o)).length, n = tur.gorevler.length;
+    Sampiyon.bitir(yaris ? [0, 1].map(o => ({ ham: 1000 * tur.puanlar[o] / Math.max(6, n), dogru: dogru(o), yanlis: Math.round(n / 2) - dogru(o) })) :
+      { ham: 1000 * dogru(-1) / Math.max(5, n), dogru: dogru(-1), yanlis: n - dogru(-1) });
+  }
   el("sonucBaslik").textContent = !yaris ? "Tur Sonucu" :
     bir === iki ? "Berabere!" : `${tur.adlar[bir > iki ? 0 : 1]} kazandı!`;
   el("sonucOzet").textContent = yaris ?

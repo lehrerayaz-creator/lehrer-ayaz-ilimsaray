@@ -3337,6 +3337,7 @@ function finish(){
  state='end';clear();bar();chime([392,523,659,784,659,784,1046]);radio('r_finish',1)
  // V10: rozetler (Güvenli Pilot +100) ve ayrıntılı özet
  for(const p of players){const s=p.stats;s.badges=badgesFor(p);if(s.badges.some(b=>b[1]=='Güvenli Pilot')&&!s.safeBonus){s.safeBonus=1;reward(p,100)}}
+ if(window.Sampiyon){const sn=players.map(p=>({ham:p.stats.score,dogru:p.stats.right,yanlis:p.stats.answers-p.stats.right}));Sampiyon.bitir(mode==1?sn[0]:sn)}
  let diff=players[0].stats.score-(players[1]?.stats.score||0)
  const row=(t,f)=>'<tr><td>'+t+'</td>'+players.map(p=>'<td>'+f(p.stats,p)+'</td>').join('')+'</tr>'
  panel('<div class=cup>🏆</div><h2>'+(mode==1?'Görev bitti':diff?(diff>0?1:2)+'. pilot kazandı':'Beraberlik')+'</h2>'

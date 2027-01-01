@@ -1482,6 +1482,7 @@ var TurArasi = {
 var Bitis = {
   goster: function () {
     Oyun.durdur(); Modal.kapat();
+    window.Sampiyon && Sampiyon.grup(OYUN.takimlar.map(function (t, i) { var d = t.ist || t; return { ad: tAd(i), puan: t.puan, dogru: d.dogru, yanlis: d.yanlis }; }));
     var s = siralama(), n = s.length, ust = OYUN.takimlar[s[0]].puan, lider = s.filter(function (ti) { return OYUN.takimlar[ti].puan === ust; });
     Ekran.gec("bitis", function () {
       OYUN.aktif = -1; OYUN.bitti = true;

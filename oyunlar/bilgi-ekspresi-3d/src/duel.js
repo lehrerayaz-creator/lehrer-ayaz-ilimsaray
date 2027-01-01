@@ -214,7 +214,8 @@ DE.duel=(world,enter,leave)=>{
  }
  function results(){
    stage='results';S.raceMix([]);S.intense=false;S.kazanan()
-   const ids=winners(list,a.duelDNF),title=!ids.length?'Süre doldu · Kazanan yok':ids.length>1?'Berabere':list.length===1?'Parkur tamamlandı':e(list[ids[0]].name)+' kazandı!'
+   if(window.Sampiyon)Sampiyon.bitir(list.map(p=>({ham:1000*p.hits/Math.max(list.length>1?5:10,n),dogru:p.hits,yanlis:p.answered-p.hits})))
+  const ids=winners(list,a.duelDNF),title=!ids.length?'Süre doldu · Kazanan yok':ids.length>1?'Berabere':list.length===1?'Parkur tamamlandı':e(list[ids[0]].name)+' kazandı!'
    const trophy='<svg width="100" height="96" viewBox="0 0 100 96" fill="#ffcc62"><path d="M25 9H75V31Q75 56 55 63V77H72V86H28V77H45V63Q25 56 25 31Z"/><path d="M25 18H8Q8 46 32 46M75 18H92Q92 46 68 46" fill="none" stroke="#ffcc62" stroke-width="7"/></svg>'
    const cards=list.map(p=>'<section class="'+(p.i?'azure':'ruby')+'"><b>'+e(p.name)+'</b><h3>'+p.score+' puan</h3><strong>'+(p.done?'Finiş':'Süre doldu')+' · '+fmt(p.t)+'</strong><div class="answers">'+p.hits+' doğru  ·  '+(p.answered-p.hits)+' yanlış'+(p.answered<n?'  ·  '+(n-p.answered)+' boş':'')+'</div><div>'+p.stars+' yıldız · '+(p.missions+p.stops)+' görev</div><div>'+p.stops+' güvenli duruş · '+p.g.gold+' altın vagon</div>'+(dangerMode?'<div>Hasar %'+p.wear+' · '+p.bonus+' bonus · '+p.accidents+' darbe</div>':'')+'</section>').join('')
    const reason=!list.some(p=>p.done)?'Süre sınırı doldu':list.length===1?'Yolculuk tamamlandı':ids.length>1?'Puan ve bitirme süreleri eşit':list.some(p=>!p.done)?'Parkuru tamamladı':list[0].score===list[1].score?'Puanlar eşit · Daha kısa süre kazandı':'En yüksek puan kazandı'
