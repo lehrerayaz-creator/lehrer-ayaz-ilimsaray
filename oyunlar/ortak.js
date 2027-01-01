@@ -14,3 +14,16 @@
   }
   if (document.body) ekle(); else document.addEventListener('DOMContentLoaded', ekle);
 })();
+/* Sunucu yoğunken (429/503) bir dosya inmezse oyun yarım açılır: açılışın ilk 10 saniyesinde sayfayı en çok 4 kez yeniler. */
+(function(){
+  var ad = 'ilimsaray-yenile:' + location.pathname, son = Date.now() + 10000;
+  function bak(){
+    var eksik = performance.getEntriesByType('resource').some(function(k){ return k.responseStatus === 429 || k.responseStatus === 503; });
+    try {
+      var n = +sessionStorage.getItem(ad) || 0;
+      if (eksik && n < 4) { sessionStorage.setItem(ad, n + 1); setTimeout(function(){ location.reload(); }, 1000 * (n + 1)); return; }
+      if (Date.now() < son) setTimeout(bak, 1000); else sessionStorage.removeItem(ad);
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') bak(); else addEventListener('load', bak);
+})();
